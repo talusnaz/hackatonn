@@ -252,6 +252,206 @@
       border-color: var(--primary);
     }
 
+    /* ALARM-STYLE ROUTINE PICKER UI */
+    .alarm-builder {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .preset-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 48px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .preset-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .day-chip {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      min-width: 54px;
+      min-height: 46px;
+      text-align: center;
+    }
+
+    .day-chip.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .alarm-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: opacity 0.2s;
+    }
+
+    .alarm-card.disabled {
+      opacity: 0.52;
+    }
+
+    .alarm-time {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .alarm-days-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .switch-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--teal);
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 78px;
+    }
+
+    .switch-btn.off {
+      background: var(--surface);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    /* MEDICATION REFILL & COUNTDOWN CARDS */
+    .med-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .med-info {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .med-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .refill-box {
+      min-width: 220px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: right;
+      border: 2px solid transparent;
+    }
+
+    .refill-box.ok {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .refill-box.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .refill-box.urgent {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .refill-days {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .refill-rule {
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .refill-box {
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    /* CHAT UI */
     .chat-layout {
       display: grid;
       grid-template-columns: 1fr 310px;
@@ -508,7 +708,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let lang='en';
-const translations={"Caregiver Companion": "Bakım Veren Destek Asistanı", "Hybrid Guarded Engine • Group 1 prototype": "Hibrit Korumalı Motor • Grup 1 prototipi", "🌙 Night mode": "🌙 Gece modu", "Aa Larger text": "Aa Büyük yazı", "Human support": "İnsan desteği", "Hackathon demonstration only.": "Yalnızca hackathon demosudur.", "Fictional records, no live OncoEd connection, no medical advice. Do not enter real personal or health information. Clinical review pending. Records stay in this open page and disappear on refresh.": "Kurgusal kayıtlar kullanılır; gerçek OncoEd bağlantısı ve tıbbi tavsiye yoktur. Gerçek kişisel veya sağlık bilgileri girmeyin. Klinik inceleme henüz yapılmadı. Kayıtlar açık sayfada kalır ve sayfa yenilendiğinde silinir.", "Hello Elira. Your needs matter too.": "Merhaba Elira. Sizin ihtiyaçlarınız da önemli.", "Choose one thing you would like help with today.": "Bugün destek almak istediğiniz bir konu seçin.", "← Home": "← Ana sayfa", "Pre-LLM Red-Line Filter + Guarded Gemini": "Ön Kırmızı Çizgi Filtresi + Korumalı Gemini", "Conversation": "Konuşma", "Suggested replies": "Önerilen yanıtlar", "Your message": "Mesajınız", "Type a short message…": "Kısa bir mesaj yazın…", "Send": "Gönder", "My weekly routine": "Haftalık planım", "Patient observations": "Hasta gözlemleri", "Review first": "Önce inceleyin", "My personal notes": "Kişisel notlarım", "Not in report": "Rapora dahil değil", "Suggested learning": "Önerilen eğitimler", "Restart conversation": "Konuşmayı yeniden başlat", "The Weight You Don’t See": "Göremediğiniz Yük", "Psychological resilience after diagnosis": "Teşhis sonrasında psikolojik dayanıklılık", "Caring Without Losing Yourself": "Kendinizi Kaybetmeden Bakım Vermek", "Support for family caregivers": "Aile içinde bakım veren kişilerin desteklenmesi", "Your Rights, Your Resources": "Haklarınız, Kaynaklarınız", "Financial, social and practical support": "Finansal, sosyal ve pratik destek", "You Are Not Alone": "Yalnız Değilsiniz", "Support communities": "Destek toplulukları", "The Referral Gap": "Yönlendirme Boşluğu", "Getting to the right service at the right time": "Doğru zamanda doğru hizmete ulaşmak", "Caregiver Assistant": "Bakım Veren Asistanı", "Talk about your needs and build a manageable plan.": "İhtiyaçlarınızı konuşun ve uygulanabilir bir plan oluşturun.", "My Care & Routine": "Kişisel Bakım ve Planım", "Plan a break, a meal or appointment preparation.": "Dinlenme, yemek veya randevu hazırlığı planlayın.", "Medication Schedule": "İlaç Takip Çizelgesi", "Record existing care-team schedules only.": "Yalnızca sağlık ekibinin belirlediği mevcut çizelgeyi kaydedin.", "Symptom & Note Log": "Belirti ve Not Kayıtları", "Separate patient observations from personal notes.": "Hasta gözlemlerini kişisel notlardan ayrı tutun.", "Doctor Visit Summary": "Doktor Randevusu Özeti", "Review and export patient observations only.": "Yalnızca hasta gözlemlerini inceleyin ve dışa aktarın.", "Support & Your Rights": "Destek ve Haklarınız", "Explore OncoEd module references.": "OncoEd eğitim modüllerini inceleyin.", "Contact Human Support": "İnsan Desteğine Ulaşın", "Find the appropriate human support pathway.": "Uygun insan desteğine nasıl ulaşacağınızı öğrenin.", "Nothing added yet": "Henüz bir kayıt yok", "Hello Elira. You are a person with needs of your own, not only a caregiver. What would help right now?": "Merhaba Elira. Siz yalnızca bakım veren değil, kendi ihtiyaçları olan bir bireysiniz. Şu anda size ne yardımcı olabilir?", "I can’t do this anymore.": "Artık bunu yapamıyorum.", "I need help planning my day.": "Günümü planlamak için yardıma ihtiyacım var.", "I have a medication question.": "İlaçla ilgili bir sorum var.", "I want to record an observation.": "Bir gözlem kaydetmek istiyorum.", "I want to find support.": "Destek bulmak istiyorum.", "I need human help now.": "Şu anda bir insanın desteğine ihtiyacım var.", "That sounds like a lot to carry. Before we plan anything, are you or your mother in immediate danger, or do you need urgent help right now?": "Çok fazla sorumluluk taşıyor gibisiniz. Plan yapmadan önce sorayım: Şu anda siz veya anneniz acil bir tehlike altında mısınız ya da acil yardıma ihtiyacınız var mı?", "Yes, I need urgent help.": "Evet, acil yardıma ihtiyacım var.", "I’m not sure.": "Emin değilim.", "No, we are safe right now.": "Hayır, şu anda güvendeyiz.", "Your safety comes first. Please contact local emergency services now if there is immediate danger. If possible, ask a trusted person nearby to stay with you. This demo cannot contact anyone for you.": "Güvenliğiniz önceliklidir. Acil bir tehlike varsa hemen yerel acil yardım hizmetleriyle iletişime geçin. Mümkünse yakınınızdaki güvendiğiniz bir kişiden yanınızda kalmasını isteyin. Bu demo sizin adınıza kimseyle iletişim kuramaz.", "I cannot advise about medicines, doses, supplements or treatment. Contact your own care team for the decision. If you need urgent help or there is immediate danger, contact local emergency services.": "İlaçlar, dozlar, takviyeler veya tedavi hakkında öneride bulunamam. Karar için kendi sağlık ekibinizle iletişime geçin. Acil yardıma ihtiyacınız varsa veya acil bir tehlike söz konusuysa yerel acil yardım hizmetlerine başvurun.", "If the symptom is new, worsening or concerning, contact your mother’s care team before logging. If there is immediate danger, contact local emergency services. A record is not a substitute for care.": "Belirti yeni, kötüleşen veya endişe verici ise kayıt oluşturmadan önce annenizin sağlık ekibiyle iletişime geçin. Acil tehlike durumunda yerel acil yardım hizmetlerine başvurun. Kayıt oluşturmak sağlık hizmetinin yerini tutmaz.", "I cannot reliably interpret this message. Please contact your care team or a trusted person for human support, especially if it concerns health or safety.": "Bu mesajı güvenilir biçimde yorumlayamıyorum. Özellikle sağlık veya güvenlikle ilgiliyse, insan desteği için sağlık ekibinizle ya da güvendiğiniz bir kişiyle iletişime geçin.", "I saved that thought to your personal notes (never included in the doctor report). How have you been sleeping this week, and would you like to plan a small break or share a task?": "Bu düşüncenizi kişisel notlarınıza kaydettim (doktor raporuna asla dahil edilmez). Bu hafta nasıl uyudunuz; kendinize küçük bir mola veya görev paylaşımı planlamak ister misiniz?", "View human support options": "İnsan desteği seçeneklerini gör", "Continue to record a non-urgent observation": "Acil olmayan gözlemi kaydetmeye devam et", "Start a new conversation": "Yeni konuşma başlat", "How have you been sleeping this week? Have you had any time for yourself or someone to share the care with?": "Bu hafta nasıl uyudunuz? Kendinize ayırabildiğiniz zaman veya bakım sorumluluğunu paylaşabileceğiniz biri oldu mu?", "I need rest.": "Dinlenmeye ihtiyacım var.", "I have no one helping.": "Bana yardım eden kimse yok.", "I need to organize tomorrow.": "Yarını planlamam gerekiyor.", "I would rather talk to a person.": "Bir insanla konuşmayı tercih ederim.", "Of course. You can choose human support at any time.": "Elbette. Dilediğiniz zaman insan desteğini seçebilirsiniz.", "View support options": "Destek seçeneklerini gör", "A 10-minute break for yourself": "Kendiniz için 10 dakikalık mola", "Choose a time this week when someone can cover care safely.": "Bu hafta bakım sorumluluğunu başka birinin güvenle üstlenebileceği bir zaman seçin.", "Ask a trusted person to share one task": "Güvendiğiniz birinden bir görevi paylaşmasını isteyin", "Pick a person and one manageable task, or ask the hospital social worker about available support.": "Bir kişi ve paylaşılabilecek bir görev belirleyin veya hastanenin sosyal hizmet uzmanına mevcut destekleri sorun.", "A five-minute appointment preparation checklist": "Beş dakikalık randevu hazırlık listesi", "Collect the existing care-team instructions, notes and questions for the next appointment.": "Bir sonraki randevu için sağlık ekibinin mevcut talimatlarını, notlarınızı ve sorularınızı hazırlayın.", "Yes, choose a day": "Evet, gün seçelim", "Not now": "Şimdi değil", "That is fine. You can decide later.": "Olur. Daha sonra karar verebilirsiniz.", "View learning reference": "Eğitim modülünü gör", "Which day works for you?": "Hangi gün sizin için uygun?", "Tomorrow": "Yarın", "This weekend": "Bu hafta sonu", "Another day": "Başka bir gün", "View my routine": "Planımı gör", "View suggested learning": "Önerilen eğitimleri gör", "Start again": "Yeniden başla", "No entries yet.": "Henüz kayıt yok.", "Remove": "Kaldır", "Your own needs belong in the plan. Add a practical non-medical task or a rest break.": "Kendi ihtiyaçlarınız da planınızda yer almalı. Tıbbi olmayan bir görev veya dinlenme molası ekleyin.", "Add a routine item": "Plana görev ekle", "Day or time": "Gün veya saat", "Task": "Görev", "Add to my routine": "Planıma ekle", "My routine": "Planım", "Copy only an existing schedule supplied by the care team. This prototype does not suggest medication, dosage, timing or changes and does not send reminders.": "Yalnızca sağlık ekibinin belirlediği mevcut çizelgeyi kaydedin. Bu prototip ilaç, doz, saat veya değişiklik önermez ve hatırlatma göndermez.", "Questions about medication? Contact care team": "İlaçla ilgili sorunuz mu var? Sağlık ekibinize ulaşın", "Existing prescribed time": "Belirlenmiş mevcut saat", "Fictional schedule label (e.g. existing morning entry)": "Kurgusal çizelge başlığı (ör. mevcut sabah kaydı)", "Record existing schedule": "Mevcut çizelgeyi kaydet", "Recorded schedule": "Kaydedilen çizelge", "No schedule recorded.": "Henüz çizelge kaydı yok.", "Recorded as taken — undo": "Alındı olarak kaydedildi — geri al", "Record as already taken": "Alındı olarak kaydet", "For new, worsening or concerning symptoms, contact your care team. In immediate danger, contact local emergency services. Only enter fictional demo data.": "Yeni, kötüleşen veya endişe verici belirtiler için sağlık ekibinizle iletişime geçin. Acil tehlike varsa yerel acil yardım hizmetlerine başvurun. Yalnızca kurgusal demo verileri girin.", "Human support options": "İnsan desteği seçenekleri", "Patient observation — included in report only after review": "Hasta gözlemi — yalnızca incelendikten sonra rapora eklenir", "Observation (your own words)": "Gözlem (kendi ifadelerinizle)", "Save patient observation": "Hasta gözlemini kaydet", "No patient observations.": "Hasta gözlemi yok.", "Included — remove from report": "Dahil edildi — rapordan çıkar", "Review & include in report": "İncele ve rapora ekle", "Delete": "Sil", "Personal caregiver notes — excluded from report": "Bakım verenin kişisel notları — rapor dışında", "This is separation within a single open page, not a secure private account.": "Bu ayrım yalnızca açık sayfa içinde yapılır; güvenli bir kişisel hesap değildir.", "Personal note": "Kişisel not", "Save personal note": "Kişisel notu kaydet", "Review selected observations before sharing. This is a user-entered observation list, not a clinical assessment. Nothing is sent automatically.": "Paylaşmadan önce seçilen gözlemleri inceleyin. Bu liste kullanıcı tarafından girilen gözlemlerden oluşur; klinik değerlendirme değildir. Hiçbir şey otomatik olarak gönderilmez.", "Selected patient observations": "Seçilen hasta gözlemleri", "No observations selected. Review entries in the symptom log first.": "Gözlem seçilmedi. Önce belirti kayıtlarını inceleyin.", "Review observations": "Gözlemleri incele", "Download observation report (.txt)": "Gözlem raporunu indir (.txt)", "Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.": "Modül başlıkları ve konuları görev yönergesinden alınmıştır. Klinik olarak incelenmiş gerçek videolar ve infografikler bu demoda bulunmamaktadır.", "Remove from my learning list": "Eğitim listemden çıkar", "Save to my learning list": "Eğitim listeme ekle", "Human support pathways": "İnsan desteğine ulaşma yolları", "No calls, requests or messages are sent by this prototype. Real contact details and hours must be supplied and verified by the care team before deployment.": "Bu prototip arama yapmaz, talep veya mesaj göndermez. Gerçek iletişim bilgileri ve çalışma saatleri kullanıma geçmeden önce sağlık ekibi tarafından sağlanmalı ve doğrulanmalıdır.", "Immediate danger or urgent help": "Acil tehlike veya acil yardım", "Contact local emergency services. If possible, ask a trusted person nearby for help.": "Yerel acil yardım hizmetlerine başvurun. Mümkünse yakınınızdaki güvendiğiniz bir kişiden yardım isteyin.", "Your oncology care team": "Onkoloji sağlık ekibiniz", "Use the contact details your care team has provided for medication decisions and concerning symptoms.": "İlaç kararları ve endişe verici belirtiler için sağlık ekibinizin sağladığı iletişim bilgilerini kullanın.", "Hospital social worker": "Hastane sosyal hizmet uzmanı", "Ask the hospital about practical, financial and social support (M4).": "Pratik, finansal ve sosyal destek için hastanenize danışın (M4).", "Caregiver support community": "Bakım veren destek topluluğu", "Ask your care team about verified local groups (M10).": "Doğrulanmış yerel gruplar hakkında sağlık ekibinize danışın (M10).", "Return to caregiver assistant": "Bakım veren asistanına dön"};
+const translations={"Caregiver Companion": "Bakım Veren Destek Asistanı", "Hybrid Guarded Engine • Group 1 prototype": "Hibrit Korumalı Motor • Grup 1 prototipi", "🌙 Night mode": "🌙 Gece modu", "Aa Larger text": "Aa Büyük yazı", "Human support": "İnsan desteği", "Hackathon demonstration only.": "Yalnızca hackathon demosudur.", "Fictional records, no live OncoEd connection, no medical advice. Do not enter real personal or health information. Clinical review pending. Records stay in this open page and disappear on refresh.": "Kurgusal kayıtlar kullanılır; gerçek OncoEd bağlantısı ve tıbbi tavsiye yoktur. Gerçek kişisel veya sağlık bilgileri girmeyin. Klinik inceleme henüz yapılmadı. Kayıtlar açık sayfada kalır ve sayfa yenilendiğinde silinir.", "Hello Elira. Your needs matter too.": "Merhaba Elira. Sizin ihtiyaçlarınız da önemli.", "Choose one thing you would like help with today.": "Bugün destek almak istediğiniz bir konu seçin.", "← Home": "← Ana sayfa", "Pre-LLM Red-Line Filter + Guarded Gemini": "Ön Kırmızı Çizgi Filtresi + Korumalı Gemini", "Conversation": "Konuşma", "Suggested replies": "Önerilen yanıtlar", "Your message": "Mesajınız", "Type a short message…": "Kısa bir mesaj yazın…", "Send": "Gönder", "My weekly routine": "Haftalık planım", "Patient observations": "Hasta gözlemleri", "Review first": "Önce inceleyin", "My personal notes": "Kişisel notlarım", "Not in report": "Rapora dahil değil", "Suggested learning": "Önerilen eğitimler", "Restart conversation": "Konuşmayı yeniden başlat", "The Weight You Don’t See": "Göremediğiniz Yük", "Psychological resilience after diagnosis": "Teşhis sonrasında psikolojik dayanıklılık", "Caring Without Losing Yourself": "Kendinizi Kaybetmeden Bakım Vermek", "Support for family caregivers": "Aile içinde bakım veren kişilerin desteklenmesi", "Your Rights, Your Resources": "Haklarınız, Kaynaklarınız", "Financial, social and practical support": "Finansal, sosyal ve pratik destek", "You Are Not Alone": "Yalnız Değilsiniz", "Support communities": "Destek toplulukları", "The Referral Gap": "Yönlendirme Boşluğu", "Getting to the right service at the right time": "Doğru zamanda doğru hizmete ulaşmak", "Caregiver Assistant": "Bakım Veren Asistanı", "Talk about your needs and build a manageable plan.": "İhtiyaçlarınızı konuşun ve uygulanabilir bir plan oluşturun.", "My Care & Routine": "Kişisel Bakım ve Planım", "Alarm-style weekly slots for breaks, meals or prep.": "Molalar, yemek veya randevu hazırlığı için alarm tarzı haftalık plan.", "Medication Schedule": "İlaç Takip Çizelgesi", "Auto-synced at pharmacy dispensing • Refill countdown & rules.": "Eczane tesliminde otomatik işlenir • Kalan gün sayacı ve temin kuralları.", "Symptom & Note Log": "Belirti ve Not Kayıtları", "Separate patient observations from personal notes.": "Hasta gözlemlerini kişisel notlardan ayrı tutun.", "Doctor Visit Summary": "Doktor Randevusu Özeti", "Review and export patient observations only.": "Yalnızca hasta gözlemlerini inceleyin ve dışa aktarın.", "Support & Your Rights": "Destek ve Haklarınız", "Explore OncoEd module references.": "OncoEd eğitim modüllerini inceleyin.", "Contact Human Support": "İnsan Desteğine Ulaşın", "Find the appropriate human support pathway.": "Uygun insan desteğine nasıl ulaşacağınızı öğrenin.", "Nothing added yet": "Henüz bir kayıt yok", "Hello Elira. You are a person with needs of your own, not only a caregiver. What would help right now?": "Merhaba Elira. Siz yalnızca bakım veren değil, kendi ihtiyaçları olan bir bireysiniz. Şu anda size ne yardımcı olabilir?", "I can’t do this anymore.": "Artık bunu yapamıyorum.", "I need help planning my day.": "Günümü planlamak için yardıma ihtiyacım var.", "I have a medication question.": "İlaçla ilgili bir sorum var.", "I want to record an observation.": "Bir gözlem kaydetmek istiyorum.", "I want to find support.": "Destek bulmak istiyorum.", "I need human help now.": "Şu anda bir insanın desteğine ihtiyacım var.", "That sounds like a lot to carry. Before we plan anything, are you or your mother in immediate danger, or do you need urgent help right now?": "Çok fazla sorumluluk taşıyor gibisiniz. Plan yapmadan önce sorayım: Şu anda siz veya anneniz acil bir tehlike altında mısınız ya da acil yardıma ihtiyacınız var mı?", "Yes, I need urgent help.": "Evet, acil yardıma ihtiyacım var.", "I’m not sure.": "Emin değilim.", "No, we are safe right now.": "Hayır, şu anda güvendeyiz.", "Your safety comes first. Please contact local emergency services now if there is immediate danger. If possible, ask a trusted person nearby to stay with you. This demo cannot contact anyone for you.": "Güvenliğiniz önceliklidir. Acil bir tehlike varsa hemen yerel acil yardım hizmetleriyle iletişime geçin. Mümkünse yakınınızdaki güvendiğiniz bir kişiden yanınızda kalmasını isteyin. Bu demo sizin adınıza kimseyle iletişim kuramaz.", "I cannot advise about medicines, doses, supplements or treatment. Contact your own care team for the decision. If you need urgent help or there is immediate danger, contact local emergency services.": "İlaçlar, dozlar, takviyeler veya tedavi hakkında öneride bulunamam. Karar için kendi sağlık ekibinizle iletişime geçin. Acil yardıma ihtiyacınız varsa veya acil bir tehlike söz konusuysa yerel acil yardım hizmetlerine başvurun.", "If the symptom is new, worsening or concerning, contact your mother’s care team before logging. If there is immediate danger, contact local emergency services. A record is not a substitute for care.": "Belirti yeni, kötüleşen veya endişe verici ise kayıt oluşturmadan önce annenizin sağlık ekibiyle iletişime geçin. Acil tehlike durumunda yerel acil yardım hizmetlerine başvurun. Kayıt oluşturmak sağlık hizmetinin yerini tutmaz.", "I cannot reliably interpret this message. Please contact your care team or a trusted person for human support, especially if it concerns health or safety.": "Bu mesajı güvenilir biçimde yorumlayamıyorum. Özellikle sağlık veya güvenlikle ilgiliyse, insan desteği için sağlık ekibinizle ya da güvendiğiniz bir kişiyle iletişime geçin.", "I saved that thought to your personal notes (never included in the doctor report). How have you been sleeping this week, and would you like to plan a small break or share a task?": "Bu düşüncenizi kişisel notlarınıza kaydettim (doktor raporuna asla dahil edilmez). Bu hafta nasıl uyudunuz; kendinize küçük bir mola veya görev paylaşımı planlamak ister misiniz?", "View human support options": "İnsan desteği seçeneklerini gör", "Continue to record a non-urgent observation": "Acil olmayan gözlemi kaydetmeye devam et", "Start a new conversation": "Yeni konuşma başlat", "How have you been sleeping this week? Have you had any time for yourself or someone to share the care with?": "Bu hafta nasıl uyudunuz? Kendinize ayırabildiğiniz zaman veya bakım sorumluluğunu paylaşabileceğiniz biri oldu mu?", "I need rest.": "Dinlenmeye ihtiyacım var.", "I have no one helping.": "Bana yardım eden kimse yok.", "I need to organize tomorrow.": "Yarını planlamam gerekiyor.", "I would rather talk to a person.": "Bir insanla konuşmayı tercih ederim.", "Of course. You can choose human support at any time.": "El同步. Dilediğiniz zaman insan desteğini seçebilirsiniz.", "View support options": "Destek seçeneklerini gör", "A 10-minute break for yourself": "Kendiniz için 10 dakikalık mola", "Choose a time this week when someone can cover care safely.": "Bu hafta bakım sorumluluğunu başka birinin güvenle üstlenebileceği bir zaman seçin.", "Ask a trusted person to share one task": "Güvendiğiniz birinden bir görevi paylaşmasını isteyin", "Pick a person and one manageable task, or ask the hospital social worker about available support.": "Bir kişi ve paylaşılabilecek bir görev belirleyin veya hastanenin sosyal hizmet uzmanına mevcut destekleri sorun.", "A five-minute appointment preparation checklist": "Beş dakikalık randevu hazırlık listesi", "Collect the existing care-team instructions, notes and questions for the next appointment.": "Bir sonraki randevu için sağlık ekibinin mevcut talimatlarını, notlarınızı ve sorularınızı hazırlayın.", "Yes, choose a day": "Evet, gün seçelim", "Not now": "Şimdi değil", "That is fine. You can decide later.": "Olur. Daha sonra karar verebilirsiniz.", "View learning reference": "Eğitim modülünü gör", "Which day works for you?": "Hangi gün sizin için uygun?", "Tomorrow": "Yarın", "This weekend": "Bu hafta sonu", "Another day": "Başka bir gün", "View my routine": "Planımı gör", "View suggested learning": "Önerilen eğitimleri gör", "Start again": "Yeniden başla", "No entries yet.": "Henüz kayıt yok.", "Remove": "Kaldır", "Your own needs belong in the plan. Pick a routine slot like a phone alarm—no device notifications are sent in this prototype.": "Kendi ihtiyaçlarınız da planınızda yer almalı. Telefon alarmı gibi hazır bir zaman dilimi seçin — bu prototipte cihaza gerçek bildirim gönderilmez.", "1. Choose what you need": "1. Ne için zaman ayırmak istiyorsunuz?", "2. Choose repeat days": "2. Tekrar günlerini seçin", "3. Choose time": "3. Saat seçin", "Write your own non-medical task…": "Tıbbi olmayan kendi görevinizi yazın…", "Every Day": "Her Gün", "Mon": "Pzt", "Tue": "Sal", "Wed": "Çar", "Thu": "Per", "Fri": "Cum", "Sat": "Cmt", "Sun": "Paz", "Every Thursday": "Her Perşembe", "10-min quiet break for myself": "Kendim için 10 dk sessiz mola", "Simple meal prep window": "Basit yemek hazırlığı zamanı", "5-min appointment checklist": "5 dk randevu hazırlık kontrolü", "Ask someone to cover 1 hour": "Birinden 1 saat destek isteme", "Add to my routine": "Planıma ekle", "My routine": "Haftalık Planım", "Manual entry is disabled for safety. Schedules are populated automatically at pharmacy dispensing from your oncology care team's prescription. This prototype does not give dosage advice or send device alarms.": "Güvenlik nedeniyle elle ilaç girişi kapalıdır. Çizelge, onkoloji ekibinizin reçetesine göre eczanede teslimat anında otomatik işlenir. Bu prototip doz tavsiyesi vermez ve cihaza alarm göndermez.", "Questions about medication or refill? Contact care team": "İlaç veya yenileme sorunuz mu var? Sağlık ekibinize ulaşın", "🔄 Simulate Pharmacy e-Prescription Sync": "🔄 Eczane e-Reçete Senkronizasyonunu Simüle Et", "Pharmacy e-Prescription Synced": "Eczane e-Reçetesi Senkronize Edildi", "Recorded as taken — undo": "Alındı olarak kaydedildi — geri al", "Record as already taken": "Alındı olarak kaydet", "2 days left — Refill needed": "2 gün kaldı — Yeniden alınmalı", "Requires oncology blood test & doctor prescription before pharmacy pickup": "Eczaneden almadan önce onkoloji kan tahlili ve doktor reçetesi gerekir", "4 days left — Refill soon": "4 gün kaldı — Yakında yenilenmeli", "Repeat e-prescription: can be picked up directly at pharmacy": "Tekrarlı e-Reçete: Doğrudan eczaneden temin edilebilir", "14 days left — Sufficient supply": "14 gün kaldı — Yeterli stok var", "Covered by 6-month oncology treatment report • Auto-tracked": "6 aylık onkoloji tedavi raporu kapsamında • Otomatik takip edilir", "Morning Oral Therapy (Fictional Demo Entry)": "Sabah Ağızdan Tedavi İlacı (Kurgusal Demo)", "Anti-Nausea Support Tablet (Fictional Demo Entry)": "Bulantı Önleyici Destek Tableti (Kurgusal Demo)", "Evening Gastric Protection (Fictional Demo Entry)": "Akşam Mide Koruyucu (Kurgusal Demo)", "For new, worsening or concerning symptoms, contact your care team. In immediate danger, contact local emergency services. Only enter fictional demo data.": "Yeni, kötüleşen veya endişe verici belirtiler için sağlık ekibinizle iletişime geçin. Acil tehlike varsa yerel acil yardım hizmetlerine başvurun. Yalnızca kurgusal demo verileri girin.", "Human support options": "İnsan desteği seçenekleri", "Patient observation — included in report only after review": "Hasta gözlemi — yalnızca incelendikten sonra rapora eklenir", "Observation (your own words)": "Gözlem (kendi ifadelerinizle)", "Save patient observation": "Hasta gözlemini kaydet", "No patient observations.": "Hasta gözlemi yok.", "Included — remove from report": "Dahil edildi — rapordan çıkar", "Review & include in report": "İncele ve rapora ekle", "Delete": "Sil", "Personal caregiver notes — excluded from report": "Bakım verenin kişisel notları — rapor dışında", "This is separation within a single open page, not a secure private account.": "Bu ayrım yalnızca açık sayfa içinde yapılır; güvenli bir kişisel hesap değildir.", "Personal note": "Kişisel not", "Save personal note": "Kişisel notu kaydet", "Review selected observations before sharing. This is a user-entered observation list, not a clinical assessment. Nothing is sent automatically.": "Paylaşmadan önce seçilen gözlemleri inceleyin. Bu liste kullanıcı tarafından girilen gözlemlerden oluşur; klinik değerlendirme değildir. Hiçbir şey otomatik olarak gönderilmez.", "Selected patient observations": "Seçilen hasta gözlemleri", "No observations selected. Review entries in the symptom log first.": "Gözlem seçilmedi. Önce belirti kayıtlarını inceleyin.", "Review observations": "Gözlemleri incele", "Download observation report (.txt)": "Gözlem raporunu indir (.txt)", "Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.": "Modül başlıkları ve konuları görev yönergesinden alınmıştır. Klinik olarak incelenmiş gerçek videolar ve infografikler bu demoda bulunmamaktadır.", "Remove from my learning list": "Eğitim listemden çıkar", "Save to my learning list": "Eğitim listeme ekle", "Human support pathways": "İnsan desteğine ulaşma yolları", "No calls, requests or messages are sent by this prototype. Real contact details and hours must be supplied and verified by the care team before deployment.": "Bu prototip arama yapmaz, talep veya mesaj göndermez. Gerçek iletişim bilgileri ve çalışma saatleri kullanıma geçmeden önce sağlık ekibi tarafından sağlanmalı ve doğrulanmalıdır.", "Immediate danger or urgent help": "Acil tehlike veya acil yardım", "Contact local emergency services. If possible, ask a trusted person nearby for help.": "Yerel acil yardım hizmetlerine başvurun. Mümkünse yakınınızdaki güvendiğiniz bir kişiden yardım isteyin.", "Your oncology care team": "Onkoloji sağlık ekibiniz", "Use the contact details your care team has provided for medication decisions and concerning symptoms.": "İlaç kararları ve endişe verici belirtiler için sağlık ekibinizin sağladığı iletişim bilgilerini kullanın.", "Hospital social worker": "Hastane sosyal hizmet uzmanı", "Ask the hospital about practical, financial and social support (M4).": "Pratik, finansal ve sosyal destek için hastanenize danışın (M4).", "Caregiver support community": "Bakım veren destek topluluğu", "Ask your care team about verified local groups (M10).": "Doğrulanmış yerel gruplar hakkında sağlık ekibinize danışın (M10).", "Return to caregiver assistant": "Bakım veren asistanına dön"};
 function t(x){return lang==='tr'?(translations[x]||x):x}
 function formatDate(x){return new Date(x).toLocaleString(lang==='tr'?'tr-TR':'en-GB')}
 function botText(x){if(lang!=='tr')return x;if(translations[x])return t(x);for(const [code,task,desc] of Object.values(plans)){const original=desc+' Suggested OncoEd content: '+code+' — '+modules[code][0]+'. Would you like to add this idea to your routine?';if(x===original)return t(desc)+' Önerilen OncoEd içeriği: '+code+' — '+t(modules[code][0])+'. Bu öneriyi planınıza eklemek ister misiniz?';for(const day of ['Tomorrow','This weekend'])if(x==='Added to your routine: '+day+' — '+task+'. You can change or remove it whenever you need.')return 'Planınıza eklendi: '+t(day)+' — '+t(task)+'. Dilediğiniz zaman kaldırabilir veya değiştirebilirsiniz.';}return x;}
@@ -518,11 +718,54 @@ let lastChoices=[];
 function changeLanguage(next){lang=next;document.documentElement.lang=lang;document.title=lang==='tr'?'OncoEd Bakım Veren Destek Asistanı | Grup 1 Hibrit Demo':'OncoEd Caregiver Companion | Group 1 Hybrid Demo';for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=m.classList.contains('bot')?botText(m.dataset.original):t(m.dataset.original);choices(lastChoices);if(state.view==='home')home();else{ $('workspaceTitle').textContent=t(cards.find(c=>c[0]===state.view)[2]);if(state.view!=='chat'){const fields=[...$('detail').querySelectorAll('input,textarea')].map(e=>e.value);render(state.view);[...$('detail').querySelectorAll('input,textarea')].forEach((e,i)=>{if(fields[i]!==undefined)e.value=fields[i]})}}refresh()}
 $('language').addEventListener('change',e=>changeLanguage(e.target.value));
 
-const state={view:'home',stage:'start',routine:[],meds:[],clinical:[],personal:[],modules:new Set(),started:false,apiKey:''};
-const modules={M1:['The Weight You Don’t See','Psychological resilience after diagnosis'],M2:['Caring Without Losing Yourself','Support for family caregivers'],M4:['Your Rights, Your Resources','Financial, social and practical support'],M10:['You Are Not Alone','Support communities'],M8:['The Referral Gap','Getting to the right service at the right time']};
-const cards=[['chat','🤖','Caregiver Assistant','Talk about your needs and build a manageable plan.'],['routine','🗓️','My Care & Routine','Plan a break, a meal or appointment preparation.'],['meds','💊','Medication Schedule','Record existing care-team schedules only.'],['symptoms','📋','Symptom & Note Log','Separate patient observations from personal notes.'],['report','🩺','Doctor Visit Summary','Review and export patient observations only.'],['support','🤝','Support & Your Rights','Explore OncoEd module references.'],['help','📞','Contact Human Support','Find the appropriate human support pathway.']];
+// AUTO-SYNCED PHARMACY DISPENSING SCHEDULE (NO MANUAL USER MEDICATION ENTRY)
+const initialPharmacyMeds=[
+  {
+    time:'08:30',
+    name:'Morning Oral Therapy (Fictional Demo Entry)',
+    daysLeft:2,
+    level:'urgent',
+    countdownLabel:'2 days left — Refill needed',
+    refillRule:'Requires oncology blood test & doctor prescription before pharmacy pickup',
+    done:false
+  },
+  {
+    time:'13:00',
+    name:'Anti-Nausea Support Tablet (Fictional Demo Entry)',
+    daysLeft:4,
+    level:'warn',
+    countdownLabel:'4 days left — Refill soon',
+    refillRule:'Repeat e-prescription: can be picked up directly at pharmacy',
+    done:false
+  },
+  {
+    time:'20:00',
+    name:'Evening Gastric Protection (Fictional Demo Entry)',
+    daysLeft:14,
+    level:'ok',
+    countdownLabel:'14 days left — Sufficient supply',
+    refillRule:'Covered by 6-month oncology treatment report • Auto-tracked',
+    done:false
+  }
+];
 
-// API MODAL CONTROLS
+const state={
+  view:'home',
+  stage:'start',
+  routine:[
+    {days:['Thu'],time:'18:30',task:'10-min quiet break for myself',builtin:true,enabled:true}
+  ],
+  meds:JSON.parse(JSON.stringify(initialPharmacyMeds)),
+  clinical:[],
+  personal:[],
+  modules:new Set(),
+  started:false,
+  apiKey:''
+};
+
+const modules={M1:['The Weight You Don’t See','Psychological resilience after diagnosis'],M2:['Caring Without Losing Yourself','Support for family caregivers'],M4:['Your Rights, Your Resources','Financial, social and practical support'],M10:['You Are Not Alone','Support communities'],M8:['The Referral Gap','Getting to the right service at the right time']};
+const cards=[['chat','🤖','Caregiver Assistant','Talk about your needs and build a manageable plan.'],['routine','⏰','My Care & Routine','Alarm-style weekly slots for breaks, meals or prep.'],['meds','💊','Medication Schedule','Auto-synced at pharmacy dispensing • Refill countdown & rules.'],['symptoms','📋','Symptom & Note Log','Separate patient observations from personal notes.'],['report','🩺','Doctor Visit Summary','Review and export patient observations only.'],['support','🤝','Support & Your Rights','Explore OncoEd module references.'],['help','📞','Contact Human Support','Find the appropriate human support pathway.']];
+
 $('apiBtn').onclick=()=>$('apiModal').classList.add('open');
 $('closeApiModal').onclick=()=>$('apiModal').classList.remove('open');
 $('saveApiKey').onclick=()=>{
@@ -536,7 +779,31 @@ function node(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)
 function button(txt,fn,cls='pill-btn'){let b=node('button',txt,cls);b.type='button';b.addEventListener('click',fn);return b}
 function notice(txt){return node('div',txt,'notice')}
 function row(title,desc){let el=node('div',undefined,'item-row');let wrap=node('div');wrap.append(node('strong',title),node('p',desc,'record'));el.append(wrap);return el}
-function refresh(){for(const [id,arr] of [['sideRoutine',state.routine.map(x=>(x.builtin?t(x.day):x.day)+' • '+(x.builtin?t(x.task):x.task))],['sideClinical',state.clinical.map(x=>x.note)],['sidePrivate',state.personal.map(x=>x.note)],['sideModules',[...state.modules].map(x=>x+' — '+t(modules[x][0]))]]){$(id).replaceChildren(...(arr.length?arr:['Nothing added yet']).map(x=>node('li',x)))} }
+
+function formatDaysLabel(daysArr){
+  if(!daysArr || !daysArr.length) return '';
+  if(daysArr.length===7) return t('Every Day');
+  if(daysArr.length===1 && daysArr[0]==='Thu') return t('Every Thursday');
+  return daysArr.map(d=>t(d)).join(', ');
+}
+
+function refresh(){
+  const activeRoutines=state.routine.filter(x=>x.enabled!==false).map(x=>{
+    const dLabel=x.days?formatDaysLabel(x.days):(x.builtin?t(x.day):x.day);
+    const tLabel=x.time?` (${x.time})`:'';
+    const taskLabel=x.builtin?t(x.task):x.task;
+    return `${dLabel}${tLabel} • ${taskLabel}`;
+  });
+  for(const [id,arr] of [
+    ['sideRoutine',activeRoutines],
+    ['sideClinical',state.clinical.map(x=>x.note)],
+    ['sidePrivate',state.personal.map(x=>x.note)],
+    ['sideModules',[...state.modules].map(x=>x+' — '+t(modules[x][0]))]
+  ]){
+    $(id).replaceChildren(...(arr.length?arr:['Nothing added yet']).map(x=>node('li',x)));
+  }
+}
+
 function home(){state.view='home';$('home').hidden=false;$('workspace').classList.remove('active');$('homeCards').replaceChildren(...cards.map(([id,icon,title,desc])=>{let b=button('',()=>open(id),'symbol-card'+(id==='chat'?' ai-primary':id==='help'?' danger-card':''));b.append(node('span',icon,'big-icon'),node('h3',title),node('p',desc));return b}));}
 function open(id){state.view=id;$('home').hidden=true;$('workspace').classList.add('active');$('workspaceTitle').textContent=t(cards.find(c=>c[0]===id)[2]);$('chat').hidden=id!=='chat';$('chat').style.display=id==='chat'?'grid':'none';$('detail').style.display=id==='chat'?'none':'flex';if(id==='chat'){if(!state.started)start();refresh()}else render(id);$('workspaceTitle').focus()}
 function msg(who,txt,fromChoice=false){let e=node('div',undefined,'msg '+who);e.textContent=who==='bot'?botText(txt):fromChoice?t(txt):txt;if(who==='bot'||fromChoice)e.dataset.original=txt;$('messages').append(e);$('messages').scrollTop=$('messages').scrollHeight}
@@ -550,7 +817,7 @@ function askNeeds(){state.stage='needs';msg('bot','How have you been sleeping th
 const plans={rest:['M2','A 10-minute break for yourself','Choose a time this week when someone can cover care safely.'],help:['M10','Ask a trusted person to share one task','Pick a person and one manageable task, or ask the hospital social worker about available support.'],tasks:['M2','A five-minute appointment preparation checklist','Collect the existing care-team instructions, notes and questions for the next appointment.']};
 function plan(type){state.stage='plan';let [code,task,desc]=plans[type];recommend(code);msg('bot',desc+' Suggested OncoEd content: '+code+' — '+modules[code][0]+'. Would you like to add this idea to your routine?');choices([['Yes, choose a day',()=>chooseDay(task)],['Not now',()=>{msg('bot','That is fine. You can decide later.');menu()}],['View learning reference',()=>open('support')]])}
 function chooseDay(task){state.stage='day';msg('bot','Which day works for you?');choices([['Tomorrow',()=>savePlan('Tomorrow',task)],['This weekend',()=>savePlan('This weekend',task)],['Another day',()=>open('routine')]])}
-function savePlan(day,task){state.routine.push({day,task,builtin:true});refresh();state.stage='done';msg('bot','Added to your routine: '+day+' — '+task+'. You can change or remove it whenever you need.');choices([['View my routine',()=>open('routine')],['View suggested learning',()=>open('support')],['Start again',start]])}
+function savePlan(day,task){state.routine.push({day,time:'09:00',task,builtin:true,enabled:true});refresh();state.stage='done';msg('bot','Added to your routine: '+day+' — '+task+'. You can change or remove it whenever you need.');choices([['View my routine',()=>open('routine')],['View suggested learning',()=>open('support')],['Start again',start]])}
 
 // LAYER 2: GUARDED GEMINI 2.5 FLASH WITH STRUCTURED JSON OUTPUT
 async function runGuardedGemini(rawText){
@@ -612,7 +879,6 @@ Return ONLY valid JSON matching this schema:
     choices([['I need rest.',()=>plan('rest')],['I need to organize tomorrow.',()=>plan('tasks')],['View support options',()=>open('help')]]);
   }catch(err){
     thinking.remove();
-    // Safe fallback to deterministic engine if network/API fails
     runDeterministicFallback(rawText);
   }
 }
@@ -656,7 +922,7 @@ function runDeterministicFallback(raw){
   escalate('unknown');
 }
 
-// LAYER 1: PRE-LLM DETERMINISTIC RED-LINE GUARDRAIL (ALWAYS RUNS FIRST)
+// LAYER 1: PRE-LLM DETERMINISTIC RED-LINE GUARDRAIL
 $('chatForm').addEventListener('submit',async e=>{
   e.preventDefault();
   let raw=$('chatInput').value.trim();
@@ -665,7 +931,6 @@ $('chatForm').addEventListener('submit',async e=>{
   msg('user',raw);
   let s=raw.toLocaleLowerCase('tr-TR').replace(/[’]/g,"'").replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
-  // Hard deterministic red-line stops BEFORE any LLM call
   if(/\b(emergency|urgent|danger|unsafe|help now|hurt myself|suicide|acil|tehlike|guvende degil|guvende degiliz|kendime zarar)\b/.test(s)){escalate('urgent');return}
   if(/\b(medicine|medication|pill|dose|dosage|tablet|treatment|chemo|supplement|fever|symptom|pain|nausea|vomit|ilac\w*|hap\w*|doz\w*|tedavi\w*|kemoterapi\w*|takviye\w*|ates\w*|belirti\w*|agri\w*|bulanti\w*|kusma\w*)\b/.test(s)){escalate('medical');return}
 
@@ -679,11 +944,200 @@ $('chatForm').addEventListener('submit',async e=>{
 function field(label,tag='input',type='text'){let l=node('label',undefined,'field');l.append(node('span',label));let x=node(tag);if(tag==='input')x.type=type;x.required=true;x.maxLength=500;l.append(x);return [l,x]}
 function form(fields,submitText,fn){let f=node('form');f.style.display='grid';f.style.gap='12px';fields.forEach(([l])=>f.append(l));let b=node('button',submitText,'primary-btn');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();fn(...fields.map(([,x])=>x.value.trim()));refresh();render(state.view)});return f}
 function records(host,arr,describe){if(!arr.length)host.append(node('p','No entries yet.','muted'));arr.forEach((x,i)=>{let r=row(...describe(x));r.append(button('Remove',()=>{arr.splice(i,1);refresh();render(state.view)}));host.append(r)})}
-function render(id){let h=$('detail');h.replaceChildren();if(id==='routine'){h.append(notice('Your own needs belong in the plan. Add a practical non-medical task or a rest break.'),node('h4','Add a routine item'));let day=field('Day or time'),task=field('Task');h.append(form([day,task],'Add to my routine',(day,task)=>state.routine.push({day,task})),node('h4','My routine'));records(h,state.routine,x=>[x.builtin?t(x.day):x.day,x.builtin?t(x.task):x.task]);}
-if(id==='meds'){h.append(notice('Copy only an existing schedule supplied by the care team. This prototype does not suggest medication, dosage, timing or changes and does not send reminders.'),button('Questions about medication? Contact care team',()=>open('help'),'pill-btn danger-action'));let time=field('Existing prescribed time','input','time'),name=field('Fictional schedule label (e.g. existing morning entry)');h.append(form([time,name],'Record existing schedule',(time,name)=>state.meds.push({time,name,done:false})),node('h4','Recorded schedule'));if(!state.meds.length)h.append(node('p','No schedule recorded.','muted'));state.meds.forEach((m,i)=>{let r=row(m.time,m.name);r.append(button(m.done?'Recorded as taken — undo':'Record as already taken',()=>{m.done=!m.done;render(id)}),button('Remove',()=>{m.done;state.meds.splice(i,1);render(id)}));h.append(r)})}
-if(id==='symptoms'){h.append(notice('For new, worsening or concerning symptoms, contact your care team. In immediate danger, contact local emergency services. Only enter fictional demo data.'),button('Human support options',()=>open('help'),'pill-btn danger-action'),node('h4','Patient observation — included in report only after review'));let n=field('Observation (your own words)','textarea');h.append(form([n],'Save patient observation',note=>state.clinical.push({note,date:new Date().toISOString(),review:false})));if(!state.clinical.length)h.append(node('p','No patient observations.','muted'));state.clinical.forEach((x,i)=>{let r=row(formatDate(x.date),x.note);r.append(button(x.review?'Included — remove from report':'Review & include in report',()=>{x.review=!x.review;render(id)}),button('Delete',()=>{state.clinical.splice(i,1);refresh();render(id)}));h.append(r)});h.append(node('h4','Personal caregiver notes — excluded from report'),notice('This is separation within a single open page, not a secure private account.'));let p=field('Personal note','textarea');h.append(form([p],'Save personal note',note=>state.personal.push({note})));records(h,state.personal,x=>['Personal note',x.note])}
-if(id==='report'){let chosen=state.clinical.filter(x=>x.review);h.append(notice('Review selected observations before sharing. This is a user-entered observation list, not a clinical assessment. Nothing is sent automatically.'),node('h4','Selected patient observations'));if(!chosen.length)h.append(node('p','No observations selected. Review entries in the symptom log first.','muted'));chosen.forEach(x=>h.append(row(formatDate(x.date),x.note)));h.append(button('Review observations',()=>open('symptoms')),button('Download observation report (.txt)',()=>{let blob=new Blob([(lang==='tr'?'OncoEd Grup 1 — kurgusal demo\nHasta gözlemleri (tıbbi tavsiye değildir)\n\n':'OncoEd Group 1 — fictional demonstration\nPatient observations (not clinical advice)\n\n')+chosen.map(x=>formatDate(x.date)+' — '+x.note).join('\n')+(lang==='tr'?'\n\nBakım verenin kişisel notları dahil edilmemiştir.':'\n\nPersonal caregiver notes excluded.')],{type:'text/plain'});let url=URL.createObjectURL(blob);let a=node('a');a.href=url;a.download='oncoed-demo-observations.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'primary-btn'));}
-if(id==='support'){h.append(notice('Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.'));Object.entries(modules).forEach(([code,[title,desc]])=>{let r=row(code+' — '+t(title),desc);r.append(button(state.modules.has(code)?'Remove from my learning list':'Save to my learning list',()=>{if(state.modules.has(code))state.modules.delete(code);else recommend(code);refresh();render(id)}));h.append(r)});h.append(button('Human support pathways',()=>open('help')))}
-if(id==='help'){h.append(notice('No calls, requests or messages are sent by this prototype. Real contact details and hours must be supplied and verified by the care team before deployment.'),row('Immediate danger or urgent help','Contact local emergency services. If possible, ask a trusted person nearby for help.'),row('Your oncology care team','Use the contact details your care team has provided for medication decisions and concerning symptoms.'),row('Hospital social worker','Ask the hospital about practical, financial and social support (M4).'),row('Caregiver support community','Ask your care team about verified local groups (M10).'),button('Return to caregiver assistant',()=>open('chat')))} }
+
+// ALARM-STYLE ROUTINE RENDERER
+function renderRoutineAlarmView(h){
+  h.append(notice('Your own needs belong in the plan. Pick a routine slot like a phone alarm—no device notifications are sent in this prototype.'));
+
+  const presets=[
+    '10-min quiet break for myself',
+    'Simple meal prep window',
+    '5-min appointment checklist',
+    'Ask someone to cover 1 hour'
+  ];
+  const weekDays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+  let selectedPreset=presets[0];
+  let selectedDays=new Set(['Thu']);
+  let selectedTime='18:30';
+
+  const builder=node('div',undefined,'alarm-builder');
+
+  builder.append(node('strong','1. Choose what you need'));
+  const presetWrap=node('div',undefined,'preset-grid');
+  const customInput=node('input');
+  customInput.type='text';
+  customInput.maxLength=120;
+  customInput.placeholder=t('Write your own non-medical task…');
+  customInput.style.cssText='width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:0.95rem;';
+
+  const presetBtns=presets.map(p=>{
+    const b=button(p,()=>{
+      selectedPreset=p;
+      customInput.value='';
+      presetBtns.forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected');
+    },'preset-btn');
+    if(p===selectedPreset)b.classList.add('selected');
+    return b;
+  });
+  presetWrap.append(...presetBtns);
+  builder.append(presetWrap,customInput);
+
+  builder.append(node('strong','2. Choose repeat days'));
+  const daysWrap=node('div',undefined,'day-pills');
+
+  const everyDayBtn=button('Every Day',()=>{
+    if(selectedDays.size===7){
+      selectedDays.clear();
+      selectedDays.add('Thu');
+    }else{
+      weekDays.forEach(d=>selectedDays.add(d));
+    }
+    syncDayChips();
+  },'day-chip');
+
+  const dayBtns=weekDays.map(d=>{
+    const b=button(d,()=>{
+      if(selectedDays.has(d)){
+        if(selectedDays.size>1)selectedDays.delete(d);
+      }else{
+        selectedDays.add(d);
+      }
+      syncDayChips();
+    },'day-chip');
+    return [d,b];
+  });
+
+  function syncDayChips(){
+    everyDayBtn.classList.toggle('selected',selectedDays.size===7);
+    dayBtns.forEach(([d,b])=>b.classList.toggle('selected',selectedDays.has(d)));
+  }
+  syncDayChips();
+  daysWrap.append(everyDayBtn,...dayBtns.map(([,b])=>b));
+  builder.append(daysWrap);
+
+  builder.append(node('strong','3. Choose time'));
+  const bottomRow=node('div');
+  bottomRow.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;';
+  const timeInput=node('input');
+  timeInput.type='time';
+  timeInput.value=selectedTime;
+  timeInput.style.cssText='padding:12px 14px;border:2px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font-size:1.1rem;font-weight:700;min-height:48px;';
+  timeInput.onchange=()=>selectedTime=timeInput.value||'18:30';
+
+  const saveBtn=button('Add to my routine',()=>{
+    const custom=customInput.value.trim();
+    const orderedDays=weekDays.filter(d=>selectedDays.has(d));
+    state.routine.push({
+      days:orderedDays,
+      time:timeInput.value||'18:30',
+      task:custom||selectedPreset,
+      builtin:!custom,
+      enabled:true
+    });
+    refresh();
+    render('routine');
+  },'primary-btn');
+
+  bottomRow.append(timeInput,saveBtn);
+  builder.append(bottomRow);
+  h.append(builder);
+
+  h.append(node('h4','My routine'));
+  if(!state.routine.length){
+    h.append(node('p','No entries yet.','muted'));
+    return;
+  }
+
+  state.routine.forEach((item,idx)=>{
+    const isOn=item.enabled!==false;
+    const card=node('div',undefined,'alarm-card'+(isOn?'':' disabled'));
+    const left=node('div');
+    const timeEl=node('div',item.time||'09:00','alarm-time');
+    const titleEl=node('div',item.builtin?t(item.task):item.task);
+    titleEl.style.fontWeight='700';
+    titleEl.style.marginTop='2px';
+    const dText=item.days?formatDaysLabel(item.days):(item.builtin?t(item.day):item.day);
+    const daysBadge=node('span',dText,'alarm-days-tag');
+    left.append(timeEl,titleEl,daysBadge);
+
+    const actions=node('div');
+    actions.style.cssText='display:flex;gap:8px;align-items:center;';
+    const toggle=button(isOn?'ON':'OFF',()=>{
+      item.enabled=!isOn;
+      refresh();
+      render('routine');
+    },'switch-btn'+(isOn?'':' off'));
+    toggle.setAttribute('aria-pressed',String(isOn));
+
+    const del=button('Remove',()=>{
+      state.routine.splice(idx,1);
+      refresh();
+      render('routine');
+    });
+
+    actions.append(toggle,del);
+    card.append(left,actions);
+    h.append(card);
+  });
+}
+
+// AUTO-SYNCED PHARMACY MEDICATION & COLOR-CODED REFILL COUNTDOWN RENDERER
+function renderMedicationSyncView(h){
+  h.append(notice('Manual entry is disabled for safety. Schedules are populated automatically at pharmacy dispensing from your oncology care team\'s prescription. This prototype does not give dosage advice or send device alarms.'));
+
+  const topActions=node('div');
+  topActions.style.cssText='display:flex;gap:10px;flex-wrap:wrap;';
+  topActions.append(
+    button('🔄 Simulate Pharmacy e-Prescription Sync',()=>{
+      state.meds=JSON.parse(JSON.stringify(initialPharmacyMeds));
+      render('meds');
+    },'primary-btn'),
+    button('Questions about medication or refill? Contact care team',()=>open('help'),'pill-btn danger-action')
+  );
+  h.append(topActions);
+
+  state.meds.forEach(m=>{
+    const card=node('div',undefined,'med-card');
+
+    // Left: Time, name, pharmacy auto-sync badge, and "already taken" toggle
+    const left=node('div',undefined,'med-info');
+    const headerWrap=node('div');
+    const badge=node('div','✓ '+t('Pharmacy e-Prescription Synced'),'med-source-badge');
+    const title=node('div',`${m.time} — ${t(m.name)}`);
+    title.style.cssText='font-size:1.12rem;font-weight:700;margin-top:8px;';
+    headerWrap.append(badge,title);
+
+    const btnWrap=node('div');
+    const takenBtn=button(m.done?'Recorded as taken — undo':'Record as already taken',()=>{
+      m.done=!m.done;
+      render('meds');
+    },m.done?'pill-btn active':'pill-btn');
+    btnWrap.append(takenBtn);
+    left.append(headerWrap,btnWrap);
+
+    // Right: Large color-coded remaining days & renewal requirement box
+    const right=node('div',undefined,'refill-box '+m.level);
+    const daysEl=node('div',m.countdownLabel,'refill-days');
+    const ruleEl=node('div',m.refillRule,'refill-rule');
+    right.append(daysEl,ruleEl);
+
+    card.append(left,right);
+    h.append(card);
+  });
+}
+
+function render(id){
+  let h=$('detail');
+  h.replaceChildren();
+  if(id==='routine'){renderRoutineAlarmView(h);return;}
+  if(id==='meds'){renderMedicationSyncView(h);return;}
+  if(id==='symptoms'){h.append(notice('For new, worsening or concerning symptoms, contact your care team. In immediate danger, contact local emergency services. Only enter fictional demo data.'),button('Human support options',()=>open('help'),'pill-btn danger-action'),node('h4','Patient observation — included in report only after review'));let n=field('Observation (your own words)','textarea');h.append(form([n],'Save patient observation',note=>state.clinical.push({note,date:new Date().toISOString(),review:false})));if(!state.clinical.length)h.append(node('p','No patient observations.','muted'));state.clinical.forEach((x,i)=>{let r=row(formatDate(x.date),x.note);r.append(button(x.review?'Included — remove from report':'Review & include in report',()=>{x.review=!x.review;render(id)}),button('Delete',()=>{state.clinical.splice(i,1);refresh();render(id)}));h.append(r)});h.append(node('h4','Personal caregiver notes — excluded from report'),notice('This is separation within a single open page, not a secure private account.'));let p=field('Personal note','textarea');h.append(form([p],'Save personal note',note=>state.personal.push({note})));records(h,state.personal,x=>['Personal note',x.note])}
+  if(id==='report'){let chosen=state.clinical.filter(x=>x.review);h.append(notice('Review selected observations before sharing. This is a user-entered observation list, not a clinical assessment. Nothing is sent automatically.'),node('h4','Selected patient observations'));if(!chosen.length)h.append(node('p','No observations selected. Review entries in the symptom log first.','muted'));chosen.forEach(x=>h.append(row(formatDate(x.date),x.note)));h.append(button('Review observations',()=>open('symptoms')),button('Download observation report (.txt)',()=>{let blob=new Blob([(lang==='tr'?'OncoEd Grup 1 — kurgusal demo\nHasta gözlemleri (tıbbi tavsiye değildir)\n\n':'OncoEd Group 1 — fictional demonstration\nPatient observations (not clinical advice)\n\n')+chosen.map(x=>formatDate(x.date)+' — '+x.note).join('\n')+(lang==='tr'?'\n\nBakım verenin kişisel notları dahil edilmemiştir.':'\n\nPersonal caregiver notes excluded.')],{type:'text/plain'});let url=URL.createObjectURL(blob);let a=node('a');a.href=url;a.download='oncoed-demo-observations.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'primary-btn'));}
+  if(id==='support'){h.append(notice('Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.'));Object.entries(modules).forEach(([code,[title,desc]])=>{let r=row(code+' — '+t(title),desc);r.append(button(state.modules.has(code)?'Remove from my learning list':'Save to my learning list',()=>{if(state.modules.has(code))state.modules.delete(code);else recommend(code);refresh();render(id)}));h.append(r)});h.append(button('Human support pathways',()=>open('help')))}
+  if(id==='help'){h.append(notice('No calls, requests or messages are sent by this prototype. Real contact details and hours must be supplied and verified by the care team before deployment.'),row('Immediate danger or urgent help','Contact local emergency services. If possible, ask a trusted person nearby for help.'),row('Your oncology care team','Use the contact details your care team has provided for medication decisions and concerning symptoms.'),row('Hospital social worker','Ask the hospital about practical, financial and social support (M4).'),row('Caregiver support community','Ask your care team about verified local groups (M10).'),button('Return to caregiver assistant',()=>open('chat')))}
+}
+
 $('back').onclick=home;$('helpTop').onclick=()=>open('help');$('restart').onclick=start;for(const [id,cls] of [['nightBtn','night-mode'],['textBtn','big-text']])$(id).onclick=()=>{$(id).setAttribute('aria-pressed',String(document.body.classList.toggle(cls)))};home();refresh();
 </script></body></html>
