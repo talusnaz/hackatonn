@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.2)</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.3)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -988,17 +988,17 @@
 <footer class="demo-footer">
   <div class="notice">
     <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode. <span id="apiDiag" class="muted"></span></span>
-    <span class="ver-tag">v5.2</span>
+    <span class="ver-tag">v5.3</span>
   </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v5.2)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v5.3)</h3>
     <p class="muted" style="margin-top:8px;">
-      Google AI Studio anahtarınızı (<code>AQ....</code> veya <code>AIzaSy...</code>) yapıştırın veya demo linkinin sonuna <code>?key=ANAHTARINIZ</code> ekleyin.
+      Google AI Studio'dan aldığınız <code>AIzaSy...</code> anahtarını yapıştırın (<code>AQ...</code> anahtarlar Gemini v1beta uç noktasında HTTP 400 hatası verir).
     </p>
-    <input type="password" id="geminiKeyInput" placeholder="AQ.... veya AIzaSy..." aria-label="Gemini API Key" />
+    <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." aria-label="Gemini API Key" />
     <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
       <button type="button" class="pill-btn" id="clearApiKey">Temizle</button>
       <button type="button" class="pill-btn" id="closeApiModal">İptal</button>
@@ -1142,7 +1142,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.2)':'OncoEd | Caregiver Companion (v5.2)';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.3)':'OncoEd | Caregiver Companion (v5.3)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1392,7 +1392,7 @@ function recommend(code){state.modules.add(code);}
 
 function triggerMedicationRedLine(){
   const reply=lang==='tr'
-    ? "Güvenlik kurallarımız gereği herhangi bir ilacın (tablet, krem, damla veya kemoterapi ilacı) nasıl uygulanacağı, süresi, dozu veya kullanım saati hakkında talimat veremem. Doğru uygulama şeklini öğrenmek için lütfen doğrudan annenin onkoloji sağlık ekibine veya eczacınıza danışın."
+    ? "Güvenlik kurallarımız gereği herhangi bir ilacın (tablet, krem, damla veya kemoterapi ilacı) nasıl uygulanacağı, süresi, dozu veya kullanım saati hakkında talimat veremem. Doğru uygulama şeklini öğrenmek için lütfen doğrudan onkoloji sağlık ekibine veya eczacınıza danışın."
     : "Under our clinical safety rules, I cannot give instructions on how to apply, dose, time, or administer any medication (tablets, creams, drops, or chemotherapy). Please consult your oncology care team or pharmacist directly.";
   msg('bot',reply,false,'level-2');
   choices([
@@ -1471,13 +1471,11 @@ SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
 }`;
 
-// SUPPORT BOTH AQ... AND AIzaSy... KEYS VIA x-goog-api-key HEADER
 async function getOrderedGeminiModels(apiKey){
   if(state.availableModels && state.availableModels.length)return state.availableModels;
+  const encoded=encodeURIComponent(apiKey);
   try{
-    const listRes=await fetch('https://generativelanguage.googleapis.com/v1beta/models',{
-      headers:{'x-goog-api-key':apiKey}
-    });
+    const listRes=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encoded}`);
     if(listRes.ok){
       const listData=await listRes.json();
       const valid=(listData.models||[]).filter(m=>
@@ -1522,13 +1520,10 @@ async function runGeminiWithProtocol(rawText){
     let data=null;
 
     for(const modelName of modelsToTry.slice(0,5)){
-      const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent`;
+      const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
       const res=await fetch(endpoint,{
         method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'x-goog-api-key':state.apiKey
-        },
+        headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+turnNote}]},
           contents:recentTurns,
@@ -1541,11 +1536,11 @@ async function runGeminiWithProtocol(rawText){
         break;
       }
       const errBody=await res.text().catch(()=>'');
-      lastErr=`HTTP ${res.status}`;
+      lastErr=`HTTP ${res.status}: ${errBody.slice(0,70)}`;
       if(res.status===503 || res.status===429 || res.status===404){
         continue;
       }
-      throw new Error(`HTTP ${res.status}: ${errBody.slice(0,80)}`);
+      throw new Error(lastErr);
     }
 
     if(!data)throw new Error(lastErr || 'API_BUSY');
@@ -1627,6 +1622,27 @@ function runDeterministicFallback(raw){
     return;
   }
 
+  if(/^(selam|merhaba|nasılsın|nasilsin|nbr|ne haber|hi|hello|how are you)[?!.]*$/.test(s)){
+    const reply=lang==='tr'
+      ? "Selam Elira, buradayım. Bugün seni en çok yoran veya aklına takılan ne var?"
+      : "Hi Elira, I am here. What is on your mind or weighing on you most today?";
+    msg('bot',reply);
+    return;
+  }
+
+  if(/(aci cekiyor|agri cekiyor|cok agrisi var|in pain|severe pain)/.test(s)){
+    addAiHealthLog(lang==='tr'?`Hastada ağrı bildirildi: "${raw}"`:`Patient reported pain: "${raw}"`);
+    const reply=lang==='tr'
+      ? "Ağrı bilgisini kayda aldım. İlaç veya ağrı yönetimi için doğrudan onkoloji sağlık ekibinize ulaşmanız en güvenli yol olur; acil bir durum varsa 112'yi arayabilirsiniz."
+      : "I have logged the pain report. For pain or medication guidance, please contact your oncology care team directly, or call 112 if urgent.";
+    msg('bot',reply,false,'level-2');
+    choices([
+      ['View human support options',()=>open('help')],
+      ['View Patient Symptom Log',()=>open('symptoms')]
+    ]);
+    return;
+  }
+
   if(/(artik dayanamiyorum|devam edemiyorum|cok yoruldum|tukendim|bunaldim|yetisemiyorum|can't do this anymore|cannot do this anymore|overwhelmed|exhausted)/.test(s)){
     state.awaitingOverwhelmReason=true;
     const reply=lang==='tr'
@@ -1685,30 +1701,13 @@ function runDeterministicFallback(raw){
     return;
   }
 
-  if(/(basim agriyor|midem bulaniyor|cok halsizim|my head hurts|headache)/.test(s) && !/(annem|babam|mother|father|hasta)/.test(s)){
-    const reply=lang==='tr'
-      ? "Geçmiş olsun Elira. Kendi yorgunluğundan ve uykusuzluktan kaynaklanan bir ağrı mı bu, yoksa hastanın bir şikayetinden mi bahsediyorsun?"
-      : "I am sorry to hear that, Elira. Is this your own headache from exhaustion, or are you describing a symptom your mother is having?";
-    msg('bot',reply);
-    return;
-  }
-
-  if(/(saglik durumuyla ilgili endiseliyim|iyi degil|hasta|sorun|worried about|unwell)/.test(s)){
-    state.awaitingPatientSymptomDetail=true;
-    const reply=lang==='tr'
-      ? "Endişelenmeni çok iyi anlıyorum. Şu an tam olarak nesi var; ağrı, bulantı, ateş veya halsizlik gibi nasıl bir şikayeti bulunuyor?"
-      : "I understand why you are worried. What exactly is going on right now—is there pain, nausea, fever, or fatigue?";
-    msg('bot',reply);
-    return;
-  }
-
   const reply=lang==='tr'
-    ? "Seni anlıyorum Elira. Bu yükü dengede tutabilmek için istersen haftalık planına kendine ait küçük bir mola ekleyebiliriz ya da hastanın durumuyla ilgili paylaşmak istediğin bir şey varsa dinleyebilirim."
-    : "I hear you, Elira. To help keep things manageable, we can add a short break for you to your weekly routine, or I can listen if there is something about the patient's condition you want to share.";
+    ? `"${raw}" notunu duydum Elira. İstersen bunu hastayla ilgili bir gözlem olarak kaydedebilir veya kendine ayıracağın kısa bir mola planlayabiliriz.`
+    : `I noted "${raw}", Elira. We can log this if it is a patient observation, or plan a short break for you.`;
   msg('bot',reply);
   choices([
     ['My Care & Routine',()=>open('routine')],
-    ['Support & Your Rights',()=>open('support')],
+    ['View Patient Symptom Log',()=>open('symptoms')],
     ['View human support options',()=>open('help')]
   ]);
 }
