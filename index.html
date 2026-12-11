@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd Caregiver Companion | Group 1 v3.6</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd Caregiver Companion | Group 1 v3.7</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -751,17 +751,17 @@
     @media(max-width:540px){header{position:static;padding:12px} main{padding:16px 12px 30px}.chat-main{height:580px;border-right:0}.msg{max-width:95%}.workspace-header{padding:12px}.detail-body{padding:16px}.symbol-card{min-height:145px}.chat-messages{padding:12px}.connected-sidebar{max-height:none}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="brand"><div class="brand-badge">OncoEd</div><div><h1>Caregiver Companion <span class="version-pill">v3.6</span></h1><p>Gemini 2.5 Direct Free-Tier Endpoint • Listen-First Triage</p></div></div><div class="top-controls"><label for="language" class="muted" id="languageLabel">Language / Dil</label><select id="language" aria-label="Language / Dil" class="pill-btn"><option value="tr">Türkçe</option><option value="en">English</option></select><button class="pill-btn" id="apiBtn">⚙️ Gemini API: <span id="apiStatus">Bağlı Değil</span></button><button class="pill-btn" id="nightBtn" aria-pressed="false">🌙 Night mode</button><button class="pill-btn" id="textBtn" aria-pressed="false">Aa Larger text</button><button class="pill-btn danger-action" id="helpTop">Human support</button></div></header>
-<main><div class="notice" style="margin-bottom:18px"><strong>Hackathon demonstration only (Build v3.6).</strong> Fictional records, no live OncoEd connection, no medical advice. Routes all keys directly to the free-tier Gemini API endpoint with clinical guardrails and health-only AI Logs.</div>
+<header><div class="brand"><div class="brand-badge">OncoEd</div><div><h1>Caregiver Companion <span class="version-pill">v3.7</span></h1><p>Gemini Auto-Model Discovery • Listen-First & Clinical Guardrails</p></div></div><div class="top-controls"><label for="language" class="muted" id="languageLabel">Language / Dil</label><select id="language" aria-label="Language / Dil" class="pill-btn"><option value="tr">Türkçe</option><option value="en">English</option></select><button class="pill-btn" id="apiBtn">⚙️ Gemini API: <span id="apiStatus">Bağlı Değil</span></button><button class="pill-btn" id="nightBtn" aria-pressed="false">🌙 Night mode</button><button class="pill-btn" id="textBtn" aria-pressed="false">Aa Larger text</button><button class="pill-btn danger-action" id="helpTop">Human support</button></div></header>
+<main><div class="notice" style="margin-bottom:18px"><strong>Hackathon demonstration only (Build v3.7).</strong> Fictional records, no live OncoEd connection, no medical advice. Automatically detects available Gemini Flash models for your key with clinical guardrails and health-only AI Logs.</div>
 <section id="home"><div class="welcome-banner"><h2>Hello Elira. Your needs matter too.</h2><p>Choose one thing you would like help with today.</p></div><div class="symbols-grid" id="homeCards"></div></section>
-<section class="workspace-panel" id="workspace" aria-labelledby="workspaceTitle"><div class="workspace-header"><button class="back-btn" id="back">← Home</button><h3 id="workspaceTitle" tabindex="-1"></h3><span class="muted">v3.6 • Direct Free-Tier Gemini 2.5 + Clinical Guardrails</span></div>
+<section class="workspace-panel" id="workspace" aria-labelledby="workspaceTitle"><div class="workspace-header"><button class="back-btn" id="back">← Home</button><h3 id="workspaceTitle" tabindex="-1"></h3><span class="muted">v3.7 • Auto-Model Gemini + Clinical Guardrails</span></div>
 <div id="chat" class="chat-layout" hidden style="display:none"><div class="chat-main"><div class="chat-messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div><div class="quick-prompts" id="choices" aria-label="Suggested replies"></div><form class="chat-input-bar" id="chatForm"><input id="chatInput" aria-label="Your message" placeholder="Type a short message…" autocomplete="off"><button type="submit">Send</button></form></div><aside class="connected-sidebar"><div class="sidebar-box"><h4>Privacy & Logging Filter <span class="zero-log-tag">Strict</span></h4><p class="muted" style="font-size:0.82rem;line-height:1.45;">Your personal feelings, hypothetical "what if" questions, and financial/family chatter are never stored. Only real patient physical/emotional health events are timestamped into AI Logs.</p></div><div class="sidebar-box"><h4>My weekly routine</h4><ul id="sideRoutine"></ul></div><div class="sidebar-box"><h4>AI Logs (Father's health) <span class="clinical-tag">Auto-stamped</span></h4><ul id="sideAiLogs"></ul></div><div class="sidebar-box"><h4>Manual observations</h4><ul id="sideManualLogs"></ul></div><div class="sidebar-box"><h4>Suggested learning</h4><ul id="sideModules"></ul></div><button class="pill-btn" id="restart">Restart conversation</button></aside></div><div id="detail" class="detail-body"></div></section></main>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v3.6)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v3.7)</h3>
     <p class="muted" style="margin-top:8px;">
-      Google AI Studio anahtarınızı (<code>AQ....</code> veya <code>AIzaSy...</code>) yapıştırın ya da linkin sonuna <code>?key=ANAHTARINIZ</code> ekleyerek açın (adres çubuğundan otomatik gizlenir).
+      Google AI Studio anahtarınızı yapıştırın veya arkadaşlarınıza <code>?key=ANAHTARINIZ</code> parametreli linki gönderin (adres çubuğundan otomatik gizlenir).
     </p>
     <input type="password" id="geminiKeyInput" placeholder="AQ.... veya AIzaSy..." aria-label="Gemini API Key" />
     <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
@@ -778,16 +778,16 @@ const $=id=>document.getElementById(id);
 let lang='tr';
 const translations={
   "Caregiver Companion": "Bakım Veren Destek Asistanı",
-  "Gemini 2.5 Direct Free-Tier Endpoint • Listen-First Triage": "Gemini 2.5 Ücretsiz Katman Bağlantısı • Önce Dinle",
+  "Gemini Auto-Model Discovery • Listen-First & Clinical Guardrails": "Gemini Otomatik Model Seçimi • Önce Dinle & Klinik Sınırlar",
   "🌙 Night mode": "🌙 Gece modu",
   "Aa Larger text": "Aa Büyük yazı",
   "Human support": "İnsan desteği",
-  "Hackathon demonstration only (Build v3.6).": "Yalnızca hackathon demosudur (Sürüm v3.6).",
-  "Fictional records, no live OncoEd connection, no medical advice. Routes all keys directly to the free-tier Gemini API endpoint with clinical guardrails and health-only AI Logs.": "Kurgusal kayıtlar kullanılır; gerçek OncoEd bağlantısı yoktur. Tüm anahtarları doğrudan ücretsiz Gemini API ucuna yönlendirir.",
+  "Hackathon demonstration only (Build v3.7).": "Yalnızca hackathon demosudur (Sürüm v3.7).",
+  "Fictional records, no live OncoEd connection, no medical advice. Automatically detects available Gemini Flash models for your key with clinical guardrails and health-only AI Logs.": "Kurgusal kayıtlar kullanılır; gerçek OncoEd bağlantısı yoktur. Anahtarınıza açık güncel Gemini Flash modelini otomatik seçer.",
   "Hello Elira. Your needs matter too.": "Merhaba Elira. Sizin ihtiyaçlarınız da önemli.",
   "Choose one thing you would like help with today.": "Bugün destek almak istediğiniz bir konu seçin.",
   "← Home": "← Ana sayfa",
-  "v3.6 • Direct Free-Tier Gemini 2.5 + Clinical Guardrails": "v3.6 • Ücretsiz Gemini 2.5 + Klinik Sınırlar",
+  "v3.7 • Auto-Model Gemini + Clinical Guardrails": "v3.7 • Otomatik Model Gemini + Klinik Sınırlar",
   "Conversation": "Konuşma",
   "Suggested replies": "Önerilen yanıtlar",
   "Your message": "Mesajınız",
@@ -925,7 +925,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd Bakım Veren Destek Asistanı | Grup 1 v3.6':'OncoEd Caregiver Companion | Group 1 v3.6';
+  document.title=lang==='tr'?'OncoEd Bakım Veren Destek Asistanı | Grup 1 v3.7':'OncoEd Caregiver Companion | Group 1 v3.7';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -969,6 +969,7 @@ const state={
   observations:[],
   modules:new Set(),
   chatHistory:[],
+  resolvedModel:null,
   awaitingOverwhelmReason:false,
   awaitingFatherSymptomDetail:false,
   started:false,
@@ -1000,7 +1001,7 @@ const cards=[
 
 function updateApiBadge(){
   const active=Boolean(state.apiKey);
-  $('apiStatus').textContent=active?'Gemini 2.5 Aktif':'Anahtar Gir (Kural Modu)';
+  $('apiStatus').textContent=active?'Gemini Aktif':'Anahtar Gir (Kural Modu)';
   $('apiBtn').classList.toggle('active',active);
 }
 updateApiBadge();
@@ -1012,6 +1013,7 @@ $('apiBtn').onclick=()=>{
 $('closeApiModal').onclick=()=>$('apiModal').classList.remove('open');
 $('clearApiKey').onclick=()=>{
   state.apiKey='';
+  state.resolvedModel=null;
   $('geminiKeyInput').value='';
   try{localStorage.removeItem('oncoed_gemini_key');}catch(e){}
   updateApiBadge();
@@ -1019,6 +1021,7 @@ $('clearApiKey').onclick=()=>{
 };
 $('saveApiKey').onclick=()=>{
   state.apiKey=$('geminiKeyInput').value.trim();
+  state.resolvedModel=null;
   try{
     if(state.apiKey)localStorage.setItem('oncoed_gemini_key',state.apiKey);
     else localStorage.removeItem('oncoed_gemini_key');
@@ -1187,13 +1190,39 @@ SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
 }`;
 
-// ALWAYS USE DIRECT FREE-TIER GEMINI DEVELOPER ENDPOINT (AVOIDS VERTEX BILLING REQUIREMENT)
-function getGeminiEndpoint(apiKey){
-  return `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+// AUTO-DISCOVER AVAILABLE GEMINI MODEL FOR THE USER'S KEY (PREVENTS HTTP 404 DEPRECATED MODEL ERRORS)
+async function resolveAvailableGeminiModel(apiKey){
+  if(state.resolvedModel)return state.resolvedModel;
+  const encoded=encodeURIComponent(apiKey);
+  try{
+    const listRes=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encoded}`);
+    if(listRes.ok){
+      const listData=await listRes.json();
+      const valid=(listData.models||[]).filter(m=>
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes('generateContent') &&
+        m.name.includes('gemini') &&
+        !m.name.includes('embedding') &&
+        !m.name.includes('vision')
+      );
+      const preferred=
+        valid.find(m=>m.name.includes('3-flash')) ||
+        valid.find(m=>m.name.includes('2.5-flash-lite')) ||
+        valid.find(m=>m.name.includes('2.5-flash')) ||
+        valid.find(m=>m.name.includes('flash')) ||
+        valid[0];
+      if(preferred){
+        state.resolvedModel=preferred.name; // e.g. "models/gemini-3-flash-preview"
+        $('apiStatus').textContent=`Gemini (${preferred.name.replace('models/','')})`;
+        return state.resolvedModel;
+      }
+    }
+  }catch(e){}
+  return 'models/gemini-3-flash-preview';
 }
 
 async function runGeminiWithProtocol(rawText){
-  const thinking=node('div',lang==='tr'?'Gemini 2.5 düşünüyor…':'Gemini 2.5 thinking…','msg bot');
+  const thinking=node('div',lang==='tr'?'Gemini düşünüyor…':'Gemini thinking…','msg bot');
   $('messages').append(thinking);
   $('messages').scrollTop=$('messages').scrollHeight;
 
@@ -1201,7 +1230,8 @@ async function runGeminiWithProtocol(rawText){
   const recentTurns=state.chatHistory.slice(-12);
 
   try{
-    const endpoint=getGeminiEndpoint(state.apiKey);
+    const modelName=await resolveAvailableGeminiModel(state.apiKey);
+    const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
     const res=await fetch(endpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -1212,6 +1242,7 @@ async function runGeminiWithProtocol(rawText){
       })
     });
     if(!res.ok){
+      state.resolvedModel=null;
       const errBody=await res.text().catch(()=>'');
       throw new Error(`HTTP ${res.status}: ${errBody.slice(0,140)}`);
     }
