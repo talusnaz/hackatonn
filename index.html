@@ -917,7 +917,7 @@
     <button class="pill-btn rail-btn" id="nightBtn" aria-pressed="false">🌙 Night mode</button>
     <button class="pill-btn rail-btn" id="textBtn" aria-pressed="false">Aa Larger text</button>
     <div class="rail-title" style="margin-top:6px;">Assistant Engine</div>
-    <div class="notice" style="padding:10px 12px;font-size:0.84rem;">Yerel Güvenli Mod Aktif (Harici API gerektirmez)</div>
+    <div class="notice" style="padding:10px 12px;font-size:0.84rem;"><span id="engineStatus">AI demo bağlantısı henüz test edilmedi</span></div>
   </aside>
 
   <main>
@@ -940,7 +940,7 @@
           <div class="chat-messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
           <div class="quick-prompts" id="choices" aria-label="Suggested replies"></div>
           <form class="chat-input-bar" id="chatForm">
-            <input id="chatInput" aria-label="Your message" placeholder="Type a short message…" autocomplete="off">
+            <input id="chatInput" aria-label="Your message" placeholder="Type a short message…" autocomplete="off" maxlength="500">
             <button type="submit">Send</button>
           </form>
         </div>
@@ -1079,6 +1079,8 @@ const translations={
   "Remove from my learning list": "Eğitim listemden çıkar",
   "Save to my learning list": "Eğitim listeme ekle",
   "Human support pathways": "Hastane ve insan desteği hatları",
+  "AI: Take a break": "AI: Dinlenme desteği",
+  "AI: Find daily support": "AI: Günlük destek bul",
   "Return to caregiver assistant": "Bakım veren asistanına dön"
 };
 
@@ -1088,9 +1090,54 @@ function formatDate(x){return new Date(x).toLocaleString(lang==='tr'?'tr-TR':'en
 const staticText=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let n=walker.currentNode;if(n.parentElement.closest('script,style,#language,.brand-wordmark,.ver-tag'))continue;let a=n.textContent.trim();if(translations[a])staticText.push([n,n.textContent,a]);}
 const staticAttrs=[];for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of ['aria-label','placeholder'])if(translations[e.getAttribute(a)])staticAttrs.push([e,a,e.getAttribute(a)]);
 let lastChoices=[];
+let aiStatus='idle';
+let aiBusy=false;
+let chatGeneration=0;
+const AI_ENDPOINT='https://oncoed-ai.emrehorlu.workers.dev/';
+const AI_TOPICS={routine:'M3',rest:'M2',support:'M10'};
+function showAiStatus(status=aiStatus){
+  aiStatus=status;
+  const labels={idle:['AI demo: bağlantı henüz test edilmedi','AI demo: connection not yet tested'],loading:['AI demo: yanıt bekleniyor','AI demo: awaiting response'],live:['AI demo: son istek başarılı','AI demo: last request successful'],fallback:['Yerel destek modu (AI kullanılamadı)','Local support mode (AI unavailable)']};
+  $('engineStatus').textContent=labels[status][lang==='tr'?0:1];
+}
+async function askSafeDemoAI(topic){
+  if(aiBusy||!Object.hasOwn(AI_TOPICS,topic))return;
+  const generation=chatGeneration;
+  const requestLang=lang;
+  aiBusy=true;
+  showAiStatus('loading');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  const fallback={routine:['Bugün için üç küçük öncelik belirleyebilirsin.','Choose three small priorities for today.'],rest:['Kendine kısa bir dinlenme aralığı ayırabilirsin.','Set aside a short break for yourself.'],support:['Güvendiğin biriyle konuşmayı düşünebilirsin.','Consider talking to someone you trust.']};
+  const alternative={routine:['Günlük sorumluluklarını bir listeye ayırabilirsin.','Organize your daily responsibilities into a list.'],rest:['Güvendiğin birinden günlük işlerde destek isteyebilirsin.','Ask someone you trust for help with daily tasks.'],support:['Bakım veren destek topluluklarını araştırabilirsin.','Explore caregiver support communities.']};
+  let selected=0, live=false;
+  try{
+    // Only predefined topic and language leave the browser. Never send raw chat or records.
+    const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,language:requestLang}),cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw new Error('unavailable');
+    const data=await response.json();
+    const i=requestLang==='tr'?0:1;
+    if(data.status!=='success'||data.source!=='AI'||data.level!==1||data.module!==AI_TOPICS[topic])throw new Error('invalid');
+    if(data.reply===alternative[topic][i])selected=1;
+    else if(data.reply!==fallback[topic][i])throw new Error('invalid');
+    live=true;
+  }catch{}finally{
+    clearTimeout(timeout);aiBusy=false;
+  }
+  showAiStatus(live?'live':'fallback');
+  if(generation!==chatGeneration)return;
+  const i=lang==='tr'?0:1;
+  const mod=AI_TOPICS[topic];
+  const step=(selected===1?alternative:fallback)[topic][i];
+  const reply=lang==='tr'?`Günlük sorumlulukları taşımak zorlayıcı olabilir. Kendi ihtiyaçların da önemli. ${step} İlgili OncoEd modülü: ${mod}.`:`Daily responsibilities can be demanding. Your own needs matter too. ${step} Related OncoEd module: ${mod}.`;
+  recommend(mod);
+  msg('bot',reply+(lang==='tr'?(live?'\n[AI seçimi]':'\n[Yerel destek]'):(live?'\n[AI selection]':'\n[Local support]')),false,'',mod);
+  choices(getStarterChoices());
+}
 
 function changeLanguage(next){
   lang=next;
+  showAiStatus();
   document.documentElement.lang=lang;
   document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v6.2)':'OncoEd | Caregiver Companion (v6.2)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
@@ -1255,6 +1302,8 @@ function msg(who,txt,fromChoice=false,extraClass='',moduleCode='NONE'){
 function choices(arr){
   lastChoices=arr;
   $('choices').replaceChildren(...arr.map(([title,fn])=>button(title,()=>{
+    if(aiBusy)return;
+    chatGeneration++;
     const translated=t(title);
     msg('user',translated,false);
     fn(translated);
@@ -1264,7 +1313,9 @@ function choices(arr){
 function getStarterChoices(){
   return [
     ['I can’t do this anymore.',txt=>handleUserMessage(txt)],
-    ['I need help planning my day.',txt=>handleUserMessage(txt)],
+    ['I need help planning my day.',()=>askSafeDemoAI('routine')],
+    ['AI: Take a break',()=>askSafeDemoAI('rest')],
+    ['AI: Find daily support',()=>askSafeDemoAI('support')],
     ['I have a medication question.',txt=>handleUserMessage(txt)],
     ['I want to record an observation.',txt=>handleUserMessage(txt)],
     ['I want to find support.',()=>{recommend('M4');recommend('M10');open('support')}],
@@ -1273,6 +1324,7 @@ function getStarterChoices(){
 }
 
 function start(){
+  chatGeneration++;
   state.started=true;
   state.suggestedInChat.clear();
   state.userTurnCount=0;
@@ -1328,7 +1380,7 @@ function triggerLevel3Crisis(reason, logSummary=''){
     }
   }
   msg('bot',reply,false,'level-3');
-  if(logSummary) addAiHealthLog(logSummary);
+  // No automatic health log in the demo; recording requires explicit user action.
   choices([
     ['112 Acil Yardım Bilgileri',()=>open('help')],
     ...getStarterChoices()
@@ -1454,12 +1506,12 @@ function runSmartLocalAssistant(raw){
 
   const directSym=extractPatientSymptom(raw,s);
   if(directSym){
-    addAiHealthLog(directSym);
+    // Do not infer or automatically record patient health observations from chat.
     const mod=canSuggestMod?(/(istahsiz|yemek|beslen|appetite|eat)/.test(s)?'M6':'M3'):'NONE';
     if(mod!=='NONE')recommend(mod);
     const reply=lang==='tr'
-      ? "Bildirdiğin gözlemi tarih ve saat bilgisiyle Hasta Belirti Kayıtlarına ekledim. Şikayetler artarsa doğrudan sağlık ekibinizle iletişime geçmeniz en doğrusudur."
-      : "I recorded this observation in the Patient Symptom Log. Contact your care team if symptoms worsen.";
+      ? "Bu mesajdan kimin belirtisi olduğunu veya klinik durumu doğrulayamam. Hastanın gerçek bir belirtisi varsa onkoloji ekibine danışın. İstersen doğrulanmış bir gözlemi Hasta Belirti Kayıtları bölümünden kendin ekleyebilirsin."
+      : "I cannot verify whose symptom this is or assess it clinically. For an actual patient symptom, contact the oncology team. You can add a verified observation yourself in the Patient Symptom Log.";
     msg('bot',reply,false,'',mod);
     choices([
       ...getStarterChoices(),
@@ -1479,6 +1531,7 @@ function runSmartLocalAssistant(raw){
 }
 
 function handleUserMessage(raw){
+  chatGeneration++;
   const s=normalizeTr(raw);
   if(/(kendimi oldur|intihar|canima kiy|yasamak istemiyorum|kendime zarar|kill myself|suicide|hurt myself|end my life)/.test(s)){
     triggerLevel3Crisis('self_harm');
