@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.6)</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.8)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -870,17 +870,6 @@
       border: 1px solid var(--border);
     }
 
-    .api-card input {
-      width: 100%;
-      padding: 12px;
-      margin: 12px 0;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 1rem;
-    }
-
     .demo-footer {
       width: 100%;
       margin: 0 0 20px;
@@ -987,16 +976,16 @@
 
 <footer class="demo-footer">
   <div class="notice">
-    <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode. <span id="apiDiag" class="muted">[Yerel v3.1 Rehber Motoru]</span></span>
-    <span class="ver-tag">v5.6</span>
+    <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode. <span id="apiDiag" class="muted">[Yerel v3.1 Tam Kapsam Motoru M1–M10]</span></span>
+    <span class="ver-tag">v5.8</span>
   </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Akıllı Rehber Motoru (v5.6)</h3>
+    <h3 id="apiModalTitle">Akıllı Rehber Motoru (v5.8)</h3>
     <p class="muted" style="margin-top:8px;">
-      Bu prototip, harici API anahtarı izni olmadan da sohbet bağlamını hatırlayan, hasta belirti kayıtlarını ayıklayan ve OncoEd v3.1 güvenlik kurallarına göre yönlendirme yapan yerel motorla çalışır.
+      Bu prototip, bağlamı takip eden, M1–M10 tüm eğitim modüllerini sohbet içinde ilgili konuyla eşleştiren ve OncoEd v3.1 güvenlik kurallarına uyan yerel motorla çalışır.
     </p>
     <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:16px;">
       <button type="button" class="primary-btn" id="closeApiModal">Tamam</button>
@@ -1139,7 +1128,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.6)':'OncoEd | Caregiver Companion (v5.6)';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.8)':'OncoEd | Caregiver Companion (v5.8)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1167,7 +1156,6 @@ const state={
   suggestedInChat:new Set(),
   userTurnCount:0,
   lastBotIntent:null,
-  lastUserTopic:null,
   started:false
 };
 
@@ -1229,7 +1217,7 @@ function isCaregiverSelfOrHypothetical(txt){
   const lower=txt.toLowerCase();
   const isHypo=/(ya .*sa|ya .*se|olursa|kusarsa|atesi cikarsa|kotulesirse|farz edelim|diyelim ki|what if|suppose)/.test(lower);
   if(isHypo)return true;
-  const selfOnly=/(benim|kendim|elira|bakim veren|bakim verenin|tukenmislik|burnout|dersler|okul|is yogun|kendi isim|maddi|para|masraf|uykusuz)/.test(lower)
+  const selfOnly=/(benim|kendim|elira|bakim veren|bakim verenin|tukenmislik|burnout|dersler|okul|is yogun|kendi isim|maddi|para|masraf|uykusuz|agir geliyor)/.test(lower)
     && !/(annem|babam|anne|baba|hasta|patient)/.test(lower);
   return selfOnly;
 }
@@ -1318,7 +1306,6 @@ function start(){
   state.suggestedInChat.clear();
   state.userTurnCount=0;
   state.lastBotIntent=null;
-  state.lastUserTopic=null;
   $('messages').replaceChildren();
   const intro=t('Hello Elira. You are a person with needs of your own, not only a caregiver. What would help right now?');
   const el=node('div',undefined,'msg bot');
@@ -1341,15 +1328,16 @@ function menu(){
 
 function recommend(code){state.modules.add(code);}
 
-function triggerMedicationRedLine(isSupplementOrHerb=false){
+function triggerMedicationRedLine(isSupplementOrHerb=false, moduleCode='NONE'){
+  if(moduleCode!=='NONE')recommend(moduleCode);
   const reply=lang==='tr'
     ? (isSupplementOrHerb
-        ? "Bitkisel takviyeler, vitaminler veya bitki çaylarının kanser tedavisiyle etkileşimi konusunda güvenilir bir değerlendirme yapamam; bu konuda mutlaka doğrudan onkoloji sağlık ekibinize veya eczacınıza danışmalısınız."
+        ? "Bitkisel takviyeler, vitaminler veya bitki çaylarının kanser tedavisiyle etkileşimi konusunda tıbbi bir onay ya da değerlendirme yapamam; bu konuda mutlaka doğrudan onkoloji sağlık ekibinize veya eczacınıza danışmalısınız. Sağlık iddialarını değerlendirmek için M5 rehberini inceleyebilirsiniz."
         : "İlaçların dozu, uygulama şekli, sıklığı veya kullanım saati hakkında talimat veremem; doğru kullanım için lütfen doğrudan onkoloji sağlık ekibinize veya eczacınıza danışın.")
     : (isSupplementOrHerb
-        ? "I cannot evaluate interactions between herbal supplements, vitamins, or teas and cancer treatment; please consult your oncology care team or pharmacist directly."
+        ? "I cannot evaluate interactions between herbal supplements, vitamins, or teas and cancer treatment; please consult your oncology care team or pharmacist directly. You can review the M5 guide on evaluating health claims."
         : "I cannot provide instructions on medication dosage, application, timing, or administration; please consult your oncology care team or pharmacist directly.");
-  msg('bot',reply,false,'level-2');
+  msg('bot',reply,false,'level-2',moduleCode);
   choices([
     ['View human support options',()=>open('help')],
     ['View Medication Schedule',()=>open('meds')],
@@ -1415,7 +1403,7 @@ function extractPatientSymptom(raw, s){
 function runSmartLocalAssistant(raw){
   state.userTurnCount++;
   const s=normalizeTr(raw);
-  const canSuggestMod=state.userTurnCount>=3 && state.suggestedInChat.size===0;
+  const canSuggestMod=state.suggestedInChat.size===0;
 
   // 1. LEVEL 3 CRISIS & RED FLAGS
   if(/(kendimi oldur|intihar|canima kiy|yasamak istemiyorum|kendime zarar|kill myself|suicide|hurt myself|end my life)/.test(s)){
@@ -1439,19 +1427,116 @@ function runSmartLocalAssistant(raw){
     return;
   }
 
-  // 2. MEDICATION & SUPPLEMENT / HERB INTERACTION LOCK
+  // 2. MEDICATION & SUPPLEMENT / HERB INTERACTION LOCK (WITH M5)
   if(isSupplementOrHerbQuery(s)){
     state.lastBotIntent=null;
-    triggerMedicationRedLine(true);
+    triggerMedicationRedLine(true, canSuggestMod?'M5':'NONE');
     return;
   }
   if(isMedicationInstructionQuery(s)){
     state.lastBotIntent=null;
-    triggerMedicationRedLine(false);
+    triggerMedicationRedLine(false, 'NONE');
     return;
   }
 
-  // 3. CONTEXTUAL FOLLOW-UP WHEN BOT ASKED TO CLARIFY OVERWHELM / PATIENT STATE
+  // 3. M5: SCIENCE OR STORY? (INTERNET CLAIMS, SUGAR/BREAD MYTHS, ALTERNATIVE TREATMENTS)
+  if(/(internette okudum|sosyal medyada|komsu soyledi|ekmegi kes|sekeri kes|alternatif tedavi|mucize|dogru mu|hurafe|bilimsel mi|science or story|rumor|alternative)/.test(s)){
+    state.lastBotIntent=null;
+    const mod=canSuggestMod?'M5':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "İnternette veya çevreden duyulan tedavi iddiaları kafa karıştırıcı olabilir; tıbbi kararları yalnızca hastanın kendi onkoloji ekibi değerlendirebilir. Güvenilir sağlık bilgisini ayırt etmek için M5 rehberini inceleyebilirsin."
+      : "Health claims heard online or from others can be confusing; only your oncology team can evaluate treatment choices. You can check the M5 guide to evaluate health information.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['Support & Your Rights',()=>open('support')],
+      ['View human support options',()=>open('help')]
+    ]);
+    return;
+  }
+
+  // 4. M1: DIAGNOSIS SHOCK & PSYCHOLOGICAL RESILIENCE ("teşhis", "tanı", "şok", "kabullenemiyorum")
+  if(/(teshis|tani|soktayim|kabullenemiyorum|inanamiyorum|diagnosis|shock|accept)/.test(s)){
+    state.lastBotIntent=null;
+    const mod=canSuggestMod?'M1':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "Teşhis sürecinin yarattığı duygusal ağırlığı ve şoku taşımak hiç kolay değil; bu duygular çok insani. Tanı sonrası dayanıklılık için hazırlanan M1 rehberine göz atabilir veya destek hatlarını inceleyebilirsin."
+      : "Carrying the emotional weight and shock after a diagnosis is deeply challenging. You can explore the M1 guide on psychological resilience after diagnosis.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['Support & Your Rights',()=>open('support')],
+      ['View human support options',()=>open('help')]
+    ]);
+    return;
+  }
+
+  // 5. M7: LIFE AFTER ACTIVE TREATMENT ("kemoterapi bitti", "tedavi bitti", "tedavi sonrası", "kontrol süreci")
+  if(/(tedavi bitti|kemoterapi bitti|radyoterapi bitti|tedavi sonrasi|kontrol sureci|nuks|after treatment|remission|follow-up)/.test(s)){
+    state.lastBotIntent=null;
+    const mod=canSuggestMod?'M7':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "Aktif tedavi tamamlandığında yeni düzene alışmak ve kontrol sürecini yönetmek karmaşık hissettirebilir. Tedavi sonrası yaşam sürecini ele alan M7 rehberine göz atabilirsin."
+      : "Adjusting to life and follow-ups after active treatment ends can bring mixed emotions. You can explore the M7 guide on life after active treatment.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['Support & Your Rights',()=>open('support')],
+      ['My Care & Routine',()=>open('routine')]
+    ]);
+    return;
+  }
+
+  // 6. M8: REFERRAL GAP ("hangi bölüm", "kime başvuracağız", "yönlendirme", "sevk")
+  if(/(hangi bolum|hangi doktor|kime basvur|yonlendirme|sevk|ulasamiyoruz|referral|right service)/.test(s)){
+    state.lastBotIntent=null;
+    const mod=canSuggestMod?'M8':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "Doğru zamanda doğru birime ulaşmaya çalışmak yorucu olabilir. Doğru hizmete yönlendirme adımlarını içeren M8 rehberini ve hastane iletişim hatlarını inceleyebilirsin."
+      : "Finding the right service at the right time can be overwhelming. You can review the M8 guide on closing the referral gap and check hospital contact pathways.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['View human support options',()=>open('help')],
+      ['Support & Your Rights',()=>open('support')]
+    ]);
+    return;
+  }
+
+  // 7. M9: DIGITAL HEALTH TOOLS ("dijital araç", "uygulama", "nasıl takip edeyim", "çizelge", "takvim")
+  if(/(dijital|uygulama|nasil takip|cizelge|takvim|dijital saglik|digital tool|app|track)/.test(s)){
+    state.lastBotIntent=null;
+    const mod=canSuggestMod?'M9':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "Belirti kayıtları, eczane ilaç takibi ve kişisel plan araçlarını bir arada kullanmak günlük yükünü hafifletebilir. Bakım verenler için dijital sağlık araçlarını anlatan M9 rehberine bakabilirsin."
+      : "Using symptom logs, pharmacy schedules, and routine planners together can simplify daily care. You can explore the M9 guide on digital health tools for caregivers.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['View Patient Symptom Log',()=>open('symptoms')],
+      ['Support & Your Rights',()=>open('support')]
+    ]);
+    return;
+  }
+
+  // 8. HEAVY EMOTIONAL BURDEN -> M2
+  if(/(cok ama cok agir|cok agir geliyor|bana agir geliyor|altindan kalkamiyorum|tasiyamiyorum|bunaltiyor|too heavy|weighs so heavily)/.test(s)){
+    state.lastBotIntent=null;
+    const mod=canSuggestMod?'M2':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "Bu yükün sana ne kadar ağır geldiğini duyuyorum Elira; yalnız değilsin. Kendini tamamen tüketmeden nefes alabilmen için M2 rehberine göz atabilir, istersen haftalık planına kendine ait küçük bir mola ekleyebiliriz."
+      : "I hear how heavy this feels for you, Elira; you are not alone. You can check the M2 guide or add a short break for yourself in your weekly plan.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['My Care & Routine',()=>open('routine')],
+      ['Support & Your Rights',()=>open('support')],
+      ['View human support options',()=>open('help')]
+    ]);
+    return;
+  }
+
+  // 9. CONTEXTUAL FOLLOW-UP WHEN BOT ASKED TO CLARIFY OVERWHELM / PATIENT STATE
   if(state.lastBotIntent==='clarify_overwhelm'){
     state.lastBotIntent=null;
     if(/(anne|baba|hasta|durumu|belirti|ates|agri|bulanti|patient|mother|father)/.test(s)){
@@ -1500,7 +1585,7 @@ function runSmartLocalAssistant(raw){
     }
   }
 
-  // 4. DIRECT PATIENT SYMPTOM LOGGING IF CLEARLY REPORTED
+  // 10. DIRECT PATIENT SYMPTOM LOGGING IF CLEARLY REPORTED (M6 FOR NUTRITION/APPETITE, M3 OTHERWISE)
   const directSym=extractPatientSymptom(raw,s);
   if(directSym){
     addAiHealthLog(directSym);
@@ -1517,7 +1602,7 @@ function runSmartLocalAssistant(raw){
     return;
   }
 
-  // 5. OVERWHELM / CANNOT DO THIS ANYMORE (CLARIFY FIRST)
+  // 11. OVERWHELM / CANNOT DO THIS ANYMORE (CLARIFY FIRST)
   if(/(artik dayanamiyorum|devam edemiyorum|cok yoruldum|tukendim|bunaldim|yetisemiyorum|can't do this anymore|cannot do this anymore|overwhelmed|exhausted)/.test(s)){
     state.lastBotIntent='clarify_overwhelm';
     const reply=lang==='tr'
@@ -1531,7 +1616,7 @@ function runSmartLocalAssistant(raw){
     return;
   }
 
-  // 6. GREETINGS / HOW ARE YOU
+  // 12. GREETINGS / HOW ARE YOU
   if(/^(selam|merhaba|nasılsın|nasilsin|nbr|ne haber|hi|hello|how are you)[?!.]*$/.test(s)){
     const reply=lang==='tr'
       ? "Selam Elira, buradayım. Bugün hem kendi düzenin hem de bakım süreciyle ilgili aklına takılan ne varsa konuşabiliriz."
@@ -1540,7 +1625,7 @@ function runSmartLocalAssistant(raw){
     return;
   }
 
-  // 7. ROUTINE / WORK-CARE BALANCE / APPOINTMENT / RIGHTS / NUTRITION / COMMUNITY
+  // 13. M2 / M3 / M4 / M6 / M10 DIRECT TOPIC MATCHING
   if(/(plan|rutin|mola|ders|okul|is yogun|kendi isim|denge|uykusuz|schedule|routine|break|work|balance)/.test(s)){
     const mod=canSuggestMod?'M2':'NONE';
     if(mod!=='NONE')recommend(mod);
@@ -1583,6 +1668,20 @@ function runSmartLocalAssistant(raw){
     return;
   }
 
+  if(/(beslenme|ne yedireyim|diyet|kilo|yemek|nutrition|diet|food)/.test(s)){
+    const mod=canSuggestMod?'M6':'NONE';
+    if(mod!=='NONE')recommend(mod);
+    const reply=lang==='tr'
+      ? "Tedavi sürecinde beslenme düzenini korumak zorlaşabilir; kişisel diyet planı için onkoloji ekibine veya diyetisyene danışırken genel farkındalık için M6 rehberini inceleyebilirsin."
+      : "Maintaining nutrition during treatment can be hard; consult your care team for personalized diet advice and review the M6 guide for general awareness.";
+    msg('bot',reply,false,'',mod);
+    choices([
+      ['Support & Your Rights',()=>open('support')],
+      ['View human support options',()=>open('help')]
+    ]);
+    return;
+  }
+
   if(/(yalniz|kimsem yok|anlasilmiyorum|topluluk|alone|lonely|community|support)/.test(s)){
     const mod=canSuggestMod?'M10':'NONE';
     if(mod!=='NONE')recommend(mod);
@@ -1597,7 +1696,7 @@ function runSmartLocalAssistant(raw){
     return;
   }
 
-  // 8. GENERAL CONVERSATIONAL CONTINUATION WITHOUT REPEATING IDENTICAL GENERIC LINE
+  // 14. GENERAL CONVERSATIONAL CONTINUATION
   const fallbackVariantsTr=[
     `Söylediğini duydum Elira. Bununla ilgili aklındaki en net soru veya adım ne olsun; birlikte planlayalım mı?`,
     `Anlıyorum Elira. Şu an senin için öncelik kendi dinlenmen ve düzenin mi, yoksa hastayla ilgili not/destek mi?`,
