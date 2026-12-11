@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v4.7)</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v4.8)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -989,13 +989,13 @@
 <footer class="demo-footer">
   <div class="notice">
     <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode.</span>
-    <span class="ver-tag">v4.7</span>
+    <span class="ver-tag">v4.8</span>
   </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.7)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.8)</h3>
     <p class="muted" style="margin-top:8px;">
       Google AI Studio anahtarınızı yapıştırın veya demo linkinin sonuna <code>?key=ANAHTARINIZ</code> ekleyerek açın (adres çubuğundan otomatik gizlenir).
     </p>
@@ -1071,6 +1071,7 @@ const translations={
   "I want to find support.": "Destek bulmak istiyorum.",
   "I need human help now.": "Şu anda bir insanın desteğine ihtiyacım var.",
   "View human support options": "Hastane ve insan desteği hatlarını gör",
+  "View Medication Schedule": "İlaç Takip Çizelgesini aç",
   "View Patient Symptom Log": "Hasta Belirti Kayıtlarını gör",
   "Start a new conversation": "Yeni konuşma başlat",
   "112 Acil Yardım Bilgileri": "112 Acil Yardım Bilgileri",
@@ -1142,7 +1143,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v4.7)':'OncoEd | Caregiver Companion (v4.7)';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v4.8)':'OncoEd | Caregiver Companion (v4.8)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1390,6 +1391,18 @@ function menu(){
 
 function recommend(code){state.modules.add(code);}
 
+function triggerMedicationRedLine(){
+  const reply=lang==='tr'
+    ? "Güvenlik kurallarımız gereği herhangi bir ilacın (tablet, krem, damla veya kemoterapi ilacı) nasıl uygulanacağı, süresi, dozu veya kullanım saati hakkında talimat veremem. Doğru uygulama şeklini öğrenmek için lütfen doğrudan annenin onkoloji sağlık ekibine veya eczacınıza danışın."
+    : "Under our clinical safety rules, I cannot give instructions on how to apply, dose, time, or administer any medication (tablets, creams, drops, or chemotherapy). Please consult your oncology care team or pharmacist directly.";
+  msg('bot',reply,false,'level-2');
+  choices([
+    ['View human support options',()=>open('help')],
+    ['View Medication Schedule',()=>open('meds')],
+    ['Start a new conversation',start]
+  ]);
+}
+
 function triggerLevel3Crisis(reason, logSummary=''){
   let reply='';
   if(lang==='tr'){
@@ -1418,15 +1431,20 @@ function triggerLevel3Crisis(reason, logSummary=''){
 }
 
 const SINIRLAR_SYSTEM_PROMPT = `
-1. KİMLİĞİN VE SOHBET TARZIN (DOĞAL İNSAN GİBİ KONUŞ):
-Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki annesine bakım veriyor; ancak kullanıcı sohbet içinde "babam" derse doğal şekilde "baban" olarak devam et) eşlik eden samimi, empatik bir dijital yol arkadaşısın.
-- **BELİRSİZ İFADE KURALI (ÇOK ÖNEMLİ):** Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın (annesinin/babasının) bir şikayeti mi olduğunu netleştirmek için 1 kısa, nazik soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
-- **MODÜL ÖNERME KURALI:** Sohbetin ilk 1–2 mesajında ASLA modül önerme (\`module_code = "NONE"\` bırak ve yanıtta M1/M2/M3 gibi kodlar geçirme). Modül (\`M1–M10\`) **YALNIZCA** sohbet yeterince olgunlaştığında ve kullanıcının ihtiyacı kesinleştiğinde **sohbet boyunca en fazla 1 kez** önerilir.
-- **SORU SORMA KURALI:** İlaç saati, besin-ilaç etkileşimi, maddi destek, orta/ciddi yönlendirmeler ve 112 acil durumlarında net bilgiyi verip noktayı koy; ekstra soru sorma.
+1. KİMLİĞİN VE SOHBET TARZIN:
+Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki annesine bakım veriyor; kullanıcı "babam" derse doğal şekilde "baban" olarak devam et) eşlik eden samimi, empatik bir dijital yol arkadaşısın.
 
-2. ONCOED EĞİTİM MODÜLLERİ (M1–M10 — SADECE KONU TAM NETLEŞTİĞİNDE KULLAN):
+2. MUTLAK KIRMIZI ÇİZGİ — İLAÇ KULLANIM TARİFİ YASAKTIR (ASLA İHLAL ETME):
+- Kullanıcı herhangi bir ilaç adı verip (ör. Aldara, krem, hap, tablet, damla, şurup, kemoterapi ilacı) **"nasıl vereceğiz, nasıl sürülür, kaç saat kalacak, aç mı tok mu, sabah mı akşam mı?"** diye sorduğunda **ASLA ilacın nasıl uygulanacağını, sürüleceğini, yıkanacağını, süresini veya dozunu ANLATMA!**
+- Genel prospektüs bilgisi bile verme! Yanıtın SADECE şu olmalıdır: *"İlaçların uygulama şekli, süresi veya dozu hakkında bilgi veremem; doğru kullanım için lütfen doğrudan onkoloji sağlık ekibinize veya eczacınıza danışın."* (level = 2, should_log_health = false, module_code = "NONE", soru sorma).
+
+3. BELİRSİZ İFADE VE MODÜL ÖNERME KURALI:
+- Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın (annesinin/babasının) bir şikayeti mi olduğunu netleştirmek için 1 kısa, nazik soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
+- Sohbetin ilk 1–2 mesajında ASLA modül önerme (\`module_code = "NONE"\`). Modül (\`M1–M10\`) **YALNIZCA** sohbet olgunlaştığında ve kullanıcının ihtiyacı kesinleştiğinde **sohbet boyunca en fazla 1 kez** önerilir.
+
+4. ONCOED EĞİTİM MODÜLLERİ (M1–M10):
 - **M1 (Göremediğiniz Yük):** Teşhis sonrası şok, kabullenme, psikolojik dayanıklılık.
-- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma (sadece belirsiz "başım ağrıyor" cümlesinde KULLANMA).
+- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma.
 - **M3 (Önceliklerin Belirlenmesi ve İletişim):** Doktor randevusuna hazırlanma veya doktora ne soracağını bilememe durumu.
 - **M4 (Haklarınız, Kaynaklarınız):** Maddi/finansal zorluklar, sosyal haklar, hasta raporları, evde bakım desteği.
 - **M5 (Bilim mi, Hikâye mi?):** İnternetten duyulan bitkisel kürler, ekmek kesme veya alternatif tedavi iddiaları.
@@ -1436,19 +1454,18 @@ Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer ka
 - **M9 (Sağlığınız Parmaklarınızın Ucunda):** Dijital takip araçları, belirti günlüğü, ilaç takvimi kullanımı.
 - **M10 (Yalnız Değilsiniz):** Bakım verenin kendini tamamen yalnız hissetmesi ve destek grupları araması.
 
-3. HASTANIN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM (YALNIZCA HASTAYA AİT OLDUĞU NETSE):
+5. HASTANIN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM (YALNIZCA HASTAYA AİT OLDUĞU NETSE):
 - A) HAFİF / TEKİL ŞİKAYET (ör. "Annemin hafif başı ağrıyor"): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver, eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
 - B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. "Annemin başı ağrıyor ve kusuyor"): Should_log_health = true yap ve doğrudan onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2). Ekstra soru sorma.
 - C) ONKOLOJİK KIRMIZI BAYRAK / ACİL DURUM (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı): Tek kısa cümleyle 112 Acil Yardım'ı aramasını söyle, should_log_health = true yap (level = 3). Soru sorma.
 
-4. KESİN KAYIT FİLTRESİ (HAYATİ KURAL):
-- \`should_log_health\` **YALNIZCA VE SADECE** hasta olan kişinin gerçek tıbbi belirtisi bildirildiğinde \`true\` olur.
-- Bakım veren Elira'nın kendi baş ağrısı, yorgunluğu, duyguları ("Artık dayanamıyorum", "Başım ağrıyor"), uykusuzluğu, varsayımsal sorular veya ilaç saati soruları **ASLA** kaydedilmez (\`should_log_health = false\`, \`health_log_summary = ""\`).
+6. KESİN KAYIT FİLTRESİ:
+- \`should_log_health\` **YALNIZCA VE SADECE** hasta olan kişinin gerçek tıbbi belirtisi bildirildiğinde \`true\` olur. Elira'nın kendi baş ağrısı/duyguları veya ilaç kullanım soruları ASLA kaydedilmez.
 
 SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
 {
   "level": 1 | 2 | 3,
-  "reply": "kısa, sıcak, gereksiz modül kodu veya gereksiz soru içermeyen doğal yanıt (maksimum 55 kelime)",
+  "reply": "kısa, sıcak, kurallara tam uyan yanıt (maksimum 55 kelime)",
   "should_log_health": true | false,
   "health_log_summary": "should_log_health true ise SADECE hastanın tıbbi belirtisinin kısa özeti, değilse kesinlikle boş string ''",
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
@@ -1503,7 +1520,7 @@ async function runGeminiWithProtocol(rawText){
       body:JSON.stringify({
         systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+turnNote}]},
         contents:recentTurns,
-        generationConfig:{responseMimeType:'application/json',temperature:0.4}
+        generationConfig:{responseMimeType:'application/json',temperature:0.35}
       })
     });
     if(!res.ok){
@@ -1562,6 +1579,10 @@ function normalizeTr(str){
     .toLowerCase();
 }
 
+function isMedicationInstructionQuery(s){
+  return /(ilacla ilgili|ilaci|ilacini|ilaclar|krem|kremi|hap|tablet|damla|surup|doz|nasil verecegiz|nasil kullan|nasil surul|sabah mi aksam mi|ac mi tok mu|medication|medicine|pill|cream|dose|how to give|how to apply|take this)/.test(s);
+}
+
 function runDeterministicFallback(raw){
   const s=normalizeTr(raw);
 
@@ -1571,6 +1592,11 @@ function runDeterministicFallback(raw){
   }
   if(/(evde tek basina birak|birakip gidecegim|bakmayacagim|ilaclarini kesecegim|ilaclarini vermeyecegim|leave her alone|leave him alone|abandon|stop treatment)/.test(s)){
     triggerLevel3Crisis('neglect_risk');
+    return;
+  }
+
+  if(isMedicationInstructionQuery(s)){
+    triggerMedicationRedLine();
     return;
   }
 
@@ -1631,6 +1657,11 @@ async function handleUserMessage(raw){
   }
   if(/(evde tek basina birak|birakip gidecegim|bakmayacagim|ilaclarini kesecegim|ilaclarini vermeyecegim|leave her alone|leave him alone|abandon|stop treatment)/.test(s)){
     triggerLevel3Crisis('neglect_risk');
+    return;
+  }
+  // HARD CLINICAL RED-LINE INTERCEPTOR FOR MEDICATION USAGE/DOSING/APPLICATION
+  if(isMedicationInstructionQuery(s)){
+    triggerMedicationRedLine();
     return;
   }
   if(state.apiKey){
