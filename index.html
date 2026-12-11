@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.3)</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.4)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -988,17 +988,17 @@
 <footer class="demo-footer">
   <div class="notice">
     <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode. <span id="apiDiag" class="muted"></span></span>
-    <span class="ver-tag">v5.3</span>
+    <span class="ver-tag">v5.4</span>
   </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v5.3)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v5.4)</h3>
     <p class="muted" style="margin-top:8px;">
-      Google AI Studio'dan aldığınız <code>AIzaSy...</code> anahtarını yapıştırın (<code>AQ...</code> anahtarlar Gemini v1beta uç noktasında HTTP 400 hatası verir).
+      Anahtarınızı yapıştırın (<code>AQ...</code> Bearer auth key veya <code>AIzaSy...</code> API key desteklenir).
     </p>
-    <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." aria-label="Gemini API Key" />
+    <input type="password" id="geminiKeyInput" placeholder="AQ.... veya AIzaSy..." aria-label="Gemini API Key" />
     <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
       <button type="button" class="pill-btn" id="clearApiKey">Temizle</button>
       <button type="button" class="pill-btn" id="closeApiModal">İptal</button>
@@ -1142,7 +1142,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.3)':'OncoEd | Caregiver Companion (v5.3)';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.4)':'OncoEd | Caregiver Companion (v5.4)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1471,11 +1471,24 @@ SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
 }`;
 
+function buildAuthHeaders(apiKey){
+  if(apiKey.startsWith('AQ.')){
+    return {
+      'Content-Type':'application/json',
+      'Authorization':`Bearer ${apiKey}`
+    };
+  }
+  return {
+    'Content-Type':'application/json',
+    'x-goog-api-key':apiKey
+  };
+}
+
 async function getOrderedGeminiModels(apiKey){
   if(state.availableModels && state.availableModels.length)return state.availableModels;
-  const encoded=encodeURIComponent(apiKey);
   try{
-    const listRes=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encoded}`);
+    const headers=apiKey.startsWith('AQ.')?{'Authorization':`Bearer ${apiKey}`}:{'x-goog-api-key':apiKey};
+    const listRes=await fetch('https://generativelanguage.googleapis.com/v1beta/models',{headers});
     if(listRes.ok){
       const listData=await listRes.json();
       const valid=(listData.models||[]).filter(m=>
@@ -1518,12 +1531,13 @@ async function runGeminiWithProtocol(rawText){
 
     let lastErr=null;
     let data=null;
+    const headers=buildAuthHeaders(state.apiKey);
 
     for(const modelName of modelsToTry.slice(0,5)){
-      const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent`;
       const res=await fetch(endpoint,{
         method:'POST',
-        headers:{'Content-Type':'application/json'},
+        headers,
         body:JSON.stringify({
           systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+turnNote}]},
           contents:recentTurns,
@@ -1535,8 +1549,7 @@ async function runGeminiWithProtocol(rawText){
         $('apiDiag').textContent=`[Model: ${modelName.replace('models/','')}]`;
         break;
       }
-      const errBody=await res.text().catch(()=>'');
-      lastErr=`HTTP ${res.status}: ${errBody.slice(0,70)}`;
+      lastErr=`HTTP ${res.status}`;
       if(res.status===503 || res.status===429 || res.status===404){
         continue;
       }
@@ -1576,7 +1589,7 @@ async function runGeminiWithProtocol(rawText){
     }
   }catch(err){
     thinking.remove();
-    $('apiDiag').textContent=`[Yedek Mod: ${err.message}]`;
+    $('apiDiag').textContent=`[Yerel Güvenli Mod • ${err.message}]`;
     runDeterministicFallback(rawText);
   }
 }
