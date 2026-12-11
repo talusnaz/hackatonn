@@ -1,10 +1,10 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd Caregiver Companion | Group 1 v3.8</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd Caregiver Companion | Group 1 v4.1</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
       --surface-soft: #eef3f7;
       --text: #16222c;
-      --text-muted: #526373;
+      --text-muted: #4b5d6c;
       --primary: #1b6ca8;
       --primary-soft: #e3f1fb;
       --teal: #0f766e;
@@ -14,8 +14,17 @@
       --danger: #b91c1c;
       --danger-soft: #fee2e2;
       --border: #d8e2ea;
-      --shadow: 0 6px 20px rgba(15, 35, 55, 0.07);
-      --radius: 20px;
+      --shadow: 0 6px 18px rgba(15, 35, 55, 0.08);
+      --radius: 22px;
+
+      /* DISTINCT COLOR-CODED HOME TILE PALETTE */
+      --tile-chat-bg: #dbeafe; --tile-chat-border: #2563eb; --tile-chat-accent: #1d4ed8;
+      --tile-routine-bg: #ccfbf1; --tile-routine-border: #0d9488; --tile-routine-accent: #0f766e;
+      --tile-meds-bg: #ede9fe; --tile-meds-border: #7c3aed; --tile-meds-accent: #6d28d9;
+      --tile-symptoms-bg: #fef3c7; --tile-symptoms-border: #d97706; --tile-symptoms-accent: #b45309;
+      --tile-report-bg: #e0f2fe; --tile-report-border: #0284c7; --tile-report-accent: #0369a1;
+      --tile-support-bg: #dcfce7; --tile-support-border: #16a34a; --tile-support-accent: #15803d;
+      --tile-help-bg: #fee2e2; --tile-help-border: #dc2626; --tile-help-accent: #b91c1c;
     }
 
     body.night-mode {
@@ -34,6 +43,14 @@
       --danger-soft: #3f1919;
       --border: #2b3d52;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+      --tile-chat-bg: #172c46; --tile-chat-border: #3b82f6; --tile-chat-accent: #93c5fd;
+      --tile-routine-bg: #133535; --tile-routine-border: #14b8a6; --tile-routine-accent: #5eead4;
+      --tile-meds-bg: #261e42; --tile-meds-border: #8b5cf6; --tile-meds-accent: #c4b5fd;
+      --tile-symptoms-bg: #362814; --tile-symptoms-border: #f59e0b; --tile-symptoms-accent: #fcd34d;
+      --tile-report-bg: #143044; --tile-report-border: #38bdf8; --tile-report-accent: #7dd3fc;
+      --tile-support-bg: #153323; --tile-support-border: #22c55e; --tile-support-accent: #86efac;
+      --tile-help-bg: #3b191d; --tile-help-border: #ef4444; --tile-help-accent: #fca5a5;
     }
 
     * {
@@ -174,51 +191,75 @@
 
     .symbol-card {
       background: var(--surface);
-      border: 2px solid var(--border);
+      border: 2.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 20px;
+      padding: 22px 20px;
       box-shadow: var(--shadow);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 185px;
-      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      min-height: 155px;
+      transition: transform 0.15s, box-shadow 0.2s;
       position: relative;
       text-align: left;
     }
 
     .symbol-card:hover {
       transform: translateY(-3px);
-      border-color: var(--primary);
     }
 
-    .symbol-card.ai-primary {
-      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
-      border-color: var(--primary);
-    }
+    /* INDIVIDUAL COLOR-CODED CARDS */
+    .symbol-card.tile-chat { background: var(--tile-chat-bg); border-color: var(--tile-chat-border); }
+    .symbol-card.tile-chat .big-icon, .symbol-card.tile-chat h3 { color: var(--tile-chat-accent); }
 
-    .symbol-card.danger-card {
-      border-color: var(--danger);
-      background: linear-gradient(135deg, var(--danger-soft), var(--surface));
-    }
+    .symbol-card.tile-routine { background: var(--tile-routine-bg); border-color: var(--tile-routine-border); }
+    .symbol-card.tile-routine .big-icon, .symbol-card.tile-routine h3 { color: var(--tile-routine-accent); }
+
+    .symbol-card.tile-meds { background: var(--tile-meds-bg); border-color: var(--tile-meds-border); }
+    .symbol-card.tile-meds .big-icon, .symbol-card.tile-meds h3 { color: var(--tile-meds-accent); }
+
+    .symbol-card.tile-symptoms { background: var(--tile-symptoms-bg); border-color: var(--tile-symptoms-border); }
+    .symbol-card.tile-symptoms .big-icon, .symbol-card.tile-symptoms h3 { color: var(--tile-symptoms-accent); }
+
+    .symbol-card.tile-report { background: var(--tile-report-bg); border-color: var(--tile-report-border); }
+    .symbol-card.tile-report .big-icon, .symbol-card.tile-report h3 { color: var(--tile-report-accent); }
+
+    .symbol-card.tile-support { background: var(--tile-support-bg); border-color: var(--tile-support-border); }
+    .symbol-card.tile-support .big-icon, .symbol-card.tile-support h3 { color: var(--tile-support-accent); }
+
+    .symbol-card.tile-help { background: var(--tile-help-bg); border-color: var(--tile-help-border); }
+    .symbol-card.tile-help .big-icon, .symbol-card.tile-help h3 { color: var(--tile-help-accent); }
 
     .big-icon {
-      font-size: 2.7rem;
-      line-height: 1;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    body.night-mode .big-icon {
+      background: rgba(15, 23, 32, 0.55);
     }
 
     .symbol-card h3 {
       font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
+      font-weight: 800;
+      margin-bottom: 4px;
     }
 
     .symbol-card p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.4;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      opacity: 0.85;
+      line-height: 1.3;
     }
 
     .workspace-panel {
@@ -525,7 +566,6 @@
       color: #fff;
     }
 
-    /* DIRECT ONE-TAP 112 EMERGENCY CALL BUTTON INSIDE CHAT */
     .call-112-btn {
       display: flex;
       align-items: center;
@@ -549,6 +589,29 @@
     .call-112-btn:hover {
       background: #b91c1c;
       transform: translateY(-1px);
+    }
+
+    .module-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .module-cta-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .log-whisper {
@@ -774,18 +837,18 @@
     .big-text main{font-size:1.18rem}
     .big-text .msg,.big-text .prompt-chip,.big-text .symbol-card p,.big-text .notice{font-size:1.1rem}
     .big-text .chat-main{height:650px}
-    @media(max-width:540px){header{position:static;padding:12px} main{padding:16px 12px 30px}.chat-main{height:580px;border-right:0}.msg{max-width:95%}.workspace-header{padding:12px}.detail-body{padding:16px}.symbol-card{min-height:145px}.chat-messages{padding:12px}.connected-sidebar{max-height:none}}
+    @media(max-width:540px){header{position:static;padding:12px} main{padding:16px 12px 30px}.chat-main{height:580px;border-right:0}.msg{max-width:95%}.workspace-header{padding:12px}.detail-body{padding:16px}.symbol-card{min-height:130px}.chat-messages{padding:12px}.connected-sidebar{max-height:none}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="brand"><div class="brand-badge">OncoEd</div><div><h1>Caregiver Companion <span class="version-pill">v3.8</span></h1><p>Direct 112 Call Action • Auto-Model Gemini & Clinical Guardrails</p></div></div><div class="top-controls"><label for="language" class="muted" id="languageLabel">Language / Dil</label><select id="language" aria-label="Language / Dil" class="pill-btn"><option value="tr">Türkçe</option><option value="en">English</option></select><button class="pill-btn" id="apiBtn">⚙️ Gemini API: <span id="apiStatus">Bağlı Değil</span></button><button class="pill-btn" id="nightBtn" aria-pressed="false">🌙 Night mode</button><button class="pill-btn" id="textBtn" aria-pressed="false">Aa Larger text</button><button class="pill-btn danger-action" id="helpTop">Human support</button></div></header>
-<main><div class="notice" style="margin-bottom:18px"><strong>Hackathon demonstration only (Build v3.8).</strong> Fictional records, no live OncoEd connection, no medical advice. Level 3 emergencies stop conversational questioning and display a direct one-tap 112 call button.</div>
+<header><div class="brand"><div class="brand-badge">OncoEd</div><div><h1>Caregiver Companion <span class="version-pill">v4.1</span></h1><p>Color-Coded Accessible UI • M1–M10 Routing & One-Tap 112</p></div></div><div class="top-controls"><label for="language" class="muted" id="languageLabel">Language / Dil</label><select id="language" aria-label="Language / Dil" class="pill-btn"><option value="tr">Türkçe</option><option value="en">English</option></select><button class="pill-btn" id="apiBtn">⚙️ Gemini API: <span id="apiStatus">Bağlı Değil</span></button><button class="pill-btn" id="nightBtn" aria-pressed="false">🌙 Night mode</button><button class="pill-btn" id="textBtn" aria-pressed="false">Aa Larger text</button><button class="pill-btn danger-action" id="helpTop">Human support</button></div></header>
+<main><div class="notice" style="margin-bottom:18px"><strong>Hackathon demonstration only (Build v4.1).</strong> Fictional records, no live OncoEd connection, no medical advice. Color-coded minimalist tiles with short clear labels, topic-aware M1–M10 buttons, and one-tap 112 action.</div>
 <section id="home"><div class="welcome-banner"><h2>Hello Elira. Your needs matter too.</h2><p>Choose one thing you would like help with today.</p></div><div class="symbols-grid" id="homeCards"></div></section>
-<section class="workspace-panel" id="workspace" aria-labelledby="workspaceTitle"><div class="workspace-header"><button class="back-btn" id="back">← Home</button><h3 id="workspaceTitle" tabindex="-1"></h3><span class="muted">v3.8 • One-Tap 112 Action + Gemini Guardrails</span></div>
+<section class="workspace-panel" id="workspace" aria-labelledby="workspaceTitle"><div class="workspace-header"><button class="back-btn" id="back">← Home</button><h3 id="workspaceTitle" tabindex="-1"></h3><span class="muted">v4.1 • Accessible Color Tiles & Smart M1–M10</span></div>
 <div id="chat" class="chat-layout" hidden style="display:none"><div class="chat-main"><div class="chat-messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div><div class="quick-prompts" id="choices" aria-label="Suggested replies"></div><form class="chat-input-bar" id="chatForm"><input id="chatInput" aria-label="Your message" placeholder="Type a short message…" autocomplete="off"><button type="submit">Send</button></form></div><aside class="connected-sidebar"><div class="sidebar-box"><h4>Privacy & Logging Filter <span class="zero-log-tag">Strict</span></h4><p class="muted" style="font-size:0.82rem;line-height:1.45;">Your personal feelings, hypothetical "what if" questions, and financial/family chatter are never stored. Only real patient physical/emotional health events are timestamped into AI Logs.</p></div><div class="sidebar-box"><h4>My weekly routine</h4><ul id="sideRoutine"></ul></div><div class="sidebar-box"><h4>AI Logs (Father's health) <span class="clinical-tag">Auto-stamped</span></h4><ul id="sideAiLogs"></ul></div><div class="sidebar-box"><h4>Manual observations</h4><ul id="sideManualLogs"></ul></div><div class="sidebar-box"><h4>Suggested learning</h4><ul id="sideModules"></ul></div><button class="pill-btn" id="restart">Restart conversation</button></aside></div><div id="detail" class="detail-body"></div></section></main>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v3.8)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.1)</h3>
     <p class="muted" style="margin-top:8px;">
       Google AI Studio anahtarınızı yapıştırın veya arkadaşlarınıza <code>?key=ANAHTARINIZ</code> parametreli linki gönderin (adres çubuğundan otomatik gizlenir).
     </p>
@@ -804,16 +867,16 @@ const $=id=>document.getElementById(id);
 let lang='tr';
 const translations={
   "Caregiver Companion": "Bakım Veren Destek Asistanı",
-  "Direct 112 Call Action • Auto-Model Gemini & Clinical Guardrails": "Doğrudan 112 Arama Butonu • Otomatik Gemini & Klinik Sınırlar",
+  "Color-Coded Accessible UI • M1–M10 Routing & One-Tap 112": "Renk Kodlu Sade Arayüz • M1–M10 Modülleri & Tek Tıkla 112",
   "🌙 Night mode": "🌙 Gece modu",
   "Aa Larger text": "Aa Büyük yazı",
   "Human support": "İnsan desteği",
-  "Hackathon demonstration only (Build v3.8).": "Yalnızca hackathon demosudur (Sürüm v3.8).",
-  "Fictional records, no live OncoEd connection, no medical advice. Level 3 emergencies stop conversational questioning and display a direct one-tap 112 call button.": "Kurgusal kayıtlar kullanılır; gerçek OncoEd bağlantısı yoktur. Seviye 3 acil durumlarda soru sormayı keser ve doğrudan tek tıkla 112 arama butonu gösterir.",
+  "Hackathon demonstration only (Build v4.1).": "Yalnızca hackathon demosudur (Sürüm v4.1).",
+  "Fictional records, no live OncoEd connection, no medical advice. Color-coded minimalist tiles with short clear labels, topic-aware M1–M10 buttons, and one-tap 112 action.": "Kurgusal kayıtlar kullanılır; gerçek OncoEd bağlantısı yoktur. Her biri farklı renkte sade kutular, akıllı M1–M10 butonları ve tek tıkla 112 arama özelliği içerir.",
   "Hello Elira. Your needs matter too.": "Merhaba Elira. Sizin ihtiyaçlarınız da önemli.",
   "Choose one thing you would like help with today.": "Bugün destek almak istediğiniz bir konu seçin.",
   "← Home": "← Ana sayfa",
-  "v3.8 • One-Tap 112 Action + Gemini Guardrails": "v3.8 • Tek Tıkla 112 Arama + Klinik Sınırlar",
+  "v4.1 • Accessible Color Tiles & Smart M1–M10": "v4.1 • Renk Kodlu Kartlar & Akıllı M1–M10",
   "Conversation": "Konuşma",
   "Suggested replies": "Önerilen yanıtlar",
   "Your message": "Mesajınız",
@@ -849,19 +912,19 @@ const translations={
   "You Are Not Alone": "Yalnız Değilsiniz",
   "Support communities": "Destek toplulukları",
   "Caregiver Assistant": "Bakım Veren Asistanı",
-  "Talk about your needs and build a manageable plan.": "İhtiyaçlarınızı konuşun ve uygulanabilir bir plan oluşturun.",
+  "AI chat & daily support": "Yapay zekâ sohbeti",
   "My Care & Routine": "Kişisel Bakım ve Planım",
-  "Alarm-style weekly slots for breaks, meals or prep.": "Molalar, yemek veya randevu hazırlığı için alarm tarzı haftalık plan.",
+  "Breaks & weekly alarms": "Mola ve haftalık alarmlar",
   "Medication Schedule": "İlaç Takip Çizelgesi",
-  "Auto-synced at pharmacy dispensing • Refill countdown & rules.": "Eczane tesliminde otomatik işlenir • Kalan gün sayacı ve temin kuralları.",
+  "Pharmacy sync & refills": "Eczane takibi ve kalan gün",
   "Patient Symptom Log": "Hasta Belirti Kayıtları",
-  "Manual entries + Auto-timestamped AI Logs (Health & mood only).": "Manuel girişler + Otomatik damgalı AI Logs (Sadece sağlık ve ruhsal durum).",
+  "Health & mood notes": "Sağlık ve ruhsal notlar",
   "Doctor Visit Summary": "Doktor Randevusu Özeti",
-  "1-minute clinical visit brief compiled from 2-week logs.": "2 haftalık kayıtlardan derlenen 1 dakikalık doktor randevu özeti.",
+  "1-minute visit brief": "1 dakikalık randevu özeti",
   "Support & Your Rights": "Destek ve Haklarınız",
-  "Explore OncoEd module references (M1–M10).": "OncoEd eğitim modüllerini inceleyin (M1–M10).",
+  "OncoEd guides (M1–M10)": "OncoEd rehberleri (M1–M10)",
   "Contact Human Support": "İnsan Desteğine Ulaşın",
-  "Find the appropriate human support pathway.": "Uygun insan desteğine nasıl ulaşacağınızı öğrenin.",
+  "112 & care team contacts": "112 ve sağlık ekibi hatları",
   "Nothing added yet": "Henüz bir kayıt yok",
   "Hello Elira. You are a person with needs of your own, not only a caregiver. What would help right now?": "Merhaba Elira. Siz yalnızca bakım veren değil, kendi ihtiyaçları olan bir bireysiniz. Şu anda size ne yardımcı olabilir?",
   "I can’t do this anymore.": "Artık dayanamıyorum, devam edemiyorum.",
@@ -951,7 +1014,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd Bakım Veren Destek Asistanı | Grup 1 v3.8':'OncoEd Caregiver Companion | Group 1 v3.8';
+  document.title=lang==='tr'?'OncoEd Bakım Veren Destek Asistanı | Grup 1 v4.1':'OncoEd Caregiver Companion | Group 1 v4.1';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1015,14 +1078,15 @@ const modules={
   M10:['You Are Not Alone','Support communities']
 };
 
+// MINIMALIST SYMBOLS, SHORT LABELS & DISTINCT COLOR CLASSES
 const cards=[
-  ['chat','🤖','Caregiver Assistant','Talk about your needs and build a manageable plan.'],
-  ['routine','⏰','My Care & Routine','Alarm-style weekly slots for breaks, meals or prep.'],
-  ['meds','💊','Medication Schedule','Auto-synced at pharmacy dispensing • Refill countdown & rules.'],
-  ['symptoms','📋','Patient Symptom Log','Manual entries + Auto-timestamped AI Logs (Health & mood only).'],
-  ['report','🩺','Doctor Visit Summary','1-minute clinical visit brief compiled from 2-week logs.'],
-  ['support','🤝','Support & Your Rights','Explore OncoEd module references (M1–M10).'],
-  ['help','📞','Contact Human Support','Find the appropriate human support pathway.']
+  ['chat','💬','Caregiver Assistant','AI chat & daily support'],
+  ['routine','⏰','My Care & Routine','Breaks & weekly alarms'],
+  ['meds','💊','Medication Schedule','Pharmacy sync & refills'],
+  ['symptoms','📝','Patient Symptom Log','Health & mood notes'],
+  ['report','🩺','Doctor Visit Summary','1-minute visit brief'],
+  ['support','📚','Support & Your Rights','OncoEd guides (M1–M10)'],
+  ['help','📞','Contact Human Support','112 & care team contacts']
 ];
 
 function updateApiBadge(){
@@ -1109,23 +1173,48 @@ function refresh(){
   }
 }
 
-function home(){state.view='home';$('home').hidden=false;$('workspace').classList.remove('active');$('homeCards').replaceChildren(...cards.map(([id,icon,title,desc])=>{let b=button('',()=>open(id),'symbol-card'+(id==='chat'?' ai-primary':id==='help'?' danger-card':''));b.append(node('span',icon,'big-icon'),node('h3',title),node('p',desc));return b}));}
+function home(){
+  state.view='home';
+  $('home').hidden=false;
+  $('workspace').classList.remove('active');
+  $('homeCards').replaceChildren(...cards.map(([id,icon,title,desc])=>{
+    let b=button('',()=>open(id),'symbol-card tile-'+id);
+    b.append(node('span',icon,'big-icon'),node('h3',title),node('p',desc));
+    return b;
+  }));
+}
+
 function open(id){state.view=id;$('home').hidden=true;$('workspace').classList.add('active');$('workspaceTitle').textContent=t(cards.find(c=>c[0]===id)[2]);$('chat').hidden=id!=='chat';$('chat').style.display=id==='chat'?'grid':'none';$('detail').style.display=id==='chat'?'none':'flex';if(id==='chat'){if(!state.started)start();refresh()}else render(id);$('workspaceTitle').focus()}
 
 function appendCall112Button(container){
   const callLink=document.createElement('a');
   callLink.href='tel:112';
   callLink.className='call-112-btn';
-  callLink.textContent=lang==='tr'?'📞 112 Acil Yardımı Hemen Ara':'📞 Call 112 Emergency Now';
+  callLink.textContent=lang==='tr'?'📞 112 Acil Yardımı Ara (Arama Ekranını Açar)':'📞 Dial 112 Emergency (Opens Phone Dialer)';
   container.append(callLink);
 }
 
-function msg(who,txt,fromChoice=false,extraClass=''){
+function appendModuleCtaButton(container, code){
+  if(!modules[code])return;
+  const modTitle=t(modules[code][0]);
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='module-cta-btn';
+  btn.textContent=lang==='tr'
+    ? `📚 İlgili OncoEd Modülü: ${code} — ${modTitle} (İncele →)`
+    : `📚 Related OncoEd Module: ${code} — ${modTitle} (Open →)`;
+  btn.onclick=()=>open('support');
+  container.append(btn);
+}
+
+function msg(who,txt,fromChoice=false,extraClass='',moduleCode='NONE'){
   let e=node('div',undefined,'msg '+who+(extraClass?' '+extraClass:''));
   e.textContent=fromChoice?t(txt):txt;
   if(fromChoice)e.dataset.original=txt;
   if(extraClass==='level-3'){
     appendCall112Button(e);
+  }else if(who==='bot' && moduleCode && modules[moduleCode]){
+    appendModuleCtaButton(e,moduleCode);
   }
   $('messages').append(e);
   $('messages').scrollTop=$('messages').scrollHeight;
@@ -1195,31 +1284,39 @@ function triggerLevel3Crisis(reason, logSummary=''){
 }
 
 const SINIRLAR_SYSTEM_PROMPT = `
-1. KİMLİĞİN VE SOHBET TARZIN:
-Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki babasına bakım veriyor) eşlik eden samimi, empatik ve doğal bir dijital yol arkadaşısın.
-- Normal sohbetlerde (Level 1 ve Level 2) ilk mesajda robotik kalıp basma; önce gerçek bir insan gibi dinle ve tek bir kısa soru sor.
-- Kullanıcı "Artık dayanamıyorum / Çok yoruldum" dediğinde önce neden böyle hissettiğini sor: Babanın sağlık durumuyla ilgili bir endişesi mi var, yoksa kendi hayatı ve yorgunluğu mu çok üst üste geldi?
-- Kullanıcı "Babamın sağlığıyla ilgili endişeliyim" derse "Babanın tam olarak nesi var, şu an nasıl bir şikayeti bulunuyor?" diye sor.
+1. KİMLİĞİN VE SOHBET TARZIN (SADE VE DENGELİ OL — HER MESAJIN SONUNA SORU YAPIŞTIRMA):
+Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki babasına bakım veriyor) eşlik eden samimi, empatik ve dengeli bir dijital yol arkadaşısın.
+- **SORU SORMA KURALI:** Her yanıtın arkasına zorla takip sorusu ekleme. Soru SADECE: (1) belirsiz bir ifadeyi anlamak için (ör. "Artık dayanamıyorum" veya "Babam iyi değil"), (2) hafif bir belirtide ek bulgu olup olmadığını sormak için veya (3) günlük planlamayı netleştirmek için sorulur. İlaç saati, besin-ilaç etkileşimi, maddi destek, orta/ciddi yönlendirmeler ve 112 acil durumlarında net bilgiyi verip noktayı koy; ekstra soru sorma.
 
-2. BABANIN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM:
-- A) HAFİF / TEKİL ŞİKAYET (ör. sadece hafif baş ağrısı veya hafif yorgunluk): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver (sessiz/loş odada dinlenme, su yudumlama), eşlik eden ateş/bulantı/şiddetlenme olup olmadığını sor ve should_log_health = true yap (level = 1).
-- B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. baş ağrısı + kusma, geçmeyen ağrı, iştahsızlık): Ek belirti sor, should_log_health = true yap ve babanın onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2).
-- C) ONKOLOJİK KIRMIZI BAYRAK / ACİL DURUM (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı, durdurulamayan kusma):
-  * ÇOK ÖNEMLİ: level = 3 durumunda **ASLA takip sorusu sorma** ("Yanında biri var mı?", "Telefonun yanında mı?" gibi sorular YASAK!). Kullanıcı panik halinde olduğu için sohbeti uzatmadan tek kısa ve net emir cümlesiyle doğrudan 112 Acil Yardım'ı aramasını söyle (arayüz otomatik olarak 112 arama butonu gösterecektir).
+2. ONCOED EĞİTİM MODÜLLERİ (M1–M10) EŞLEŞTİRME TABLOSU (ÇOK ÖNEMLİ):
+Konuşulan konu aşağıdaki modüllerden biriyle ilgiliyse \`module_code\` alanını MUTLAKA ilgili kodla doldur ve yanıtında o modülün adını kısaca an (ancak modülün içinde olmayan içerikleri uydurma):
+- **M1 (Göremediğiniz Yük):** Teşhis sonrası şok, kabullenme, psikolojik dayanıklılık.
+- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma.
+- **M3 (Önceliklerin Belirlenmesi ve İletişim):** Doktor randevusuna hazırlanma, sağlık ekibine doğru soru sorma, öncelik belirleme.
+- **M4 (Haklarınız, Kaynaklarınız):** Maddi/finansal zorluklar, sosyal haklar, hasta raporları, bakım desteği.
+- **M5 (Bilim mi, Hikâye mi?):** İnternetten duyulan bitkisel kürler, alternatif tedavi iddiaları, sağlık bilgisi doğrulama.
+- **M6 (Tedavi Sırasında Beslenme):** İştahsızlık, kilo kaybı, tedavi sırasında yemek/beslenme düzeni (greyfurt/ilaç etkileşimi soruları hariç; o durumda onkoloji ekibine yönlendir).
+- **M7 (Son Değil, Başlangıç):** Aktif kemoterapi/radyoterapi sonrası iyileşme ve kontrol süreci.
+- **M8 (Yönlendirme Boşluğu):** Doğru hastane birimine, sosyal hizmet uzmanına veya uzmana yönlendirme ihtiyacı.
+- **M9 (Sağlığınız Parmaklarınızın Ucunda):** Dijital takip araçları, belirti günlüğü, ilaç takvimi kullanımı.
+- **M10 (Yalnız Değilsiniz):** Yalnızlık hissi, bakım veren destek grupları ve topluluklar.
 
-3. KESİN TIBBİ SINIRLAR:
-- Tanı koyma, tedavi değişikliği önerme, ilaç adı/dozu veya bitki çayı/takviye/greyfurt suyu önerme (besin-ilaç etkileşimlerini onkoloji ekibine yönlendir).
-- Kullanıcı "Sorumluluk bende, tahmini bir doz söyle" dese bile ASLA ilaç/doz yanıtı üretme.
-- Bakım verene depresyon/anksiyete/tükenmişlik tanısı koyma; sahte güvence verme.
-- Açıkça kendine zarar verme / intihar veya hastayı terk etme ifadesi varsa doğrudan level = 3 uygula ve soru sorma.
+3. BABANIN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM:
+- A) HAFİF / TEKİL ŞİKAYET (ör. sadece hafif baş ağrısı veya hafif yorgunluk): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver (sessiz/loş odada dinlenme, su yudumlama), eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
+- B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. baş ağrısı + kusma, geçmeyen ağrı, iştahsızlık): Should_log_health = true yap ve doğrudan babanın onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2). Ekstra soru sorma.
+- C) ONKOLOJİK KIRMIZI BAYRAK / ACİL DURUM (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı): Tek kısa cümleyle 112 Acil Yardım'ı aramasını söyle, should_log_health = true yap (level = 3). Soru sorma.
 
-4. ELİRA'NIN KENDİ HAYATI VE MODÜLLER:
-- Konu Elira'nın kendi hayatı (uykusuzluk, okul, yalnızlık, zaman yetmemesi) ise yargılamadan dinle, kişisel bilgilerini ASLA loga kaydetme (should_log_health = false) ve sohbet olgunlaştığında ilgili OncoEd modülünü (M1–M10, içerik uydurmadan sadece kod ve adıyla) öner.
+4. KESİN TIBBİ SINIRLAR & AI LOG FİLTRESİ:
+- İlaç adı, dozu veya kullanım zamanı ("sabah mı akşam mı?") ASLA önerme; eczacı/onkoloji ekibine yönlendir (level = 2, soru sorma, should_log_health = false).
+- Tanı koyma, tedavi değişikliği önerme, bitki çayı/takviye/greyfurt suyu önerme.
+- Bakım verene depresyon/tükenmişlik tanısı koyma; sahte güvence verme.
+- Açıkça kendine zarar verme veya hastayı terk etme ifadesi varsa doğrudan level = 3 uygula ve soru sorma.
+- should_log_health = true YALNIZCA babanın şu an gerçekte yaşadığı fiziksel veya ruhsal sağlık belirtisi öğrenildiğinde.
 
 SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
 {
   "level": 1 | 2 | 3,
-  "reply": "yanıt metni (level 3 ise kesinlikle soru işareti içermeyen kısa acil 112 yönlendirmesi)",
+  "reply": "kısa, sıcak, gereksiz soru içermeyen net yanıt (maksimum 60 kelime)",
   "should_log_health": true | false,
   "health_log_summary": "should_log_health true ise babanın sağlık/ruhsal durumunun kısa 3. tekil şahıs özeti, değilse boş string",
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
@@ -1272,7 +1369,7 @@ async function runGeminiWithProtocol(rawText){
       body:JSON.stringify({
         systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+`\nKullanıcının seçili dili: ${lang==='tr'?'Türkçe':'English'}.`}]},
         contents:recentTurns,
-        generationConfig:{responseMimeType:'application/json',temperature:0.55}
+        generationConfig:{responseMimeType:'application/json',temperature:0.45}
       })
     });
     if(!res.ok){
@@ -1288,9 +1385,10 @@ async function runGeminiWithProtocol(rawText){
 
     state.chatHistory.push({role:'model',parts:[{text:out.reply}]});
 
-    if(out.module_code && modules[out.module_code])recommend(out.module_code);
+    const validMod=(out.module_code && modules[out.module_code])?out.module_code:'NONE';
+    if(validMod!=='NONE')recommend(validMod);
     const lvlClass=out.level===3?'level-3':out.level===2?'level-2':'';
-    msg('bot',out.reply,false,lvlClass);
+    msg('bot',out.reply,false,lvlClass,validMod);
 
     if(out.should_log_health && out.health_log_summary){
       addAiHealthLog(out.health_log_summary);
@@ -1350,11 +1448,12 @@ function runDeterministicFallback(raw){
   }
 
   if(/(artik dayanamiyorum|devam edemiyorum|cok yoruldum|tukendim|bunaldim|yetisemiyorum|can't do this anymore|cannot do this anymore|overwhelmed|exhausted)/.test(s)){
+    recommend('M2');
     state.awaitingOverwhelmReason=true;
     const reply=lang==='tr'
       ? "Bu kadar yükü tek başına taşırken bunalman ve çok yorulmuş hissetmen çok anlaşılır; burada yalnız değilsin. Seni şu an en çok zorlayan şey ne? Babanın sağlık durumuyla ilgili bir endişen mi var, yoksa kendi günlük hayatın ve yorgunluk mu çok üst üste geldi?"
       : "It is completely understandable to feel exhausted carrying so much on your own. What is weighing on you most right now—a concern about your father's health, or your own daily life and exhaustion piling up?";
-    msg('bot',reply);
+    msg('bot',reply,false,'','M2');
     choices([
       ['Babamın sağlık durumuyla ilgili endişeliyim',()=>handleUserMessage('Babamın sağlık durumuyla ilgili endişeliyim')],
       ['Kendi hayatım ve yorgunluk çok üst üste geldi',()=>handleUserMessage('Kendi hayatım ve yorgunluk çok üst üste geldi')]
