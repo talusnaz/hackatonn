@@ -54,7 +54,7 @@ p{color:var(--muted);margin:0 0 14px}
 .hero .eyebrow{color:#b7d9ce}
 .hero h2{font-size:24px;max-width:600px;color:#fff}
 .hero .btn{background:#fff;color:#08675c}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow);margin:12px 0}
 .soft{background:var(--mint);border:0;box-shadow:none}
 .gold{background:var(--gold);border:0;box-shadow:none}
@@ -95,6 +95,15 @@ textarea{min-height:85px;resize:vertical}
 .suggestions button{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--green);font-size:12px;font-weight:650}
 .log-note{font-size:12px;color:var(--green);font-weight:700;margin:-4px 0 10px 4px}
 .brief-box{background:var(--bg);border:1px solid var(--green);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:13px;margin-bottom:12px}
+.med-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.med-sync{font-size:12px;font-weight:750;color:var(--green);margin-bottom:4px}
+.med-badge{min-width:250px;max-width:340px;border-radius:14px;padding:12px 15px;text-align:right}
+.med-badge strong{display:block;font-size:14.5px}
+.med-badge small{display:block;font-size:11.5px;margin-top:3px;opacity:.9}
+.med-badge.urgent{background:var(--danger-soft);border:1.5px solid var(--danger);color:var(--danger)}
+.med-badge.soon{background:var(--amber-soft);border:1.5px solid var(--amber);color:var(--amber)}
+.med-badge.ok{background:var(--mint);border:1.5px solid var(--green);color:var(--green)}
+.warn-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--danger);background:var(--white);color:var(--danger);border-radius:99px;padding:9px 14px;font-size:12.5px;font-weight:750}
 .tabbar{display:none}
 .hidden{display:none!important}
 .modal{position:fixed;inset:0;background:#0c302b88;display:grid;place-items:center;padding:20px;z-index:20}
@@ -106,6 +115,7 @@ footer{color:var(--muted);font-size:11px;margin-top:25px;text-align:center}
   .tabbar button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:5px 2px;flex:1}
   .tabbar button.active{color:var(--green);font-weight:850}.tabbar span{display:block;font-size:18px}
   .grid{grid-template-columns:1fr;gap:10px}
+  .med-badge{width:100%;max-width:none;text-align:left}
 }
 </style>
 </head>
@@ -156,7 +166,7 @@ const T = {
     prototypeText:"Elira ve 67 yaşındaki annesi kurgusal senaryosudur. Tıbbi tanı, ilaç dozu veya tedavi önermez; acil durumlarda 112 aranmalıdır.",
     alone:"Yalnız değilsin.",
     footer:"OncoEd / CareMate · Hackathon prototipi · Tıbbi tanı veya tedavi hizmeti sunmaz.",
-    home:"Ana Sayfa",plan:"Günlük Plan",chat:"AI Asistan",self:"Öz Bakım & Not",
+    home:"Ana Sayfa",plan:"Günlük Plan",meds:"İlaç Takibi",chat:"AI Asistan",self:"Öz Bakım & Not",
     hello:"Merhaba, Elira",today:"Senaryo: Elira ve 67 yaşındaki annesi. Bugün nasıl destek olabiliriz?",
     heroTitle:"Bakım verirken sen de desteği hak ediyorsun.",
     heroText:"Gününü düzenle, asistanla konuş ve yalnızca doğrulanmış hasta belirtilerini randevu özetine topla.",
@@ -166,6 +176,20 @@ const T = {
     taskPrompt:"Yeni görev adı",cancel:"İptal",
     taskNames:["Kliniğe ulaşımı teyit et","Randevu dosyasını hazırla","Doktora soracağın soruları yaz","Yakınınla 1 saatlik mola planla","Kendine 10 dk sessiz mola ayır"],
     taskCats:["Ulaşım","Hazırlık","Hazırlık","Destek","Mola"],
+    medsTitle:"İlaç Takip Çizelgesi",
+    medsSub:"Eczane e-reçete takibi ve kalan gün",
+    medsNotice:"Güvenlik nedeniyle elle ilaç girişi kapalıdır. Çizelge, onkoloji ekibinizin reçetesine göre eczanede teslimat anında otomatik işlenir. Bu prototip doz tavsiyesi vermez ve cihaza alarm göndermez.",
+    simSyncBtn:"Eczane e-Reçete Senkronizasyonunu Simüle Et",
+    simSyncedDone:"Eczane e-reçetesi güncellendi (kurgusal demo).",
+    medIssueCta:"İlaç veya yenileme sorunuz mu var? Sağlık ekibinize ulaşın",
+    eRxSynced:"✓ Eczane e-Reçetesi Senkronize Edildi",
+    markTaken:"Alındı olarak kaydet",
+    takenDone:"✓ Alındı olarak kaydedildi",
+    medItems:[
+      {time:"08:30",name:"Sabah Ağızdan Tedavi İlacı (Kurgusal Demo)",status:"2 gün kaldı — Yeniden alınmalı",detail:"Eczaneden almadan önce onkoloji kan tahlili ve doktor reçetesi gerekir",level:"urgent"},
+      {time:"13:00",name:"Bulantı Önleyici Destek Tableti (Kurgusal Demo)",status:"4 gün kaldı — Yakında yenilenmeli",detail:"Tekrarlı e-Reçete: Doğrudan eczaneden temin edilebilir",level:"soon"},
+      {time:"20:00",name:"Akşam Mide Koruyucu (Kurgusal Demo)",status:"14 gün kaldı — Yeterli stok var",detail:"6 aylık onkoloji tedavi raporu kapsamında · Otomatik takip edilir",level:"ok"}
+    ],
     chatTitle:"Buradayım, seni dinliyorum.",
     chatIntro:"Merhaba Elira! Kendi ihtiyaçların da önemli. Bakım yükü, planlama veya hasta gözlemleri hakkında konuşabiliriz.",
     disclaimer:"Tanı koymaz, ilaç dozu veya takviye onayı vermez. Acil kırmızı bayraklarda (≥38°C ateş, nefes darlığı, göğüs ağrısı, bilinç değişikliği vb.) önce 112 öne çıkarılır.",
@@ -204,7 +228,7 @@ const T = {
     prototypeText:"Fictional scenario: Elira & her 67-year-old mother. No medical diagnosis, drug dosing, or supplement advice; call 112 in emergencies.",
     alone:"You are not alone.",
     footer:"OncoEd / CareMate · Hackathon prototype · Does not provide medical diagnosis or treatment.",
-    home:"Home",plan:"Daily Plan",chat:"AI Assistant",self:"Self-Care & Log",
+    home:"Home",plan:"Daily Plan",meds:"Medication Log",chat:"AI Assistant",self:"Self-Care & Log",
     hello:"Hello, Elira",today:"Scenario: Elira & her 67-year-old mother. How can we support you today?",
     heroTitle:"You deserve care, too.",
     heroText:"Organize your day, chat with the assistant, and collect verified patient symptoms for doctor visits.",
@@ -214,6 +238,20 @@ const T = {
     taskPrompt:"New task name",cancel:"Cancel",
     taskNames:["Confirm clinic transport","Prepare appointment folder","Write questions for doctor","Plan a 1-hour break with family","Take a 10-min quiet break"],
     taskCats:["Logistics","Prep","Prep","Support","Break"],
+    medsTitle:"Medication Tracking Schedule",
+    medsSub:"Pharmacy e-prescription sync & days remaining",
+    medsNotice:"Manual medication entry is disabled for safety. Entries sync automatically upon pharmacy dispensing based on your oncology prescription. No dosage advice or device alarms are issued.",
+    simSyncBtn:"Simulate Pharmacy e-Prescription Sync",
+    simSyncedDone:"Pharmacy e-prescription synced (fictional demo).",
+    medIssueCta:"Medication or refill question? Contact your care team",
+    eRxSynced:"✓ Pharmacy e-Prescription Synced",
+    markTaken:"Log as taken",
+    takenDone:"✓ Logged as taken",
+    medItems:[
+      {time:"08:30",name:"Morning Oral Therapy Medication (Fictional Demo)",status:"2 days left — Refill needed",detail:"Requires oncology blood panel and doctor prescription prior to pharmacy pickup",level:"urgent"},
+      {time:"13:00",name:"Anti-Nausea Support Tablet (Fictional Demo)",status:"4 days left — Renew soon",detail:"Repeat e-Prescription: Available directly at the pharmacy",level:"soon"},
+      {time:"20:00",name:"Evening Gastroprotective Tablet (Fictional Demo)",status:"14 days left — Sufficient supply",detail:"Covered under 6-month oncology treatment report · Auto-tracked",level:"ok"}
+    ],
     chatTitle:"I'm here. I'm listening.",
     chatIntro:"Hello Elira! Your needs matter too. We can talk about care load, planning, or patient observations.",
     disclaimer:"No diagnosis, dose advice, or supplement approval. Red flags (fever ≥38°C, chest pain, shortness of breath, confusion) prioritize 112.",
@@ -248,7 +286,7 @@ const T = {
   }
 };
 
-let lang = "tr", page = "home", mood = "", notes = "", chat = [], tasks = [], symptoms = [], timerInterval = null;
+let lang = "tr", page = "home", mood = "", notes = "", chat = [], tasks = [], symptoms = [], medTaken = {}, medSyncNote = "", timerInterval = null;
 const t = k => T[lang][k] || k;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function initTasks(){ tasks = T[lang].taskNames.map((name,i)=>({id:i+1,name,cat:T[lang].taskCats[i],time:["09:00","09:30","11:00","14:00","16:00"][i],done:i<2})); }
@@ -310,7 +348,7 @@ function addSymptom(note, source="manual"){
   return true;
 }
 
-const nav = [["home","⌂"],["plan","☷"],["chat","✧"],["self","♡"],["support","＋"]];
+const nav = [["home","⌂"],["plan","☷"],["meds","💊"],["chat","✧"],["self","♡"],["support","＋"]];
 function navMarkup(cls){
   return nav.map(([id,ic])=>`<button class="${cls} ${page===id?'active':''}" data-page="${id}"><span class="ic">${ic}</span><span>${t(id)}</span></button>`).join("");
 }
@@ -343,6 +381,7 @@ function home(){
     <div class="card"><div class="row"><b>${t("tasks")}</b><b class="small">${Math.round(done/tasks.length*100)}%</b></div><div class="progress"><span style="width:${done/tasks.length*100}%"></span></div></div>
     <div class="grid">
       <button class="card" style="text-align:left;margin:0" data-go="plan"><div class="iconbox">☷</div><h3 style="margin-top:10px">${t("plan")}</h3><small class="small">${tasks.length} ${t("tasks")}</small></button>
+      <button class="card" style="text-align:left;margin:0" data-go="meds"><div class="iconbox">💊</div><h3 style="margin-top:10px">${t("medsTitle")}</h3><small class="small">${t("medsSub")}</small></button>
       <button class="card" style="text-align:left;margin:0" data-go="self"><div class="iconbox">♡</div><h3 style="margin-top:10px">${t("self")}</h3><small class="small">${symptoms.length} ${lang==="tr"?"belirti kaydı":"symptom logs"}</small></button>
     </div>
   `;
@@ -356,6 +395,35 @@ function plan(){
     <div class="row"><h2>${t("tasks")}</h2><span class="tag">${done}/${tasks.length} ${t("done")}</span></div>
     ${taskMarkup()}
     <button class="btn" id="addTask">＋ ${t("addTask")}</button>
+  `;
+}
+
+function medsPage(){
+  const items = T[lang].medItems || [];
+  return `
+    <div class="eyebrow">E-PRESCRIPTION & SUPPLY</div>
+    <h1>${t("medsTitle")}</h1>
+    <div class="card soft small">ⓘ ${t("medsNotice")}</div>
+    <div class="rowstart" style="flex-wrap:wrap;margin:14px 0">
+      <button class="btn" id="simSyncBtn">🔄 ${t("simSyncBtn")}</button>
+      <button class="warn-pill" data-go="support">${t("medIssueCta")}</button>
+    </div>
+    ${medSyncNote ? `<div class="log-note">✓ ${esc(medSyncNote)}</div>` : ""}
+    ${items.map((m,i)=>`
+      <div class="card med-card">
+        <div>
+          <div class="med-sync">${t("eRxSynced")}</div>
+          <h3>${esc(m.time)} — ${esc(m.name)}</h3>
+          <button class="btn alt" style="margin-top:10px;padding:8px 13px;font-size:13px" data-med-taken="${i}">
+            ${medTaken[i] ? t("takenDone") : t("markTaken")}
+          </button>
+        </div>
+        <div class="med-badge ${m.level}">
+          <strong>${esc(m.status)}</strong>
+          <small>${esc(m.detail)}</small>
+        </div>
+      </div>
+    `).join("")}
   `;
 }
 
@@ -507,12 +575,24 @@ async function send(text){
 function render(){
   drawNav();
   const main = document.getElementById("main");
-  main.innerHTML = ({home,plan,chat:chatPage,self:selfPage,support})[page]();
+  main.innerHTML = ({home,plan,meds:medsPage,chat:chatPage,self:selfPage,support})[page]();
 
   document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
   main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{page=b.dataset.go;render()});
   main.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>{mood=b.dataset.mood;render()});
   main.querySelectorAll("[data-task]").forEach(b=>b.onchange=()=>{const item=tasks.find(x=>x.id==b.dataset.task);item.done=b.checked;render()});
+
+  const simSync = main.querySelector("#simSyncBtn");
+  if(simSync) simSync.onclick = ()=>{
+    const now = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    medSyncNote = `${t("simSyncedDone")} (${now})`;
+    render();
+  };
+  main.querySelectorAll("[data-med-taken]").forEach(b=>b.onclick=()=>{
+    const idx = b.dataset.medTaken;
+    medTaken[idx] = !medTaken[idx];
+    render();
+  });
 
   const add = main.querySelector("#addTask");
   if(add) add.onclick = ()=>openModal(`<h2>${t("addTask")}</h2><input class="field" id="newTask" placeholder="${t("taskPrompt")}"><div class="row" style="margin-top:12px"><button class="btn alt" id="cancelModal">${t("cancel")}</button><button class="btn" id="confirmTask">${t("addTask")}</button></div>`,()=>{
