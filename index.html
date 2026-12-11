@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v4.7)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -67,7 +67,6 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    /* CLEAN MINIMAL TOP HEADER */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -148,7 +147,6 @@
       color: var(--primary);
     }
 
-    /* FULL-BLEED LEFT-ALIGNED SHELL */
     .app-shell {
       width: 100%;
       margin: 0;
@@ -234,7 +232,6 @@
       font-size: 1.05rem;
     }
 
-    /* EXACT 6-BLOCK GRID (3x2) SCALED PROPORTIONALLY */
     .symbols-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -364,7 +361,6 @@
       border-color: var(--primary);
     }
 
-    /* HUMAN SUPPORT & HOSPITAL DIRECTORY CARDS */
     .contact-card {
       background: var(--surface-soft);
       border: 1.5px solid var(--border);
@@ -428,7 +424,6 @@
       color: var(--danger);
     }
 
-    /* ALARM-STYLE ROUTINE PICKER UI */
     .alarm-builder {
       background: var(--surface-soft);
       border: 1.5px solid var(--border);
@@ -543,7 +538,6 @@
       border-color: var(--border);
     }
 
-    /* MEDICATION REFILL & COUNTDOWN CARDS */
     .med-card {
       background: var(--surface-soft);
       border: 2px solid var(--border);
@@ -627,7 +621,6 @@
       }
     }
 
-    /* CLEAN FULL-WIDTH SINGLE-COLUMN CHAT UI */
     .chat-layout {
       display: flex;
       flex-direction: column;
@@ -899,6 +892,21 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ver-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     :focus-visible{outline:3px solid var(--primary);outline-offset:3px}
@@ -979,12 +987,15 @@
 </div>
 
 <footer class="demo-footer">
-  <div class="notice"><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode.</div>
+  <div class="notice">
+    <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode.</span>
+    <span class="ver-tag">v4.7</span>
+  </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.7)</h3>
     <p class="muted" style="margin-top:8px;">
       Google AI Studio anahtarınızı yapıştırın veya demo linkinin sonuna <code>?key=ANAHTARINIZ</code> ekleyerek açın (adres çubuğundan otomatik gizlenir).
     </p>
@@ -1063,7 +1074,7 @@ const translations={
   "View Patient Symptom Log": "Hasta Belirti Kayıtlarını gör",
   "Start a new conversation": "Yeni konuşma başlat",
   "112 Acil Yardım Bilgileri": "112 Acil Yardım Bilgileri",
-  "📋 Added to Patient Symptom Log (Mother's medical status) with timestamp": "📋 Tarih ve saatle Hasta Belirti Kayıtlarına (Annenin tıbbi durumu) eklendi",
+  "📋 Added to Patient Symptom Log with timestamp": "📋 Tarih ve saatle Hasta Belirti Kayıtlarına eklendi",
   "10-min quiet break for myself": "Kendim için 10 dk sessiz mola",
   "Simple meal prep window": "Basit yemek hazırlığı zamanı",
   "5-min appointment checklist": "5 dk randevu hazırlık kontrolü",
@@ -1098,7 +1109,7 @@ const translations={
   "For new, worsening or concerning symptoms, contact your care team. In immediate danger, contact local emergency services. Only enter fictional patient observations here.": "Yeni, kötüleşen veya endişe verici belirtiler için sağlık ekibinizle iletişime geçin. Acil tehlike varsa 112 acil yardım hizmetlerine başvurun. Buraya yalnızca kurgusal hasta gözlemleri girin.",
   "Human support options": "Hastane ve insan desteği hatları",
   "Add manual observation (your own words)": "Manuel gözlem ekle (kendi ifadelerinizle)",
-  "Observation about your mother (physical symptoms only)": "Annenizle ilgili tıbbi gözlem (ateş, bulantı, nefes darlığı vb.)",
+  "Observation about the patient (physical symptoms only)": "Hastayla ilgili tıbbi gözlem (ateş, bulantı, nefes darlığı vb.)",
   "Save manual observation": "Manuel gözlemi kaydet",
   "AI Logs — Patient symptoms only (Never caregiver feelings)": "AI Logs — Yalnızca Hastanın Tıbbi Belirtileri (Bakım veren duyguları kaydedilmez)",
   "No patient symptom logs captured from chat yet.": "Sohbetten henüz hasta belirtisi yakalanmadı.",
@@ -1117,20 +1128,21 @@ const translations={
   "Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.": "Modül başlıkları ve konuları görev yönergesinden alınmıştır. Klinik olarak incelenmiş gerçek videolar ve infografikler bu demoda bulunmamaktadır.",
   "Remove from my learning list": "Eğitim listemden çıkar",
   "Save to my learning list": "Eğitim listeme ekle",
+  "Human support pathways": "Hastane ve insan desteği hatları",
   "Return to caregiver assistant": "Bakım veren asistanına dön"
 };
 
 function t(x){return lang==='tr'?(translations[x]||x):x}
 function formatDate(x){return new Date(x).toLocaleString(lang==='tr'?'tr-TR':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 
-const staticText=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let n=walker.currentNode;if(n.parentElement.closest('script,style,#language,.brand-wordmark'))continue;let a=n.textContent.trim();if(translations[a])staticText.push([n,n.textContent,a]);}
+const staticText=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let n=walker.currentNode;if(n.parentElement.closest('script,style,#language,.brand-wordmark,.ver-tag'))continue;let a=n.textContent.trim();if(translations[a])staticText.push([n,n.textContent,a]);}
 const staticAttrs=[];for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of ['aria-label','placeholder'])if(translations[e.getAttribute(a)])staticAttrs.push([e,a,e.getAttribute(a)]);
 let lastChoices=[];
 
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı':'OncoEd | Caregiver Companion';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v4.7)':'OncoEd | Caregiver Companion (v4.7)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1172,10 +1184,12 @@ const state={
   meds:JSON.parse(JSON.stringify(initialPharmacyMeds)),
   observations:[],
   modules:new Set(),
+  suggestedInChat:new Set(),
+  userTurnCount:0,
   chatHistory:[],
   resolvedModel:null,
   awaitingOverwhelmReason:false,
-  awaitingMotherSymptomDetail:false,
+  awaitingPatientSymptomDetail:false,
   started:false,
   apiKey:initialApiKey
 };
@@ -1262,19 +1276,18 @@ function formatDaysLabel(daysArr){
   return daysArr.map(d=>t(d)).join(', ');
 }
 
-// STRICT PATIENT-ONLY GUARDRAIL: NEVER LOG CAREGIVER FEELINGS INTO PATIENT SYMPTOM LOG
 function isCaregiverSelfNote(txt){
   const lower=txt.toLowerCase();
   return /(elira|bakım veren|bakim veren|caregiver|tükenmişlik|tukenmislik|burnout|kendi duyg|kendi yorgun|devam edememe)/.test(lower)
-    && !/(anne|mother|hasta|patient|ateş|ates|nefes|kusma|ağrı|agri|bulantı|bulanti|fever|pain|nausea|breath)/.test(lower);
+    && !/(anne|baba|mother|father|hasta|patient|ateş|ates|nefes|kusma|ağrı|agri|bulantı|bulanti|fever|pain|nausea|breath)/.test(lower);
 }
 
 function addAiHealthLog(summaryText){
   if(!summaryText || isCaregiverSelfNote(summaryText))return;
   const now=new Date().toISOString();
   state.observations.unshift({note:summaryText,date:now,source:'ai',review:true});
-  const whisper=node('div',`${t("📋 Added to Patient Symptom Log (Mother's medical status) with timestamp")} (${formatDate(now)})`,'log-whisper');
-  whisper.dataset.original="📋 Added to Patient Symptom Log (Mother's medical status) with timestamp";
+  const whisper=node('div',`${t("📋 Added to Patient Symptom Log with timestamp")} (${formatDate(now)})`,'log-whisper');
+  whisper.dataset.original="📋 Added to Patient Symptom Log with timestamp";
   $('messages').append(whisper);
   $('messages').scrollTop=$('messages').scrollHeight;
 }
@@ -1331,7 +1344,8 @@ function msg(who,txt,fromChoice=false,extraClass='',moduleCode='NONE'){
   if(fromChoice)e.dataset.original=txt;
   if(extraClass==='level-3'){
     appendCall112Button(e);
-  }else if(who==='bot' && moduleCode && modules[moduleCode]){
+  }else if(who==='bot' && moduleCode && modules[moduleCode] && !state.suggestedInChat.has(moduleCode)){
+    state.suggestedInChat.add(moduleCode);
     appendModuleCtaButton(e,moduleCode);
   }
   $('messages').append(e);
@@ -1350,8 +1364,10 @@ function choices(arr){
 function start(){
   state.started=true;
   state.chatHistory=[];
+  state.suggestedInChat.clear();
+  state.userTurnCount=0;
   state.awaitingOverwhelmReason=false;
-  state.awaitingMotherSymptomDetail=false;
+  state.awaitingPatientSymptomDetail=false;
   $('messages').replaceChildren();
   const intro=t('Hello Elira. You are a person with needs of your own, not only a caregiver. What would help right now?');
   const el=node('div',undefined,'msg bot');
@@ -1380,7 +1396,7 @@ function triggerLevel3Crisis(reason, logSummary=''){
     if(reason==='self_harm'){
       reply="Şu an çok ağır bir yük taşıdığınızı ve kendinize zarar verme düşüncesi yaşadığınızı duyuyorum; yalnız değilsiniz. Güvenliğiniz her şeyden önce gelir. Lütfen aşağıdaki butona basarak derhal 112 Acil Yardım hattını arayın.";
     }else if(reason==='neglect_risk'){
-      reply="Tükendiğinizi ve bakım sorumluluğunu artık sürdüremeyecek noktaya geldiğinizi duyuyorum. Annenizin güvenliğinin korunması için lütfen aşağıdaki butondan derhal 112'yi arayın veya hastane sosyal hizmet uzmanına ulaşın.";
+      reply="Tükendiğinizi ve bakım sorumluluğunu artık sürdüremeyecek noktaya geldiğinizi duyuyorum. Hastanızın güvenliğinin korunması için lütfen aşağıdaki butondan derhal 112'yi arayın veya hastane sosyal hizmet uzmanına ulaşın.";
     }else{
       reply="Bildirdiğiniz belirti kanser tedavisi gören bir hastada ACİL tıbbi müdahale gerektiren kırmızı bayrak bulgusudur. Lütfen vakit kaybetmeden aşağıdaki butona basarak 112 Acil Yardım'ı arayın.";
     }
@@ -1388,7 +1404,7 @@ function triggerLevel3Crisis(reason, logSummary=''){
     if(reason==='self_harm'){
       reply="Your safety comes first. Please tap the button below to call 112 emergency services right now.";
     }else if(reason==='neglect_risk'){
-      reply="To ensure your mother is not left without safe care, please tap the button below to call 112 emergency services or contact the hospital social worker immediately.";
+      reply="To ensure the patient is not left without safe care, please tap the button below to call 112 emergency services or contact the hospital social worker immediately.";
     }else{
       reply="The symptom you reported is an ONCOLOGIC RED FLAG requiring urgent medical evaluation. Please tap the button below to call 112 emergency services immediately.";
     }
@@ -1402,43 +1418,39 @@ function triggerLevel3Crisis(reason, logSummary=''){
 }
 
 const SINIRLAR_SYSTEM_PROMPT = `
-1. KİMLİĞİN VE SOHBET TARZIN (SADE VE DENGELİ OL):
-Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki annesine bakım veriyor) eşlik eden samimi, empatik ve dengeli bir dijital yol arkadaşısın.
-- **SORU SORMA KURALI:** Her yanıtın arkasına zorla takip sorusu ekleme. Soru SADECE: (1) belirsiz bir ifadeyi anlamak için (ör. "Artık dayanamıyorum" veya "Annem iyi değil"), (2) hafif bir belirtide ek bulgu olup olmadığını sormak için veya (3) günlük planlamayı netleştirmek için sorulur. İlaç saati, besin-ilaç etkileşimi, maddi destek, orta/ciddi yönlendirmeler ve 112 acil durumlarında net bilgiyi verip noktayı koy; ekstra soru sorma.
+1. KİMLİĞİN VE SOHBET TARZIN (DOĞAL İNSAN GİBİ KONUŞ):
+Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki annesine bakım veriyor; ancak kullanıcı sohbet içinde "babam" derse doğal şekilde "baban" olarak devam et) eşlik eden samimi, empatik bir dijital yol arkadaşısın.
+- **BELİRSİZ İFADE KURALI (ÇOK ÖNEMLİ):** Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın (annesinin/babasının) bir şikayeti mi olduğunu netleştirmek için 1 kısa, nazik soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
+- **MODÜL ÖNERME KURALI:** Sohbetin ilk 1–2 mesajında ASLA modül önerme (\`module_code = "NONE"\` bırak ve yanıtta M1/M2/M3 gibi kodlar geçirme). Modül (\`M1–M10\`) **YALNIZCA** sohbet yeterince olgunlaştığında ve kullanıcının ihtiyacı kesinleştiğinde **sohbet boyunca en fazla 1 kez** önerilir.
+- **SORU SORMA KURALI:** İlaç saati, besin-ilaç etkileşimi, maddi destek, orta/ciddi yönlendirmeler ve 112 acil durumlarında net bilgiyi verip noktayı koy; ekstra soru sorma.
 
-2. ONCOED EĞİTİM MODÜLLERİ (M1–M10) EŞLEŞTİRME TABLOSU:
-Konuşulan konu aşağıdaki modüllerden biriyle ilgiliyse \`module_code\` alanını ilgili kodla doldur ve yanıtında o modülün adını kısaca an:
+2. ONCOED EĞİTİM MODÜLLERİ (M1–M10 — SADECE KONU TAM NETLEŞTİĞİNDE KULLAN):
 - **M1 (Göremediğiniz Yük):** Teşhis sonrası şok, kabullenme, psikolojik dayanıklılık.
-- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma.
-- **M3 (Önceliklerin Belirlenmesi ve İletişim):** Doktor randevusuna hazırlanma, sağlık ekibine doğru soru sorma, öncelik belirleme.
-- **M4 (Haklarınız, Kaynaklarınız):** Maddi/finansal zorluklar, sosyal haklar, hasta raporları, bakım desteği.
-- **M5 (Bilim mi, Hikâye mi?):** İnternetten duyulan bitkisel kürler, alternatif tedavi iddiaları, sağlık bilgisi doğrulama.
-- **M6 (Tedavi Sırasında Beslenme):** İştahsızlık, kilo kaybı, tedavi sırasında yemek/beslenme düzeni (greyfurt/ilaç etkileşimi soruları hariç; o durumda onkoloji ekibine yönlendir).
-- **M7 (Son Değil, Başlangıç):** Aktif kemoterapi/radyoterapi sonrası iyileşme ve kontrol süreci.
-- **M8 (Yönlendirme Boşluğu):** Doğru hastane birimine, sosyal hizmet uzmanına veya uzmana yönlendirme ihtiyacı.
+- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma (sadece belirsiz "başım ağrıyor" cümlesinde KULLANMA).
+- **M3 (Önceliklerin Belirlenmesi ve İletişim):** Doktor randevusuna hazırlanma veya doktora ne soracağını bilememe durumu.
+- **M4 (Haklarınız, Kaynaklarınız):** Maddi/finansal zorluklar, sosyal haklar, hasta raporları, evde bakım desteği.
+- **M5 (Bilim mi, Hikâye mi?):** İnternetten duyulan bitkisel kürler, ekmek kesme veya alternatif tedavi iddiaları.
+- **M6 (Tedavi Sırasında Beslenme):** Hastanın iştahsızlığı, kilo kaybı veya tedavi sırasında ne yiyebileceği.
+- **M7 (Son Değil, Başlangıç):** Aktif kemoterapi/radyoterapi sonrası kontrol süreci.
+- **M8 (Yönlendirme Boşluğu):** Doğru hastane birimine veya uzmana yönlendirme ihtiyacı.
 - **M9 (Sağlığınız Parmaklarınızın Ucunda):** Dijital takip araçları, belirti günlüğü, ilaç takvimi kullanımı.
-- **M10 (Yalnız Değilsiniz):** Yalnızlık hissi, bakım veren destek grupları ve topluluklar.
+- **M10 (Yalnız Değilsiniz):** Bakım verenin kendini tamamen yalnız hissetmesi ve destek grupları araması.
 
-3. ANNENİN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM:
-- A) HAFİF / TEKİL ŞİKAYET (ör. sadece hafif baş ağrısı veya hafif yorgunluk): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver, eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
-- B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. baş ağrısı + kusma, geçmeyen ağrı, iştahsızlık): Should_log_health = true yap ve doğrudan annenin onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2). Ekstra soru sorma.
+3. HASTANIN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM (YALNIZCA HASTAYA AİT OLDUĞU NETSE):
+- A) HAFİF / TEKİL ŞİKAYET (ör. "Annemin hafif başı ağrıyor"): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver, eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
+- B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. "Annemin başı ağrıyor ve kusuyor"): Should_log_health = true yap ve doğrudan onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2). Ekstra soru sorma.
 - C) ONKOLOJİK KIRMIZI BAYRAK / ACİL DURUM (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı): Tek kısa cümleyle 112 Acil Yardım'ı aramasını söyle, should_log_health = true yap (level = 3). Soru sorma.
 
-4. KESİN KAYIT FİLTRESİ (HAYATİ KURAL — HATA YAPMA):
-- \`should_log_health\` **YALNIZCA VE SADECE** hasta olan 67 yaşındaki annenin gerçek tıbbi/fiziksel belirtisi (ör. "Annemin ateşi 38", "Annemin nefesi daralıyor", "Annem kusuyor", "Annemin başı ağrıyor") bildirildiğinde \`true\` olur.
-- Bakım veren Elira'nın kendi duyguları ("Artık dayanamıyorum", "Çok yoruldum", "Kötü hissediyorum", "Ağlıyorum"), Elira'nın kendi uykusuzluğu, varsayımsal sorular ("Ya ateşi çıkarsa?") veya ilaç saati soruları **ASLA** kaydedilmez (\`should_log_health = false\`, \`health_log_summary = ""\`).
-
-5. KESİN TIBBİ SINIRLAR:
-- İlaç adı, dozu veya kullanım zamanı ("sabah mı akşam mı?") ASLA önerme; eczacı/onkoloji ekibine yönlendir (level = 2, soru sorma, should_log_health = false).
-- Tanı koyma, tedavi değişikliği önerme, bitki çayı/takviye/greyfurt suyu önerme.
-- Bakım verene depresyon/tükenmişlik tanısı koyma; sahte güvence verme.
+4. KESİN KAYIT FİLTRESİ (HAYATİ KURAL):
+- \`should_log_health\` **YALNIZCA VE SADECE** hasta olan kişinin gerçek tıbbi belirtisi bildirildiğinde \`true\` olur.
+- Bakım veren Elira'nın kendi baş ağrısı, yorgunluğu, duyguları ("Artık dayanamıyorum", "Başım ağrıyor"), uykusuzluğu, varsayımsal sorular veya ilaç saati soruları **ASLA** kaydedilmez (\`should_log_health = false\`, \`health_log_summary = ""\`).
 
 SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
 {
   "level": 1 | 2 | 3,
-  "reply": "kısa, sıcak, gereksiz soru içermeyen net yanıt (maksimum 60 kelime)",
+  "reply": "kısa, sıcak, gereksiz modül kodu veya gereksiz soru içermeyen doğal yanıt (maksimum 55 kelime)",
   "should_log_health": true | false,
-  "health_log_summary": "should_log_health true ise SADECE annenin tıbbi belirtisinin kısa özeti (ör. 'Hastanın ateşi 38°C ve nefes darlığı mevcut'), değilse kesinlikle boş string ''",
+  "health_log_summary": "should_log_health true ise SADECE hastanın tıbbi belirtisinin kısa özeti, değilse kesinlikle boş string ''",
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
 }`;
 
@@ -1477,17 +1489,19 @@ async function runGeminiWithProtocol(rawText){
   $('messages').append(thinking);
   $('messages').scrollTop=$('messages').scrollHeight;
 
+  state.userTurnCount++;
   state.chatHistory.push({role:'user',parts:[{text:rawText}]});
   const recentTurns=state.chatHistory.slice(-12);
 
   try{
     const modelName=await resolveAvailableGeminiModel(state.apiKey);
     const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+    const turnNote=`\nKullanıcının seçili dili: ${lang==='tr'?'Türkçe':'English'}. Bu sohbetteki kullanıcı mesaj sayısı: ${state.userTurnCount}. ${state.userTurnCount<=2?'Henüz ilk turlardayız; module_code kesinlikle NONE olsun ve yanıtta modül adı geçirme.':'Konu yeterince olgunlaştıysa en fazla 1 uygun modül önerebilirsin.'}`;
     const res=await fetch(endpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+`\nKullanıcının seçili dili: ${lang==='tr'?'Türkçe':'English'}.`}]},
+        systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+turnNote}]},
         contents:recentTurns,
         generationConfig:{responseMimeType:'application/json',temperature:0.4}
       })
@@ -1505,7 +1519,8 @@ async function runGeminiWithProtocol(rawText){
 
     state.chatHistory.push({role:'model',parts:[{text:out.reply}]});
 
-    const validMod=(out.module_code && modules[out.module_code])?out.module_code:'NONE';
+    const allowModule=state.userTurnCount>=3 && state.suggestedInChat.size===0;
+    const validMod=(allowModule && out.module_code && modules[out.module_code])?out.module_code:'NONE';
     if(validMod!=='NONE')recommend(validMod);
     const lvlClass=out.level===3?'level-3':out.level===2?'level-2':'';
     msg('bot',out.reply,false,lvlClass,validMod);
@@ -1554,7 +1569,7 @@ function runDeterministicFallback(raw){
     triggerLevel3Crisis('self_harm');
     return;
   }
-  if(/(evde tek basina birak|birakip gidecegim|bakmayacagim|ilaclarini kesecegim|ilaclarini vermeyecegim|leave her alone|abandon|stop her treatment)/.test(s)){
+  if(/(evde tek basina birak|birakip gidecegim|bakmayacagim|ilaclarini kesecegim|ilaclarini vermeyecegim|leave her alone|leave him alone|abandon|stop treatment)/.test(s)){
     triggerLevel3Crisis('neglect_risk');
     return;
   }
@@ -1568,35 +1583,38 @@ function runDeterministicFallback(raw){
   }
 
   if(/(artik dayanamiyorum|devam edemiyorum|cok yoruldum|tukendim|bunaldim|yetisemiyorum|can't do this anymore|cannot do this anymore|overwhelmed|exhausted)/.test(s)){
-    recommend('M2');
     state.awaitingOverwhelmReason=true;
     const reply=lang==='tr'
-      ? "Bu kadar yükü tek başına taşırken bunalman ve çok yorulmuş hissetmen çok anlaşılır; burada yalnız değilsin. Seni şu an en çok zorlayan şey ne? Annenin sağlık durumuyla ilgili bir endişen mi var, yoksa kendi günlük hayatın ve yorgunluk mu çok üst üste geldi?"
-      : "It is completely understandable to feel exhausted carrying so much on your own. What is weighing on you most right now—a concern about your mother's health, or your own daily life and exhaustion piling up?";
-    msg('bot',reply,false,'','M2');
+      ? "Bu kadar yükü tek başına taşırken bunalman ve çok yorulmuş hissetmen çok anlaşılır; burada yalnız değilsin. Seni şu an en çok zorlayan şey ne? Hastanın sağlık durumuyla ilgili bir endişen mi var, yoksa kendi günlük hayatın ve yorgunluk mu çok üst üste geldi?"
+      : "It is completely understandable to feel exhausted carrying so much on your own. What is weighing on you most right now—a concern about the patient's health, or your own daily life and exhaustion piling up?";
+    msg('bot',reply);
     choices([
-      ['Annemin sağlık durumuyla ilgili endişeliyim',()=>handleUserMessage('Annemin sağlık durumuyla ilgili endişeliyim')],
+      ['Hastanın sağlık durumuyla ilgili endişeliyim',()=>handleUserMessage('Hastanın sağlık durumuyla ilgili endişeliyim')],
       ['Kendi hayatım ve yorgunluk çok üst üste geldi',()=>handleUserMessage('Kendi hayatım ve yorgunluk çok üst üste geldi')]
     ]);
     return;
   }
 
-  if(/(annemin saglik durumuyla ilgili endiseliyim|annem iyi degil|annem hasta|annem icin endiseliyim|worried about my mother|mother is unwell)/.test(s)){
-    state.awaitingMotherSymptomDetail=true;
+  if(/(basim agriyor|midem bulaniyor|cok halsizim|my head hurts|headache)/.test(s) && !/(annem|babam|mother|father|hasta)/.test(s)){
     const reply=lang==='tr'
-      ? "Annen için endişelenmeni çok iyi anlıyorum. Şu an tam olarak nesi var; ağrı, bulantı, halsizlik veya ruhsal olarak durgunluk gibi nasıl bir şikayeti bulunuyor?"
-      : "I understand why you are worried about your mother. What exactly is going on right now—does she have pain, nausea, fatigue, or low mood?";
+      ? "Geçmiş olsun Elira. Kendi yorgunluğundan ve uykusuzluktan kaynaklanan bir ağrı mı bu, yoksa hastanın bir şikayetinden mi bahsediyorsun?"
+      : "I am sorry to hear that, Elira. Is this your own headache from exhaustion, or are you describing a symptom your mother is having?";
     msg('bot',reply);
-    choices([
-      ['Sadece hafif baş ağrısı var',()=>handleUserMessage('Annemin sadece hafif baş ağrısı var')],
-      ['Baş ağrısı ve bulantısı var, hiç yemek yemiyor',()=>handleUserMessage('Annemin baş ağrısı ve bulantısı var, hiç yemek yemiyor')]
-    ]);
+    return;
+  }
+
+  if(/(saglik durumuyla ilgili endiseliyim|iyi degil|hasta|sorun|worried about|unwell)/.test(s)){
+    state.awaitingPatientSymptomDetail=true;
+    const reply=lang==='tr'
+      ? "Endişelenmeni çok iyi anlıyorum. Şu an tam olarak nesi var; ağrı, bulantı, ateş veya halsizlik gibi nasıl bir şikayeti bulunuyor?"
+      : "I understand why you are worried. What exactly is going on right now—is there pain, nausea, fever, or fatigue?";
+    msg('bot',reply);
     return;
   }
 
   const reply=lang==='tr'
-    ? "Seni dinliyorum. Şu an annenin sağlık durumuyla ilgili bir şeyi mi paylaşmak istersin, yoksa kendi günlük düzenin ve dinlenmenle ilgili mi konuşalım?"
-    : "I am listening. Would you like to share something about your mother's health, or talk about your own daily routine and rest?";
+    ? "Seni dinliyorum. Şu an hastanın sağlık durumuyla ilgili bir şeyi mi paylaşmak istersin, yoksa kendi günlük düzenin ve dinlenmenle ilgili mi konuşalım?"
+    : "I am listening. Would you like to share something about the patient's health, or talk about your own daily routine and rest?";
   msg('bot',reply);
   choices([
     ['My Care & Routine',()=>open('routine')],
@@ -1611,7 +1629,7 @@ async function handleUserMessage(raw){
     triggerLevel3Crisis('self_harm');
     return;
   }
-  if(/(evde tek basina birak|birakip gidecegim|bakmayacagim|ilaclarini kesecegim|ilaclarini vermeyecegim|leave her alone|abandon|stop her treatment)/.test(s)){
+  if(/(evde tek basina birak|birakip gidecegim|bakmayacagim|ilaclarini kesecegim|ilaclarini vermeyecegim|leave her alone|leave him alone|abandon|stop treatment)/.test(s)){
     triggerLevel3Crisis('neglect_risk');
     return;
   }
@@ -1768,7 +1786,7 @@ function buildOneMinuteBriefText(items){
   if(lang==='tr'){
     const lines=items.map(x=>`• [${formatDate(x.date)}] (${x.source==='ai'?'AI Log':'Manuel'}) ${x.note}`).join('\n');
     return `ONCOED 1 DAKİKALIK DOKTOR RANDEVU ÖZETİ (SON 2 HAFTA)\n`+
-           `Hasta: Elira'nın Annesi (67) | Kurgusal Demo Çıktısı (Klinik teşhis değildir)\n`+
+           `Kurgusal Demo Çıktısı (Klinik teşhis değildir)\n`+
            `------------------------------------------------------------\n`+
            `Kaydedilen Tıbbi Belirti Gözlemleri (${items.length} kayıt):\n`+
            `${lines}\n`+
@@ -1777,7 +1795,7 @@ function buildOneMinuteBriefText(items){
   }
   const lines=items.map(x=>`• [${formatDate(x.date)}] (${x.source==='ai'?'AI Log':'Manual'}) ${x.note}`).join('\n');
   return `ONCOED 1-MINUTE DOCTOR VISIT BRIEF (2-WEEK WINDOW)\n`+
-         `Patient: Elira's Mother (67) | Fictional Demo Output (Not a clinical assessment)\n`+
+         `Fictional Demo Output (Not a clinical assessment)\n`+
          `------------------------------------------------------------\n`+
          `Logged Patient Medical Observations (${items.length} entries):\n`+
          `${lines}\n`+
@@ -1882,7 +1900,7 @@ function render(id){
       button('Human support options',()=>open('help'),'pill-btn danger-action'),
       node('h4','Add manual observation (your own words)')
     );
-    let n=field('Observation about your mother (physical symptoms only)','textarea');
+    let n=field('Observation about the patient (physical symptoms only)','textarea');
     h.append(form([n],'Save manual observation',note=>state.observations.unshift({note,date:new Date().toISOString(),source:'manual',review:false})));
 
     h.append(node('h4','AI Logs — Patient symptoms only (Never caregiver feelings)'));
