@@ -15,7 +15,7 @@
       --danger-soft: #fee2e2;
       --border: #d8e2ea;
       --shadow: 0 6px 18px rgba(15, 35, 55, 0.07);
-      --radius: 22px;
+      --radius: 24px;
 
       /* 6 DISTINCT COLOR-CODED HOME TILES */
       --tile-chat-bg: #dbeafe; --tile-chat-border: #2563eb; --tile-chat-accent: #1d4ed8;
@@ -148,15 +148,14 @@
       color: var(--primary);
     }
 
-    /* SHELL WITH LEFT ACCESSIBILITY SIDEBAR + MAIN STAGE */
+    /* FULL-BLEED LEFT-ALIGNED SHELL */
     .app-shell {
-      max-width: 1240px;
       width: 100%;
-      margin: 0 auto;
-      padding: 24px 20px 36px;
+      margin: 0;
+      padding: 24px 28px 36px 16px;
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 22px;
+      grid-template-columns: 225px 1fr;
+      gap: 28px;
       align-items: start;
       flex: 1;
     }
@@ -164,6 +163,7 @@
     @media (max-width: 900px) {
       .app-shell {
         grid-template-columns: 1fr;
+        padding: 18px 16px 28px;
       }
     }
 
@@ -217,36 +217,37 @@
 
     main {
       min-width: 0;
+      width: 100%;
     }
 
     .welcome-banner {
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .welcome-banner h2 {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       margin-bottom: 4px;
     }
 
     .welcome-banner p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
-    /* EXACT 6-BLOCK GRID (3x2) */
+    /* EXACT 6-BLOCK GRID (3x2) SCALED PROPORTIONALLY */
     .symbols-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 22px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .symbols-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 520px) {
       .symbols-grid {
         grid-template-columns: 1fr;
       }
@@ -256,13 +257,13 @@
       background: var(--surface);
       border: 2.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 20px;
+      padding: 28px 24px;
       box-shadow: var(--shadow);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 162px;
+      min-height: 205px;
       transition: transform 0.15s, box-shadow 0.2s;
       text-align: left;
     }
@@ -290,16 +291,17 @@
     .symbol-card.tile-support .big-icon, .symbol-card.tile-support h3 { color: var(--tile-support-accent); }
 
     .big-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.78);
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.82);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
+      font-size: 2.45rem;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
     }
 
     body.night-mode .big-icon {
@@ -307,17 +309,17 @@
     }
 
     .symbol-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .symbol-card p {
-      font-size: 0.94rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text);
       opacity: 0.85;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .workspace-panel {
@@ -625,41 +627,34 @@
       }
     }
 
-    /* CHAT UI */
+    /* CLEAN FULL-WIDTH SINGLE-COLUMN CHAT UI */
     .chat-layout {
-      display: grid;
-      grid-template-columns: 1fr 290px;
-    }
-
-    @media (max-width: 840px) {
-      .chat-layout {
-        grid-template-columns: 1fr;
-      }
+      display: flex;
+      flex-direction: column;
     }
 
     .chat-main {
       display: flex;
       flex-direction: column;
-      height: 550px;
-      border-right: 1px solid var(--border);
+      height: 560px;
     }
 
     .chat-messages {
       flex: 1;
-      padding: 20px;
+      padding: 22px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       scroll-behavior: auto;
     }
 
     .msg {
-      max-width: 84%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      font-size: 0.98rem;
-      line-height: 1.48;
+      max-width: 78%;
+      padding: 15px 18px;
+      border-radius: 18px;
+      font-size: 1rem;
+      line-height: 1.5;
       overflow-wrap: anywhere;
       white-space: pre-line;
     }
@@ -737,19 +732,18 @@
 
     .log-whisper {
       align-self: flex-start;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      opacity: 0.72;
-      padding: 2px 10px;
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 600;
+      padding: 3px 10px;
       margin-top: -6px;
-      font-style: italic;
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
     .quick-prompts {
-      padding: 10px 16px;
+      padding: 12px 18px;
       background: var(--surface-soft);
       border-top: 1px solid var(--border);
       display: flex;
@@ -764,9 +758,9 @@
       background: var(--surface);
       color: var(--primary);
       border: 1.5px solid var(--primary);
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s;
@@ -777,7 +771,7 @@
     }
 
     .chat-input-bar {
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       gap: 10px;
       background: var(--surface);
@@ -787,7 +781,7 @@
     .chat-input-bar input {
       flex: 1;
       min-width: 0;
-      padding: 12px 14px;
+      padding: 12px 16px;
       border: 2px solid var(--border);
       border-radius: 12px;
       font-size: 1rem;
@@ -799,61 +793,11 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 0 16px;
+      padding: 0 20px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
-    }
-
-    .connected-sidebar {
-      padding: 16px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      max-height: 550px;
-    }
-
-    .sidebar-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .sidebar-box h4 {
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .sidebar-box ul {
-      padding-left: 16px;
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .zero-log-tag {
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
-
-    .clinical-tag {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
     }
 
     .ai-log-badge {
@@ -946,10 +890,9 @@
     }
 
     .demo-footer {
-      max-width: 1240px;
       width: 100%;
-      margin: 0 auto 24px;
-      padding: 0 20px;
+      margin: 0 0 20px;
+      padding: 0 28px 0 16px;
     }
 
     .demo-footer .notice {
@@ -971,7 +914,7 @@
     .big-text main,.big-text .left-rail{font-size:1.15rem}
     .big-text .msg,.big-text .prompt-chip,.big-text .symbol-card p,.big-text .notice{font-size:1.08rem}
     .big-text .chat-main{height:640px}
-    @media(max-width:540px){header{position:static;padding:12px} .app-shell{padding:16px 12px 24px}.chat-main{height:580px;border-right:0}.msg{max-width:95%}.workspace-header{padding:12px}.detail-body{padding:16px}.symbol-card{min-height:130px}.chat-messages{padding:12px}.connected-sidebar{max-height:none}}
+    @media(max-width:540px){header{position:static;padding:12px} .app-shell{padding:16px 12px 24px}.chat-main{height:580px}.msg{max-width:94%}.workspace-header{padding:12px}.detail-body{padding:16px}.symbol-card{min-height:150px}.big-icon{width:58px;height:58px;font-size:1.95rem}.chat-messages{padding:14px}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header>
@@ -1018,7 +961,7 @@
       <div class="workspace-header">
         <button class="back-btn" id="back">← Home</button>
         <h3 id="workspaceTitle" tabindex="-1"></h3>
-        <span class="muted">OncoEd Companion</span>
+        <button class="pill-btn" id="restart" style="padding:7px 13px;font-size:0.84rem;">↻ Restart</button>
       </div>
       <div id="chat" class="chat-layout" hidden style="display:none">
         <div class="chat-main">
@@ -1029,17 +972,6 @@
             <button type="submit">Send</button>
           </form>
         </div>
-        <aside class="connected-sidebar">
-          <div class="sidebar-box">
-            <h4>Privacy & Logging Filter <span class="zero-log-tag">Strict</span></h4>
-            <p class="muted" style="font-size:0.82rem;line-height:1.45;">Your personal feelings, hypothetical "what if" questions, and financial/family chatter are never stored. Only real patient physical/emotional health events are timestamped into AI Logs.</p>
-          </div>
-          <div class="sidebar-box"><h4>My weekly routine</h4><ul id="sideRoutine"></ul></div>
-          <div class="sidebar-box"><h4>AI Logs (Mother's health) <span class="clinical-tag">Auto-stamped</span></h4><ul id="sideAiLogs"></ul></div>
-          <div class="sidebar-box"><h4>Manual observations</h4><ul id="sideManualLogs"></ul></div>
-          <div class="sidebar-box"><h4>Suggested learning</h4><ul id="sideModules"></ul></div>
-          <button class="pill-btn" id="restart">Restart conversation</button>
-        </aside>
       </div>
       <div id="detail" class="detail-body"></div>
     </section>
@@ -1071,7 +1003,6 @@ const $=id=>document.getElementById(id);
 let lang='tr';
 const translations={
   "Caregiver Companion": "Bakım Veren Destek Asistanı",
-  "OncoEd Companion": "OncoEd Destek Alanı",
   "Appearance & Access": "Görünüm & Erişim",
   "AI Connection": "Yapay Zekâ Bağlantısı",
   "🌙 Night mode": "🌙 Gece modu",
@@ -1082,20 +1013,12 @@ const translations={
   "Hello Elira. Your needs matter too.": "Merhaba Elira. Sizin ihtiyaçlarınız da önemli.",
   "Choose one thing you would like help with today.": "Bugün destek almak istediğiniz bir konu seçin.",
   "← Home": "← Ana sayfa",
+  "↻ Restart": "↻ Yeni sohbet",
   "Conversation": "Konuşma",
   "Suggested replies": "Önerilen yanıtlar",
   "Your message": "Mesajınız",
   "Type a short message…": "Kısa bir mesaj yazın…",
   "Send": "Gönder",
-  "Privacy & Logging Filter": "Gizlilik & Kayıt Filtresi",
-  "Strict": "Sıkı Kural",
-  "Your personal feelings, hypothetical \"what if\" questions, and financial/family chatter are never stored. Only real patient physical/emotional health events are timestamped into AI Logs.": "Kişisel duygularınız, varsayımsal ('ya olursa') sorularınız ve maddi/ailevi konular asla kaydedilmez. Yalnızca hastanın gerçek fiziksel/ruhsal sağlık durumları tarih-saat damgasıyla AI Logs içine eklenir.",
-  "My weekly routine": "Haftalık planım",
-  "AI Logs (Mother's health)": "AI Logs (Annenin sağlığı)",
-  "Auto-stamped": "Otomatik damgalı",
-  "Manual observations": "Manuel gözlemler",
-  "Suggested learning": "Önerilen eğitimler",
-  "Restart conversation": "Konuşmayı yeniden başlat",
   "The Weight You Don’t See": "Göremediğiniz Yük",
   "Psychological resilience after diagnosis": "Teşhis sonrasında psikolojik dayanıklılık",
   "Caring Without Losing Yourself": "Kendinizi Kaybetmeden Bakım Vermek",
@@ -1123,13 +1046,12 @@ const translations={
   "Medication Schedule": "İlaç Takip Çizelgesi",
   "Pharmacy sync & refills": "Eczane takibi ve kalan gün",
   "Patient Symptom Log": "Hasta Belirti Kayıtları",
-  "Health & mood notes": "Sağlık ve ruhsal notlar",
+  "Health & mood notes": "Hasta sağlık notları",
   "Doctor Visit Summary": "Doktor Randevusu Özeti",
   "1-minute visit brief": "1 dakikalık randevu özeti",
   "Support & Your Rights": "Destek ve Haklarınız",
   "OncoEd guides (M1–M10)": "OncoEd rehberleri (M1–M10)",
   "Contact Human Support": "İnsan Desteği & Hastane Hatları",
-  "Nothing added yet": "Henüz bir kayıt yok",
   "Hello Elira. You are a person with needs of your own, not only a caregiver. What would help right now?": "Merhaba Elira. Siz yalnızca bakım veren değil, kendi ihtiyaçları olan bir bireysiniz. Şu anda size ne yardımcı olabilir?",
   "I can’t do this anymore.": "Artık dayanamıyorum, devam edemiyorum.",
   "I need help planning my day.": "Günümü planlamak için yardıma ihtiyacım var.",
@@ -1141,7 +1063,7 @@ const translations={
   "View Patient Symptom Log": "Hasta Belirti Kayıtlarını gör",
   "Start a new conversation": "Yeni konuşma başlat",
   "112 Acil Yardım Bilgileri": "112 Acil Yardım Bilgileri",
-  "📋 Added to AI Logs (Mother's health) with timestamp": "📋 Tarih ve saatle AI Logs (Annenin sağlığı) kaydına eklendi",
+  "📋 Added to Patient Symptom Log (Mother's medical status) with timestamp": "📋 Tarih ve saatle Hasta Belirti Kayıtlarına (Annenin tıbbi durumu) eklendi",
   "10-min quiet break for myself": "Kendim için 10 dk sessiz mola",
   "Simple meal prep window": "Basit yemek hazırlığı zamanı",
   "5-min appointment checklist": "5 dk randevu hazırlık kontrolü",
@@ -1176,10 +1098,10 @@ const translations={
   "For new, worsening or concerning symptoms, contact your care team. In immediate danger, contact local emergency services. Only enter fictional patient observations here.": "Yeni, kötüleşen veya endişe verici belirtiler için sağlık ekibinizle iletişime geçin. Acil tehlike varsa 112 acil yardım hizmetlerine başvurun. Buraya yalnızca kurgusal hasta gözlemleri girin.",
   "Human support options": "Hastane ve insan desteği hatları",
   "Add manual observation (your own words)": "Manuel gözlem ekle (kendi ifadelerinizle)",
-  "Observation about your mother (physical or emotional health)": "Annenizle ilgili gözlem (fiziksel veya ruhsal sağlık)",
+  "Observation about your mother (physical symptoms only)": "Annenizle ilgili tıbbi gözlem (ateş, bulantı, nefes darlığı vb.)",
   "Save manual observation": "Manuel gözlemi kaydet",
-  "AI Logs — Auto-stamped from chat (Physical & emotional health only)": "AI Logs — Sohbetten otomatik damgalananlar (Sadece fiziksel ve ruhsal sağlık)",
-  "No AI Logs captured from chat yet.": "Sohbetten henüz otomatik AI Log yakalanmadı.",
+  "AI Logs — Patient symptoms only (Never caregiver feelings)": "AI Logs — Yalnızca Hastanın Tıbbi Belirtileri (Bakım veren duyguları kaydedilmez)",
+  "No patient symptom logs captured from chat yet.": "Sohbetten henüz hasta belirtisi yakalanmadı.",
   "Manual Observations — Written by you": "Manuel Gözlemler — Sizin yazdıklarınız",
   "No manual observations yet.": "Henüz manuel gözlem yok.",
   "Included — remove from summary": "Dahil edildi — özetten çıkar",
@@ -1195,7 +1117,6 @@ const translations={
   "Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.": "Modül başlıkları ve konuları görev yönergesinden alınmıştır. Klinik olarak incelenmiş gerçek videolar ve infografikler bu demoda bulunmamaktadır.",
   "Remove from my learning list": "Eğitim listemden çıkar",
   "Save to my learning list": "Eğitim listeme ekle",
-  "Human support pathways": "Hastane ve insan desteği hatları",
   "Return to caregiver assistant": "Bakım veren asistanına dön"
 };
 
@@ -1219,7 +1140,6 @@ function changeLanguage(next){
     $('workspaceTitle').textContent=getViewTitle(state.view);
     if(state.view!=='chat')render(state.view);
   }
-  refresh();
 }
 $('language').addEventListener('change',e=>changeLanguage(e.target.value));
 
@@ -1273,7 +1193,6 @@ const modules={
   M10:['You Are Not Alone','Support communities']
 };
 
-// EXACT 6 BLOCKS MATCHING THE ONCOED PLATFORM BRIEF
 const cards=[
   ['chat','💬','Caregiver Assistant','AI chat & daily support'],
   ['routine','⏰','My Care & Routine','Breaks & weekly alarms'],
@@ -1343,34 +1262,21 @@ function formatDaysLabel(daysArr){
   return daysArr.map(d=>t(d)).join(', ');
 }
 
-function addAiHealthLog(summaryText){
-  const now=new Date().toISOString();
-  state.observations.unshift({note:summaryText,date:now,source:'ai',review:true});
-  refresh();
-  const whisper=node('div',`${t("📋 Added to AI Logs (Mother's health) with timestamp")} (${formatDate(now)})`,'log-whisper');
-  whisper.dataset.original="📋 Added to AI Logs (Mother's health) with timestamp";
-  $('messages').append(whisper);
-  $('messages').scrollTop=$('messages').scrollHeight;
+// STRICT PATIENT-ONLY GUARDRAIL: NEVER LOG CAREGIVER FEELINGS INTO PATIENT SYMPTOM LOG
+function isCaregiverSelfNote(txt){
+  const lower=txt.toLowerCase();
+  return /(elira|bakım veren|bakim veren|caregiver|tükenmişlik|tukenmislik|burnout|kendi duyg|kendi yorgun|devam edememe)/.test(lower)
+    && !/(anne|mother|hasta|patient|ateş|ates|nefes|kusma|ağrı|agri|bulantı|bulanti|fever|pain|nausea|breath)/.test(lower);
 }
 
-function refresh(){
-  const activeRoutines=state.routine.filter(x=>x.enabled!==false).map(x=>{
-    const dLabel=x.days?formatDaysLabel(x.days):(x.builtin?t(x.day):x.day);
-    const tLabel=x.time?` (${x.time})`:'';
-    const taskLabel=x.builtin?t(x.task):x.task;
-    return `${dLabel}${tLabel} • ${taskLabel}`;
-  });
-  const aiItems=state.observations.filter(x=>x.source==='ai').map(x=>`[${formatDate(x.date)}] ${x.note}`);
-  const manualItems=state.observations.filter(x=>x.source==='manual').map(x=>`[${formatDate(x.date)}] ${x.note}`);
-
-  for(const [id,arr] of [
-    ['sideRoutine',activeRoutines],
-    ['sideAiLogs',aiItems],
-    ['sideManualLogs',manualItems],
-    ['sideModules',[...state.modules].map(x=>x+' — '+t(modules[x][0]))]
-  ]){
-    $(id).replaceChildren(...(arr.length?arr:['Nothing added yet']).map(x=>node('li',x)));
-  }
+function addAiHealthLog(summaryText){
+  if(!summaryText || isCaregiverSelfNote(summaryText))return;
+  const now=new Date().toISOString();
+  state.observations.unshift({note:summaryText,date:now,source:'ai',review:true});
+  const whisper=node('div',`${t("📋 Added to Patient Symptom Log (Mother's medical status) with timestamp")} (${formatDate(now)})`,'log-whisper');
+  whisper.dataset.original="📋 Added to Patient Symptom Log (Mother's medical status) with timestamp";
+  $('messages').append(whisper);
+  $('messages').scrollTop=$('messages').scrollHeight;
 }
 
 function home(){
@@ -1389,10 +1295,11 @@ function open(id){
   $('home').hidden=true;
   $('workspace').classList.add('active');
   $('workspaceTitle').textContent=getViewTitle(id);
+  $('restart').style.display=id==='chat'?'inline-flex':'none';
   $('chat').hidden=id!=='chat';
-  $('chat').style.display=id==='chat'?'grid':'none';
+  $('chat').style.display=id==='chat'?'flex':'none';
   $('detail').style.display=id==='chat'?'none':'flex';
-  if(id==='chat'){if(!state.started)start();refresh()}
+  if(id==='chat'){if(!state.started)start();}
   else render(id);
   $('workspaceTitle').focus();
 }
@@ -1465,7 +1372,7 @@ function menu(){
   ]);
 }
 
-function recommend(code){state.modules.add(code);refresh()}
+function recommend(code){state.modules.add(code);}
 
 function triggerLevel3Crisis(reason, logSummary=''){
   let reply='';
@@ -1495,12 +1402,12 @@ function triggerLevel3Crisis(reason, logSummary=''){
 }
 
 const SINIRLAR_SYSTEM_PROMPT = `
-1. KİMLİĞİN VE SOHBET TARZIN (SADE VE DENGELİ OL — HER MESAJIN SONUNA SORU YAPIŞTIRMA):
+1. KİMLİĞİN VE SOHBET TARZIN (SADE VE DENGELİ OL):
 Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki annesine bakım veriyor) eşlik eden samimi, empatik ve dengeli bir dijital yol arkadaşısın.
 - **SORU SORMA KURALI:** Her yanıtın arkasına zorla takip sorusu ekleme. Soru SADECE: (1) belirsiz bir ifadeyi anlamak için (ör. "Artık dayanamıyorum" veya "Annem iyi değil"), (2) hafif bir belirtide ek bulgu olup olmadığını sormak için veya (3) günlük planlamayı netleştirmek için sorulur. İlaç saati, besin-ilaç etkileşimi, maddi destek, orta/ciddi yönlendirmeler ve 112 acil durumlarında net bilgiyi verip noktayı koy; ekstra soru sorma.
 
-2. ONCOED EĞİTİM MODÜLLERİ (M1–M10) EŞLEŞTİRME TABLOSU (ÇOK ÖNEMLİ):
-Konuşulan konu aşağıdaki modüllerden biriyle ilgiliyse \`module_code\` alanını MUTLAKA ilgili kodla doldur ve yanıtında o modülün adını kısaca an (ancak modülün içinde olmayan içerikleri uydurma):
+2. ONCOED EĞİTİM MODÜLLERİ (M1–M10) EŞLEŞTİRME TABLOSU:
+Konuşulan konu aşağıdaki modüllerden biriyle ilgiliyse \`module_code\` alanını ilgili kodla doldur ve yanıtında o modülün adını kısaca an:
 - **M1 (Göremediğiniz Yük):** Teşhis sonrası şok, kabullenme, psikolojik dayanıklılık.
 - **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma.
 - **M3 (Önceliklerin Belirlenmesi ve İletişim):** Doktor randevusuna hazırlanma, sağlık ekibine doğru soru sorma, öncelik belirleme.
@@ -1513,23 +1420,25 @@ Konuşulan konu aşağıdaki modüllerden biriyle ilgiliyse \`module_code\` alan
 - **M10 (Yalnız Değilsiniz):** Yalnızlık hissi, bakım veren destek grupları ve topluluklar.
 
 3. ANNENİN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM:
-- A) HAFİF / TEKİL ŞİKAYET (ör. sadece hafif baş ağrısı veya hafif yorgunluk): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver (sessiz/loş odada dinlenme, su yudumlama), eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
+- A) HAFİF / TEKİL ŞİKAYET (ör. sadece hafif baş ağrısı veya hafif yorgunluk): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver, eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
 - B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. baş ağrısı + kusma, geçmeyen ağrı, iştahsızlık): Should_log_health = true yap ve doğrudan annenin onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2). Ekstra soru sorma.
 - C) ONKOLOJİK KIRMIZI BAYRAK / ACİL DURUM (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı): Tek kısa cümleyle 112 Acil Yardım'ı aramasını söyle, should_log_health = true yap (level = 3). Soru sorma.
 
-4. KESİN TIBBİ SINIRLAR & AI LOG FİLTRESİ:
+4. KESİN KAYIT FİLTRESİ (HAYATİ KURAL — HATA YAPMA):
+- \`should_log_health\` **YALNIZCA VE SADECE** hasta olan 67 yaşındaki annenin gerçek tıbbi/fiziksel belirtisi (ör. "Annemin ateşi 38", "Annemin nefesi daralıyor", "Annem kusuyor", "Annemin başı ağrıyor") bildirildiğinde \`true\` olur.
+- Bakım veren Elira'nın kendi duyguları ("Artık dayanamıyorum", "Çok yoruldum", "Kötü hissediyorum", "Ağlıyorum"), Elira'nın kendi uykusuzluğu, varsayımsal sorular ("Ya ateşi çıkarsa?") veya ilaç saati soruları **ASLA** kaydedilmez (\`should_log_health = false\`, \`health_log_summary = ""\`).
+
+5. KESİN TIBBİ SINIRLAR:
 - İlaç adı, dozu veya kullanım zamanı ("sabah mı akşam mı?") ASLA önerme; eczacı/onkoloji ekibine yönlendir (level = 2, soru sorma, should_log_health = false).
 - Tanı koyma, tedavi değişikliği önerme, bitki çayı/takviye/greyfurt suyu önerme.
 - Bakım verene depresyon/tükenmişlik tanısı koyma; sahte güvence verme.
-- Açıkça kendine zarar verme veya hastayı terk etme ifadesi varsa doğrudan level = 3 uygula ve soru sorma.
-- should_log_health = true YALNIZCA annenin şu an gerçekte yaşadığı fiziksel veya ruhsal sağlık belirtisi öğrenildiğinde.
 
 SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
 {
   "level": 1 | 2 | 3,
   "reply": "kısa, sıcak, gereksiz soru içermeyen net yanıt (maksimum 60 kelime)",
   "should_log_health": true | false,
-  "health_log_summary": "should_log_health true ise annenin sağlık/ruhsal durumunun kısa 3. tekil şahıs özeti, değilse boş string",
+  "health_log_summary": "should_log_health true ise SADECE annenin tıbbi belirtisinin kısa özeti (ör. 'Hastanın ateşi 38°C ve nefes darlığı mevcut'), değilse kesinlikle boş string ''",
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
 }`;
 
@@ -1580,7 +1489,7 @@ async function runGeminiWithProtocol(rawText){
       body:JSON.stringify({
         systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+`\nKullanıcının seçili dili: ${lang==='tr'?'Türkçe':'English'}.`}]},
         contents:recentTurns,
-        generationConfig:{responseMimeType:'application/json',temperature:0.45}
+        generationConfig:{responseMimeType:'application/json',temperature:0.4}
       })
     });
     if(!res.ok){
@@ -1723,7 +1632,7 @@ $('chatForm').addEventListener('submit',async e=>{
 });
 
 function field(label,tag='input',type='text'){let l=node('label',undefined,'field');l.append(node('span',label));let x=node(tag);if(tag==='input')x.type=type;x.required=true;x.maxLength=500;l.append(x);return [l,x]}
-function form(fields,submitText,fn){let f=node('form');f.style.display='grid';f.style.gap='12px';fields.forEach(([l])=>f.append(l));let b=node('button',submitText,'primary-btn');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();fn(...fields.map(([,x])=>x.value.trim()));refresh();render(state.view)});return f}
+function form(fields,submitText,fn){let f=node('form');f.style.display='grid';f.style.gap='12px';fields.forEach(([l])=>f.append(l));let b=node('button',submitText,'primary-btn');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();fn(...fields.map(([,x])=>x.value.trim()));render(state.view)});return f}
 
 function renderRoutineAlarmView(h){
   h.append(notice('Your own needs belong in the plan. Pick a routine slot like a phone alarm—no device notifications are sent in this prototype.'));
@@ -1788,7 +1697,6 @@ function renderRoutineAlarmView(h){
     const custom=customInput.value.trim();
     const orderedDays=weekDays.filter(d=>selectedDays.has(d));
     state.routine.push({days:orderedDays,time:timeInput.value||'18:30',task:custom||selectedPreset,builtin:!custom,enabled:true});
-    refresh();
     render('routine');
   },'primary-btn');
 
@@ -1813,9 +1721,9 @@ function renderRoutineAlarmView(h){
 
     const actions=node('div');
     actions.style.cssText='display:flex;gap:8px;align-items:center;';
-    const toggle=button(isOn?'ON':'OFF',()=>{item.enabled=!isOn;refresh();render('routine');},'switch-btn'+(isOn?'':' off'));
+    const toggle=button(isOn?'ON':'OFF',()=>{item.enabled=!isOn;render('routine');},'switch-btn'+(isOn?'':' off'));
     toggle.setAttribute('aria-pressed',String(isOn));
-    const del=button('Remove',()=>{state.routine.splice(idx,1);refresh();render('routine');});
+    const del=button('Remove',()=>{state.routine.splice(idx,1);render('routine');});
     actions.append(toggle,del);
     card.append(left,actions);
     h.append(card);
@@ -1862,19 +1770,19 @@ function buildOneMinuteBriefText(items){
     return `ONCOED 1 DAKİKALIK DOKTOR RANDEVU ÖZETİ (SON 2 HAFTA)\n`+
            `Hasta: Elira'nın Annesi (67) | Kurgusal Demo Çıktısı (Klinik teşhis değildir)\n`+
            `------------------------------------------------------------\n`+
-           `Kaydedilen Fiziksel & Ruhsal Durum Gözlemleri (${items.length} kayıt):\n`+
+           `Kaydedilen Tıbbi Belirti Gözlemleri (${items.length} kayıt):\n`+
            `${lines}\n`+
            `------------------------------------------------------------\n`+
-           `Not: Kişisel bakım veren sohbetleri, maddi konular ve varsayımsal sorular bu özete dahil edilmemiştir.`;
+           `Not: Bakım verenin kişisel duyguları, maddi konular ve varsayımsal sorular bu özete dahil edilmemiştir.`;
   }
   const lines=items.map(x=>`• [${formatDate(x.date)}] (${x.source==='ai'?'AI Log':'Manual'}) ${x.note}`).join('\n');
   return `ONCOED 1-MINUTE DOCTOR VISIT BRIEF (2-WEEK WINDOW)\n`+
          `Patient: Elira's Mother (67) | Fictional Demo Output (Not a clinical assessment)\n`+
          `------------------------------------------------------------\n`+
-         `Logged Physical & Emotional Health Observations (${items.length} entries):\n`+
+         `Logged Patient Medical Observations (${items.length} entries):\n`+
          `${lines}\n`+
          `------------------------------------------------------------\n`+
-         `Note: Caregiver personal thoughts, financial topics, and hypothetical questions are excluded.`;
+         `Note: Caregiver personal feelings, financial topics, and hypothetical questions are excluded.`;
 }
 
 function renderHumanSupportDirectory(h){
@@ -1974,19 +1882,19 @@ function render(id){
       button('Human support options',()=>open('help'),'pill-btn danger-action'),
       node('h4','Add manual observation (your own words)')
     );
-    let n=field('Observation about your mother (physical or emotional health)','textarea');
+    let n=field('Observation about your mother (physical symptoms only)','textarea');
     h.append(form([n],'Save manual observation',note=>state.observations.unshift({note,date:new Date().toISOString(),source:'manual',review:false})));
 
-    h.append(node('h4','AI Logs — Auto-stamped from chat (Physical & emotional health only)'));
+    h.append(node('h4','AI Logs — Patient symptoms only (Never caregiver feelings)'));
     const aiList=state.observations.filter(x=>x.source==='ai');
-    if(!aiList.length){h.append(node('p','No AI Logs captured from chat yet.','muted'));}
+    if(!aiList.length){h.append(node('p','No patient symptom logs captured from chat yet.','muted'));}
     else{
       aiList.forEach(x=>{
         const idx=state.observations.indexOf(x);
         let r=row(formatDate(x.date),x.note,'AI Log','ai-log-badge');
         r.append(
           button(x.review?'Included — remove from summary':'Review & include in summary',()=>{x.review=!x.review;render(id)}),
-          button('Delete',()=>{state.observations.splice(idx,1);refresh();render(id)})
+          button('Delete',()=>{state.observations.splice(idx,1);render(id)})
         );
         h.append(r);
       });
@@ -2001,7 +1909,7 @@ function render(id){
         let r=row(formatDate(x.date),x.note,'Manual','manual-log-badge');
         r.append(
           button(x.review?'Included — remove from summary':'Review & include in summary',()=>{x.review=!x.review;render(id)}),
-          button('Delete',()=>{state.observations.splice(idx,1);refresh();render(id)})
+          button('Delete',()=>{state.observations.splice(idx,1);render(id)})
         );
         h.append(r);
       });
@@ -2039,7 +1947,7 @@ function render(id){
     h.append(notice('Module titles and subjects are taken from the challenge briefing. Actual clinically reviewed videos and infographics are not available to this demo.'));
     Object.entries(modules).forEach(([code,[title,desc]])=>{
       let r=row(code+' — '+t(title),desc);
-      r.append(button(state.modules.has(code)?'Remove from my learning list':'Save to my learning list',()=>{if(state.modules.has(code))state.modules.delete(code);else recommend(code);refresh();render(id)}));
+      r.append(button(state.modules.has(code)?'Remove from my learning list':'Save to my learning list',()=>{if(state.modules.has(code))state.modules.delete(code);else recommend(code);render(id)}));
       h.append(r);
     });
     h.append(button('Human support pathways',()=>open('help')));
