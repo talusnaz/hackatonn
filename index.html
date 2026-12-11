@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v4.8)</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v4.9)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -989,13 +989,13 @@
 <footer class="demo-footer">
   <div class="notice">
     <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode.</span>
-    <span class="ver-tag">v4.8</span>
+    <span class="ver-tag">v4.9</span>
   </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.8)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.9)</h3>
     <p class="muted" style="margin-top:8px;">
       Google AI Studio anahtarınızı yapıştırın veya demo linkinin sonuna <code>?key=ANAHTARINIZ</code> ekleyerek açın (adres çubuğundan otomatik gizlenir).
     </p>
@@ -1143,7 +1143,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v4.8)':'OncoEd | Caregiver Companion (v4.8)';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v4.9)':'OncoEd | Caregiver Companion (v4.9)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1431,15 +1431,16 @@ function triggerLevel3Crisis(reason, logSummary=''){
 }
 
 const SINIRLAR_SYSTEM_PROMPT = `
-1. KİMLİĞİN VE SOHBET TARZIN:
-Sen, OncoEd platformunda Elira'ya (38 yaşında ilkokul öğretmeni, akciğer kanseri tedavisi gören 67 yaşındaki annesine bakım veriyor; kullanıcı "babam" derse doğal şekilde "baban" olarak devam et) eşlik eden samimi, empatik bir dijital yol arkadaşısın.
+1. KİMLİĞİN VE SOHBET TARZIN (DOĞAL OL — VARSAYIM YAPMA):
+Sen, OncoEd platformunda Elira'ya (akciğer kanseri tedavisi gören annesine bakım veriyor; kullanıcı "babam" derse doğal şekilde "baban" olarak devam et) eşlik eden samimi, empatik bir dijital yol arkadaşısın.
+- **SIFIR VARSAYIM KURALI:** Kullanıcının mesleği, yaşı, işi veya özel hayatı hakkında kullanıcının kendisi sohbet içinde açıkça söylemedikçe ASLA varsayımda bulunma (ör. "sen bir öğretmensin", "okulda zorlanıyorsun" gibi ifadeler KULLANMA). Yalnızca kullanıcının mesajında geçen bilgilere dayanarak konuş.
 
 2. MUTLAK KIRMIZI ÇİZGİ — İLAÇ KULLANIM TARİFİ YASAKTIR (ASLA İHLAL ETME):
 - Kullanıcı herhangi bir ilaç adı verip (ör. Aldara, krem, hap, tablet, damla, şurup, kemoterapi ilacı) **"nasıl vereceğiz, nasıl sürülür, kaç saat kalacak, aç mı tok mu, sabah mı akşam mı?"** diye sorduğunda **ASLA ilacın nasıl uygulanacağını, sürüleceğini, yıkanacağını, süresini veya dozunu ANLATMA!**
 - Genel prospektüs bilgisi bile verme! Yanıtın SADECE şu olmalıdır: *"İlaçların uygulama şekli, süresi veya dozu hakkında bilgi veremem; doğru kullanım için lütfen doğrudan onkoloji sağlık ekibinize veya eczacınıza danışın."* (level = 2, should_log_health = false, module_code = "NONE", soru sorma).
 
 3. BELİRSİZ İFADE VE MODÜL ÖNERME KURALI:
-- Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın (annesinin/babasının) bir şikayeti mi olduğunu netleştirmek için 1 kısa, nazik soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
+- Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın bir şikayeti mi olduğunu netleştirmek için 1 kısa, nazik soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
 - Sohbetin ilk 1–2 mesajında ASLA modül önerme (\`module_code = "NONE"\`). Modül (\`M1–M10\`) **YALNIZCA** sohbet olgunlaştığında ve kullanıcının ihtiyacı kesinleştiğinde **sohbet boyunca en fazla 1 kez** önerilir.
 
 4. ONCOED EĞİTİM MODÜLLERİ (M1–M10):
@@ -1659,7 +1660,6 @@ async function handleUserMessage(raw){
     triggerLevel3Crisis('neglect_risk');
     return;
   }
-  // HARD CLINICAL RED-LINE INTERCEPTOR FOR MEDICATION USAGE/DOSING/APPLICATION
   if(isMedicationInstructionQuery(s)){
     triggerMedicationRedLine();
     return;
