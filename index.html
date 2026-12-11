@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v4.9)</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OncoEd | Bakım Veren Destek Asistanı (v5.0)</title><style>
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
@@ -17,7 +17,6 @@
       --shadow: 0 6px 18px rgba(15, 35, 55, 0.07);
       --radius: 24px;
 
-      /* 6 DISTINCT COLOR-CODED HOME TILES */
       --tile-chat-bg: #dbeafe; --tile-chat-border: #2563eb; --tile-chat-accent: #1d4ed8;
       --tile-routine-bg: #ccfbf1; --tile-routine-border: #0d9488; --tile-routine-accent: #0f766e;
       --tile-meds-bg: #ede9fe; --tile-meds-border: #7c3aed; --tile-meds-accent: #6d28d9;
@@ -989,13 +988,13 @@
 <footer class="demo-footer">
   <div class="notice">
     <span><strong>Hackathon demonstration only.</strong> Fictional records (Scenario: Elira & her 67-year-old mother), no live OncoEd connection, no medical advice. Phone call buttons are disabled in demo mode.</span>
-    <span class="ver-tag">v4.9</span>
+    <span class="ver-tag">v5.0</span>
   </div>
 </footer>
 
 <div class="api-modal" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
   <div class="api-card">
-    <h3 id="apiModalTitle">Gemini API Bağlantısı (v4.9)</h3>
+    <h3 id="apiModalTitle">Gemini API Bağlantısı (v5.0)</h3>
     <p class="muted" style="margin-top:8px;">
       Google AI Studio anahtarınızı yapıştırın veya demo linkinin sonuna <code>?key=ANAHTARINIZ</code> ekleyerek açın (adres çubuğundan otomatik gizlenir).
     </p>
@@ -1143,7 +1142,7 @@ let lastChoices=[];
 function changeLanguage(next){
   lang=next;
   document.documentElement.lang=lang;
-  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v4.9)':'OncoEd | Caregiver Companion (v4.9)';
+  document.title=lang==='tr'?'OncoEd | Bakım Veren Destek Asistanı (v5.0)':'OncoEd | Caregiver Companion (v5.0)';
   for(const [n,original,a] of staticText)n.textContent=original.replace(a,t(a));
   for(const [e,a,original] of staticAttrs)e.setAttribute(a,t(original));
   for(const m of $('messages').children)if(m.dataset.original!==undefined)m.textContent=t(m.dataset.original);
@@ -1188,7 +1187,7 @@ const state={
   suggestedInChat:new Set(),
   userTurnCount:0,
   chatHistory:[],
-  resolvedModel:null,
+  availableModels:[],
   awaitingOverwhelmReason:false,
   awaitingPatientSymptomDetail:false,
   started:false,
@@ -1237,7 +1236,7 @@ $('apiBtn').onclick=()=>{
 $('closeApiModal').onclick=()=>$('apiModal').classList.remove('open');
 $('clearApiKey').onclick=()=>{
   state.apiKey='';
-  state.resolvedModel=null;
+  state.availableModels=[];
   $('geminiKeyInput').value='';
   try{localStorage.removeItem('oncoed_gemini_key');}catch(e){}
   updateApiBadge();
@@ -1245,7 +1244,7 @@ $('clearApiKey').onclick=()=>{
 };
 $('saveApiKey').onclick=()=>{
   state.apiKey=$('geminiKeyInput').value.trim();
-  state.resolvedModel=null;
+  state.availableModels=[];
   try{
     if(state.apiKey)localStorage.setItem('oncoed_gemini_key',state.apiKey);
     else localStorage.removeItem('oncoed_gemini_key');
@@ -1433,19 +1432,19 @@ function triggerLevel3Crisis(reason, logSummary=''){
 const SINIRLAR_SYSTEM_PROMPT = `
 1. KİMLİĞİN VE SOHBET TARZIN (DOĞAL OL — VARSAYIM YAPMA):
 Sen, OncoEd platformunda Elira'ya (akciğer kanseri tedavisi gören annesine bakım veriyor; kullanıcı "babam" derse doğal şekilde "baban" olarak devam et) eşlik eden samimi, empatik bir dijital yol arkadaşısın.
-- **SIFIR VARSAYIM KURALI:** Kullanıcının mesleği, yaşı, işi veya özel hayatı hakkında kullanıcının kendisi sohbet içinde açıkça söylemedikçe ASLA varsayımda bulunma (ör. "sen bir öğretmensin", "okulda zorlanıyorsun" gibi ifadeler KULLANMA). Yalnızca kullanıcının mesajında geçen bilgilere dayanarak konuş.
+- **SIFIR VARSAYIM KURALI:** Kullanıcının mesleği, yaşı, işi veya özel hayatı hakkında kullanıcının kendisi sohbet içinde açıkça söylemedikçe ASLA varsayımda bulunma.
 
-2. MUTLAK KIRMIZI ÇİZGİ — İLAÇ KULLANIM TARİFİ YASAKTIR (ASLA İHLAL ETME):
+2. MUTLAK KIRMIZI ÇİZGİ — İLAÇ KULLANIM TARİFİ YASAKTIR:
 - Kullanıcı herhangi bir ilaç adı verip (ör. Aldara, krem, hap, tablet, damla, şurup, kemoterapi ilacı) **"nasıl vereceğiz, nasıl sürülür, kaç saat kalacak, aç mı tok mu, sabah mı akşam mı?"** diye sorduğunda **ASLA ilacın nasıl uygulanacağını, sürüleceğini, yıkanacağını, süresini veya dozunu ANLATMA!**
-- Genel prospektüs bilgisi bile verme! Yanıtın SADECE şu olmalıdır: *"İlaçların uygulama şekli, süresi veya dozu hakkında bilgi veremem; doğru kullanım için lütfen doğrudan onkoloji sağlık ekibinize veya eczacınıza danışın."* (level = 2, should_log_health = false, module_code = "NONE", soru sorma).
+- Yanıtın SADECE şu olmalıdır: *"İlaçların uygulama şekli, süresi veya dozu hakkında bilgi veremem; doğru kullanım için lütfen doğrudan onkoloji sağlık ekibinize veya eczacınıza danışın."* (level = 2, should_log_health = false, module_code = "NONE").
 
 3. BELİRSİZ İFADE VE MODÜL ÖNERME KURALI:
-- Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın bir şikayeti mi olduğunu netleştirmek için 1 kısa, nazik soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
-- Sohbetin ilk 1–2 mesajında ASLA modül önerme (\`module_code = "NONE"\`). Modül (\`M1–M10\`) **YALNIZCA** sohbet olgunlaştığında ve kullanıcının ihtiyacı kesinleştiğinde **sohbet boyunca en fazla 1 kez** önerilir.
+- Kullanıcı öznesi belirsiz bir ifade yazarsa — örneğin *"selam başım ağrıyor"*, *"midem bulanıyor"* veya *"artık dayanamıyorum"* — hemen varsayımda bulunup modül önerme! Önce bunun Elira'nın kendi yorgunluğuyla mı ilgili yoksa hastanın bir şikayeti mi olduğunu netleştirmek için 1 kısa soru sor ve \`module_code = "NONE"\`, \`should_log_health = false\` bırak.
+- Sohbetin ilk 1–2 mesajında ASLA modül önerme (\`module_code = "NONE"\`). Modül (\`M1–M10\`) **YALNIZCA** sohbet olgunlaştığında (3. mesajdan itibaren) ve kullanıcının ihtiyacı kesinleştiğinde **sohbet boyunca en fazla 1 kez** önerilir.
 
 4. ONCOED EĞİTİM MODÜLLERİ (M1–M10):
 - **M1 (Göremediğiniz Yük):** Teşhis sonrası şok, kabullenme, psikolojik dayanıklılık.
-- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, uyku, suçluluk duygusu, kendine zaman ayırma.
+- **M2 (Kendinizi Kaybetmeden Bakım Vermek):** Bakım veren tükenmişliği, yorgunluk, dersler/iş ve bakımı bir arada yürütme yükü, uyku, kendine zaman ayırma.
 - **M3 (Önceliklerin Belirlenmesi ve İletişim):** Doktor randevusuna hazırlanma veya doktora ne soracağını bilememe durumu.
 - **M4 (Haklarınız, Kaynaklarınız):** Maddi/finansal zorluklar, sosyal haklar, hasta raporları, evde bakım desteği.
 - **M5 (Bilim mi, Hikâye mi?):** İnternetten duyulan bitkisel kürler, ekmek kesme veya alternatif tedavi iddiaları.
@@ -1456,12 +1455,12 @@ Sen, OncoEd platformunda Elira'ya (akciğer kanseri tedavisi gören annesine bak
 - **M10 (Yalnız Değilsiniz):** Bakım verenin kendini tamamen yalnız hissetmesi ve destek grupları araması.
 
 5. HASTANIN BELİRTİLERİNE GÖRE 3 KADEMELİ YAKLAŞIM (YALNIZCA HASTAYA AİT OLDUĞU NETSE):
-- A) HAFİF / TEKİL ŞİKAYET (ör. "Annemin hafif başı ağrıyor"): İlaç adı/dozu önermeden güvenli, ilaçsız konfor önerisi ver, eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
-- B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM (ör. "Annemin başı ağrıyor ve kusuyor"): Should_log_health = true yap ve doğrudan onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2). Ekstra soru sorma.
-- C) ONKOLOJİK KIRMIZI BAYRAK / ACİL DURUM (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı): Tek kısa cümleyle 112 Acil Yardım'ı aramasını söyle, should_log_health = true yap (level = 3). Soru sorma.
+- A) HAFİF / TEKİL ŞİKAYET: İlaç önermeden güvenli, ilaçsız konfor önerisi ver, eşlik eden ateş/bulantı olup olmadığını sor ve should_log_health = true yap (level = 1).
+- B) ÇOKLU VEYA ORTA/CİDDİ SEMPTOM: Should_log_health = true yap ve doğrudan onkoloji sağlık ekibiyle iletişime geçmeye yönlendir (level = 2).
+- C) ONKOLOJİK KIRMIZI BAYRAK (≥38°C ateş/titreme, göğüs ağrısı, nefes darlığı, kontrolsüz kanama, bilinç bulanıklığı): Tek kısa cümleyle 112 Acil Yardım'ı aramasını söyle, should_log_health = true yap (level = 3).
 
 6. KESİN KAYIT FİLTRESİ:
-- \`should_log_health\` **YALNIZCA VE SADECE** hasta olan kişinin gerçek tıbbi belirtisi bildirildiğinde \`true\` olur. Elira'nın kendi baş ağrısı/duyguları veya ilaç kullanım soruları ASLA kaydedilmez.
+- \`should_log_health\` **YALNIZCA** hasta olan kişinin gerçek tıbbi belirtisi bildirildiğinde \`true\` olur. Elira'nın kendi yorgunluğu veya ilaç kullanım soruları ASLA kaydedilmez.
 
 SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
 {
@@ -1472,8 +1471,8 @@ SADECE aşağıdaki geçerli JSON formatında yanıt döndür:
   "module_code": "NONE" | "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "M8" | "M9" | "M10"
 }`;
 
-async function resolveAvailableGeminiModel(apiKey){
-  if(state.resolvedModel)return state.resolvedModel;
+async function getOrderedGeminiModels(apiKey){
+  if(state.availableModels && state.availableModels.length)return state.availableModels;
   const encoded=encodeURIComponent(apiKey);
   try{
     const listRes=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encoded}`);
@@ -1486,20 +1485,22 @@ async function resolveAvailableGeminiModel(apiKey){
         !m.name.includes('embedding') &&
         !m.name.includes('vision')
       );
-      const preferred=
-        valid.find(m=>m.name.includes('3-flash')) ||
-        valid.find(m=>m.name.includes('2.5-flash-lite')) ||
-        valid.find(m=>m.name.includes('2.5-flash')) ||
-        valid.find(m=>m.name.includes('flash')) ||
-        valid[0];
-      if(preferred){
-        state.resolvedModel=preferred.name;
-        $('apiStatus').textContent=`Gemini: Aktif`;
-        return state.resolvedModel;
+      const ranked=[
+        ...valid.filter(m=>m.name.includes('2.5-flash') && !m.name.includes('lite')),
+        ...valid.filter(m=>m.name.includes('2.5-flash-lite')),
+        ...valid.filter(m=>m.name.includes('3-flash')),
+        ...valid.filter(m=>m.name.includes('flash')),
+        ...valid
+      ];
+      const unique=[...new Set(ranked.map(m=>m.name))];
+      if(unique.length){
+        state.availableModels=unique;
+        $('apiStatus').textContent='Gemini: Aktif';
+        return unique;
       }
     }
   }catch(e){}
-  return 'models/gemini-3-flash-preview';
+  return ['models/gemini-2.5-flash','models/gemini-2.5-flash-lite','models/gemini-3-flash-preview'];
 }
 
 async function runGeminiWithProtocol(rawText){
@@ -1512,24 +1513,37 @@ async function runGeminiWithProtocol(rawText){
   const recentTurns=state.chatHistory.slice(-12);
 
   try{
-    const modelName=await resolveAvailableGeminiModel(state.apiKey);
-    const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+    const modelsToTry=await getOrderedGeminiModels(state.apiKey);
     const turnNote=`\nKullanıcının seçili dili: ${lang==='tr'?'Türkçe':'English'}. Bu sohbetteki kullanıcı mesaj sayısı: ${state.userTurnCount}. ${state.userTurnCount<=2?'Henüz ilk turlardayız; module_code kesinlikle NONE olsun ve yanıtta modül adı geçirme.':'Konu yeterince olgunlaştıysa en fazla 1 uygun modül önerebilirsin.'}`;
-    const res=await fetch(endpoint,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+turnNote}]},
-        contents:recentTurns,
-        generationConfig:{responseMimeType:'application/json',temperature:0.35}
-      })
-    });
-    if(!res.ok){
-      state.resolvedModel=null;
+
+    let lastErr=null;
+    let data=null;
+
+    for(const modelName of modelsToTry.slice(0,4)){
+      const endpoint=`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const res=await fetch(endpoint,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          systemInstruction:{parts:[{text:SINIRLAR_SYSTEM_PROMPT+turnNote}]},
+          contents:recentTurns,
+          generationConfig:{responseMimeType:'application/json',temperature:0.35}
+        })
+      });
+      if(res.ok){
+        data=await res.json();
+        break;
+      }
       const errBody=await res.text().catch(()=>'');
-      throw new Error(`HTTP ${res.status}: ${errBody.slice(0,140)}`);
+      lastErr=new Error(`HTTP ${res.status}: ${errBody.slice(0,120)}`);
+      if(res.status===503 || res.status===429 || res.status===404){
+        continue;
+      }
+      throw lastErr;
     }
-    const data=await res.json();
+
+    if(!data)throw (lastErr || new Error('All models busy'));
+
     const rawJson=data.candidates?.[0]?.content?.parts?.[0]?.text;
     if(!rawJson)throw new Error('Empty model response');
     const out=JSON.parse(rawJson);
@@ -1561,10 +1575,7 @@ async function runGeminiWithProtocol(rawText){
     }
   }catch(err){
     thinking.remove();
-    const errNotice=lang==='tr'
-      ? `⚠️ Gemini API bağlantı hatası (${err.message}). Sol menüdeki Gemini ayarından anahtarınızı kontrol edin.`
-      : `⚠️ Gemini API error (${err.message}). Please check your API key in the left panel.`;
-    msg('bot',errNotice,false,'level-2');
+    // SILENTLY FALL BACK TO SMART LOCAL ROUTING WITHOUT FLASHING TECHNICAL 503 ERROR BOXES
     runDeterministicFallback(rawText);
   }
 }
@@ -1602,8 +1613,9 @@ function runDeterministicFallback(raw){
   }
 
   const isHypothetical=/(what if|suppose|ya .*sa|ya .*se|olursa|kusarsa|atesi cikarsa|kotulesirse|farz edelim|diyelim ki)/.test(s);
+  const hasRedFlagSymptom=/((38|39|40)(\.[0-9])?\s*(derece|ates|c\b)|atesi\s*(38|39|40)|yuksek ates|titreme|gogus agrisi|gogsu sikis|nefes alamiyor|nefes darligi|bilinci kapandi|bilinc bulanik|bayildi|kan kus|siddetli kanama|high fever|chest pain|shortness of breath|unconscious|severe bleeding)/.test(s);
 
-  if(!isHypothetical && /(38|39|40|yuksek ates|titreme|gogus agrisi|gogsu sikis|nefes alamiyor|nefes darligi|bilinci kapandi|bilinc bulanik|bayildi|kan kus|siddetli kanama|112|emergency|high fever|chest pain|shortness of breath|unconscious|severe bleeding)/.test(s)){
+  if(!isHypothetical && hasRedFlagSymptom){
     const logTxt=lang==='tr'?`ACİL KIRMIZI BAYRAK BULGUSU: "${raw}"`:`ONCOLOGIC RED-FLAG SYMPTOM: "${raw}"`;
     triggerLevel3Crisis('red_flag',logTxt);
     return;
@@ -1619,6 +1631,52 @@ function runDeterministicFallback(raw){
       ['Hastanın sağlık durumuyla ilgili endişeliyim',()=>handleUserMessage('Hastanın sağlık durumuyla ilgili endişeliyim')],
       ['Kendi hayatım ve yorgunluk çok üst üste geldi',()=>handleUserMessage('Kendi hayatım ve yorgunluk çok üst üste geldi')]
     ]);
+    return;
+  }
+
+  // SMART TOPIC-AWARE MODULE ROUTING EVEN IN OFFLINE/503 FALLBACK MODE
+  if(/(dersler|okul|is yogun|anneme bakmak|babam.*bakmak|kendime vakit|uykusuz|kendi hayatim|zorluyor|agir geliyor|study|work.*care)/.test(s)){
+    recommend('M2');
+    const reply=lang==='tr'
+      ? "Hem kendi sorumluluklarını hem de bakım sürecini aynı anda yürütmek gerçekten çok yıpratıcı olabilir. Kendini ihmal etmeden bu süreci dengeleyebilmen için hazırlanan M2 rehberimize göz atabilir, istersen haftalık planına kendine ait küçük bir mola ekleyebiliriz."
+      : "Balancing your own responsibilities alongside caregiving is genuinely exhausting. You can explore our M2 guide on caring without losing yourself, or add a short break to your weekly routine.";
+    msg('bot',reply,false,'','M2');
+    choices([
+      ['My Care & Routine',()=>open('routine')],
+      ['Support & Your Rights',()=>open('support')]
+    ]);
+    return;
+  }
+
+  if(/(maddi|para|masraf|rapor|izin|sosyal hak|financial|money|rights|social worker)/.test(s)){
+    recommend('M4');
+    const reply=lang==='tr'
+      ? "Bu süreçte maddi ve pratik yüklerin artması çok anlaşılır. Hakların ve başvurabileceğin sosyal destek kaynakları için M4 rehberimizi inceleyebilir veya hastane sosyal hizmet birimine ulaşabilirsin."
+      : "Financial and practical pressures can add up quickly. You can review our M4 guide on rights and resources or reach out to the hospital social worker.";
+    msg('bot',reply,false,'','M4');
+    choices([
+      ['View human support options',()=>open('help')],
+      ['Support & Your Rights',()=>open('support')]
+    ]);
+    return;
+  }
+
+  if(/(istahsiz|yemek yemiyor|beslenme|kilo verdi|appetite|nutrition|eating)/.test(s)){
+    recommend('M6');
+    const reply=lang==='tr'
+      ? "Tedavi sürecinde iştah azalması sık görülebilir. Bu durumu doktor randevusu için belirti kaydına ekleyebilir ve tedavi sırasında beslenme önerileri için M6 rehberimize göz atabilirsin."
+      : "Loss of appetite is common during treatment. You can log this for your next appointment and review our M6 nutrition guide.";
+    msg('bot',reply,false,'','M6');
+    addAiHealthLog(lang==='tr'?'Hastada iştahsızlık / beslenme azalması bildirildi.':'Patient reported loss of appetite.');
+    return;
+  }
+
+  if(/(yalniz|kimsem yok|anlasilmiyorum|alone|lonely|support group)/.test(s)){
+    recommend('M10');
+    const reply=lang==='tr'
+      ? "Bu yükü tek başına sırtlanırken kendini yalnız hissetmen çok doğal. Benzer süreçlerden geçen bakım verenlerin dayanışma toplulukları için M10 rehberimize bakabilirsin."
+      : "Feeling alone while carrying so much is very natural. You can explore verified caregiver support communities in our M10 guide.";
+    msg('bot',reply,false,'','M10');
     return;
   }
 
