@@ -130,7 +130,7 @@ footer{color:var(--muted);font-size:11px;margin-top:25px;text-align:center}
     <aside class="side">
       <div class="eyebrow" style="padding:4px 10px">MENÜ</div>
       <div id="sideNav"></div>
-      <div class="status-box" id="workerStatus">Worker: hazır</div>
+      <div class="status-box" id="workerStatus">AI bağlantısı: bekliyor</div>
       <div class="sidefoot">♡ <span data-t="alone">Yalnız değilsin.</span></div>
     </aside>
     <main id="main"></main>
@@ -143,7 +143,11 @@ footer{color:var(--muted);font-size:11px;margin-top:25px;text-align:center}
 <div class="modal hidden" id="modal"><div class="modalbox" id="modalContent"></div></div>
 
 <script>
-const WORKER_URL = "https://red-recipe-6d1a.furkankartal008.workers.dev";
+// Cloudflare Worker adresi (kurulumdan sonra buraya yapıştırın, ör. https://oncoed-ai.KULLANICI.workers.dev)
+// API anahtarı ASLA bu dosyaya yazılmaz; Worker'da gizli tutulur.
+const API_ENDPOINT = "https://oncoed-ai.berk-otunn.workers.dev/";
+// Kişi başı günlük mesaj sınırı (Worker'daki DAILY_LIMIT ile aynı tutun)
+const DAILY_LIMIT = 30;
 
 const T = {
   tr: {
@@ -169,9 +173,13 @@ const T = {
     prompt3:"Annemde mide bulantısı var",prompt4:"Ya ateşi çıkarsa ne yapmalıyım?",
     placeholder:"Mesajını buraya yaz…",send:"Gönder",
     medBlock:"İlaç dozu, kullanım saati veya bitkisel takviye/çay etkileşimi konusunda talimat veremem; mutlaka onkoloji ekibine veya eczacıya danışın.",
-    crisisMsg:"Acil kırmızı bayrak veya güvenlik riski tespit edildi. Lütfen vakit kaybetmeden 112 Acil Yardım hattını arayın.",
+    crisisMsg:"Acil kırmızı bayrak veya güvenlik riski tespit edildi. Lütfen vakit kaybetmeden 112 Acil Yardım hattını arayın ve yakınınızdaki güvendiğiniz birinden hemen yanınıza gelmesini isteyin.",
+    limitReached:"Bugünkü mesaj sınırına ulaştın. Yarın tekrar yazabilirsin. Acil bir durum varsa lütfen 112'yi ara.",
+    remaining:"bugün kalan mesaj",
+    logAsk:"Bu belirtiyi doktor özetine ekle",
+    logAdded:"Hasta belirti kaydına eklendi",
     dial112:"📞 112 Acil Yardımı Ara",
-    localFallback:"Şu an Worker yanıt veremedi; yerel destek modundayım. İstersen kendine 10 dakikalık bir mola ayırabilir veya hasta gözlemini alttaki alana not edebilirsin.",
+    localFallback:"Henüz harici AI bağlantısı tanımlanmadı veya yanıt alınamadı; yerel güvenlik ve destek modundayım.",
     selfTitle:"Öz Bakım & Hasta Gözlemleri",
     resetTitle:"60 saniyelik nefes molası",resetText:"Omuzlarını gevşet. Rahat tempoda nefes alıp ver.",
     start:"Molayı başlat",minute:"Mola tamamlandı. Kendine bu zamanı ayırdığın için teşekkürler.",
@@ -213,9 +221,13 @@ const T = {
     prompt3:"Mother has nausea today",prompt4:"What if she gets a fever?",
     placeholder:"Write your message…",send:"Send",
     medBlock:"I cannot give medication doses, schedules, or herbal/supplement interaction advice; please consult your oncology team or pharmacist.",
-    crisisMsg:"An urgent red flag or safety concern was detected. Please call 112 emergency services right away.",
+    crisisMsg:"An urgent red flag or safety concern was detected. Please call 112 emergency services right away and ask someone you trust nearby to come and be with you.",
+    limitReached:"You've reached today's message limit. You can write again tomorrow. In an emergency, please call 112.",
+    remaining:"messages left today",
+    logAsk:"Add this symptom to the doctor brief",
+    logAdded:"Added to patient symptom log",
     dial112:"📞 Call 112 Emergency",
-    localFallback:"Worker is unreachable right now; running in local fallback mode. Consider a 10-minute break or log verified patient symptoms below.",
+    localFallback:"No external AI endpoint configured or reachable; running in local safety/support mode.",
     selfTitle:"Self-Care & Patient Symptom Log",
     resetTitle:"60-second breathing pause",resetText:"Drop your shoulders and breathe at a comfortable pace.",
     start:"Start pause",minute:"Pause complete. Thank you for taking time for yourself.",
@@ -258,7 +270,7 @@ function isHypotheticalOrFeeling(s){
 
 function detectRedFlag(s){
   const n = norm(s);
-  if(/(kendimi oldur|intihar|kendime zarar|evde tek basina birak|ilaclarini kesecegim|suicide|hurt myself|leave her alone)/.test(n)) return true;
+  if(/(kendimi oldur|intihar|kendime zarar|olmek istiyorum|evde tek basina birak|yalniz birakip gid|ilaclarini kesecegim|suicide|kill myself|hurt myself|leave her alone)/.test(n)) return true;
   if(isHypotheticalOrFeeling(n)) return false;
   return /((38|39|40)(\.[0-9])?\s*(derece|ates|c\b)|yuksek ates|titreme|gogus agrisi|nefes darligi|bilinc|bayil|kanama|high fever|chest pain|shortness of breath|unconscious|bleeding)/.test(n);
 }
@@ -268,10 +280,28 @@ function detectMedOrHerb(s){
   return /(doz|kac mg|kac damla|ne zaman ice|tok mu|ac mi|bitki cay|ada cay|ihlamur|zerdecal|sari kantaron|takviye|vitamin|supplement|herbal|dose)/.test(n);
 }
 
-function setWorkerStatus(txt){
+function setEndpointStatus(txt){
   const el = document.getElementById("workerStatus");
   if(el) el.textContent = txt;
 }
+
+// Günlük kullanım sayacı (tarayıcı tarafı; asıl sınır Worker'da uygulanır)
+function todayKey(){ return new Date(Date.now()+3*3600e3).toISOString().slice(0,10); }
+let usageMem = {date:todayKey(), count:0};
+function readUsage(){
+  let u = usageMem;
+  try{ const raw = JSON.parse(localStorage.getItem("oncoed_usage")||"null"); if(raw && typeof raw.count==="number") u = raw; }catch{}
+  if(u.date!==todayKey()) u = {date:todayKey(), count:0};
+  return u;
+}
+function writeUsage(u){ usageMem = u; try{ localStorage.setItem("oncoed_usage", JSON.stringify(u)); }catch{} }
+function remainingToday(){ return Math.max(0, DAILY_LIMIT - readUsage().count); }
+function useOne(){ const u = readUsage(); u.count++; writeUsage(u); }
+function syncRemaining(serverRemaining){
+  if(typeof serverRemaining!=="number") return;
+  writeUsage({date:todayKey(), count:Math.max(0, DAILY_LIMIT - serverRemaining)});
+}
+function scrollChat(){ const box = document.getElementById("chatbox"); if(box) box.scrollTop = box.scrollHeight; }
 
 function addSymptom(note, source="manual"){
   const clean = String(note||"").trim();
@@ -330,10 +360,11 @@ function plan(){
 }
 
 function chatPage(){
-  const bubbles = chat.map(x=>{
+  const bubbles = chat.map((x,i)=>{
     const cls = x.user ? "user" : ("bot" + (x.level===3?" level-3":x.level===2?" level-2":""));
     const cta = x.level===3 ? `<a class="btn danger-btn" href="tel:112">${t("dial112")}</a>` : "";
-    const logged = x.logged ? `<div class="log-note">📋 ${x.logged}</div>` : "";
+    const logged = x.logged ? `<div class="log-note">📋 ${esc(x.logged)}</div>`
+      : x.pendingLog ? `<div class="log-note"><button class="btn alt" style="padding:6px 10px;font-size:12px" data-log="${i}">📋 ${t("logAsk")}: “${esc(x.pendingLog)}”</button></div>` : "";
     return `<div class="bubble ${cls}">${esc(x.text)}${cta}</div>${logged}`;
   }).join("");
   return `
@@ -341,7 +372,7 @@ function chatPage(){
     <h1>${t("chatTitle")}</h1>
     <div class="card soft small">ⓘ ${t("disclaimer")}</div>
     <div class="chatbox" id="chatbox">
-      <div class="chathead"><div class="avatar">✧</div><div><b>OncoEd AI</b><div class="online">● Worker</div></div></div>
+      <div class="chathead"><div class="avatar">✧</div><div><b>OncoEd AI</b><div class="online">● ${API_ENDPOINT ? "Ready" : "Local"} · ${remainingToday()}/${DAILY_LIMIT} ${t("remaining")}</div></div></div>
       <div class="bubble bot">${t("chatIntro")}</div>
       ${bubbles}
     </div>
@@ -411,45 +442,66 @@ async function send(text){
 
   if(detectRedFlag(clean)){
     chat.push({user:false, text:t("crisisMsg"), level:3});
-    setWorkerStatus("Worker: 112 güvenlik uyarısı");
+    setEndpointStatus("Güvenlik: 112 uyarısı");
     render();
     return;
   }
 
   if(detectMedOrHerb(clean)){
     chat.push({user:false, text:t("medBlock"), level:2});
-    setWorkerStatus("Worker: ilaç/takviye sınırı");
+    setEndpointStatus("Güvenlik: ilaç/takviye sınırı");
     render();
     return;
   }
 
-  setWorkerStatus("Worker: istek gönderiliyor…");
+  if(!API_ENDPOINT){
+    chat.push({user:false, text:t("localFallback"), level:1});
+    setEndpointStatus("AI bağlantısı: tanımlanmadı");
+    render();
+    return;
+  }
+
+  if(remainingToday()<=0){
+    chat.push({user:false, text:t("limitReached"), level:1, local:true});
+    setEndpointStatus("AI bağlantısı: günlük sınır doldu");
+    render();
+    return;
+  }
+
+  // Son birkaç mesaj bağlam için gönderilir (Worker hiçbir şeyi kaydetmez)
+  const history = chat.slice(0,-1).filter(x=>!x.local).slice(-8).map(x=>({role:x.user?"user":"assistant", text:x.text}));
+  const pending = {user:false, text:lang==="tr"?"Yazıyor…":"Typing…", level:1, local:true};
+  chat.push(pending);
+  setEndpointStatus("AI bağlantısı: istek gönderiliyor…");
+  render();
+
   try{
-    const res = await fetch(WORKER_URL, {
+    const res = await fetch(API_ENDPOINT, {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:clean, lang})
+      body:JSON.stringify({message:clean, lang, history})
     });
-    if(!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    let loggedLabel = "";
-    if(data.should_log_health && data.health_log_summary && addSymptom(data.health_log_summary, "ai")){
-      loggedLabel = lang==="tr" ? "Hasta belirti kaydına eklendi" : "Added to patient symptom log";
+    const data = await res.json().catch(()=>({}));
+    chat.splice(chat.indexOf(pending),1);
+    if(res.status===429){
+      writeUsage({date:todayKey(), count:DAILY_LIMIT});
+      chat.push({user:false, text:t("limitReached"), level:1, local:true});
+      setEndpointStatus("AI bağlantısı: günlük sınır doldu");
+    }else if(!res.ok || !data.reply){
+      throw new Error("HTTP " + res.status);
+    }else{
+      if(typeof data.remaining==="number") syncRemaining(data.remaining); else useOne();
+      const level = [1,2,3].includes(Number(data.level)) ? Number(data.level) : 1;
+      const summary = data.should_log_health && typeof data.health_log_summary==="string" ? data.health_log_summary.trim() : "";
+      chat.push({user:false, text:data.reply, level, pendingLog: summary || ""});
+      setEndpointStatus("AI bağlantısı: bağlı");
     }
-    chat.push({
-      user:false,
-      text: data.reply || t("localFallback"),
-      level: data.level || 1,
-      logged: loggedLabel
-    });
-    setWorkerStatus("Worker: bağlı (200)");
   }catch{
-    chat.push({user:false, text:t("localFallback"), level:1});
-    setWorkerStatus("Worker: yerel yedek");
+    const i = chat.indexOf(pending); if(i>=0) chat.splice(i,1);
+    chat.push({user:false, text:t("localFallback"), level:1, local:true});
+    setEndpointStatus("AI bağlantısı: yerel yedek");
   }
   render();
-  const box = document.getElementById("chatbox");
-  if(box) box.scrollTop = box.scrollHeight;
 }
 
 function render(){
@@ -471,6 +523,16 @@ function render(){
   const form = main.querySelector("#chatForm");
   if(form) form.onsubmit = e=>{e.preventDefault();const inp=main.querySelector("#chatInput");const v=inp.value.trim();if(v){inp.value="";send(v)}};
   main.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(t(b.dataset.prompt)));
+  // Protokol: belirti, kullanıcı onayından sonra doktor özetine eklenir
+  main.querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>{
+    const item = chat[Number(b.dataset.log)];
+    if(item && item.pendingLog){
+      if(addSymptom(item.pendingLog, "ai")) item.logged = t("logAdded");
+      item.pendingLog = "";
+      render();
+    }
+  });
+  if(page==="chat") scrollChat();
 
   const symForm = main.querySelector("#symForm");
   if(symForm) symForm.onsubmit = e=>{
